@@ -5,6 +5,10 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+## [1.25.2] — 2026-12-01
+
+Patch: the video loading ring stays round in square themes.
+
 - **Video loading ring stays round in square themes.** The ring that
   turns around the play button while a video waits for data took its
   corners from `--lb-radius-full`, so a theme on the square preset
