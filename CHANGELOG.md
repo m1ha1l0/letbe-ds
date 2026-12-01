@@ -5,6 +5,17 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+- **Video loading ring stays round in square themes.** The ring that
+  turns around the play button while a video waits for data took its
+  corners from `--lb-radius-full`, so a theme on the square preset
+  (`--lb-radius-full` set to `--lb-radius-0`) drew a square whose
+  coloured top edge spun as a straight line over the button
+  (mihailo.net finding 77). It now uses a fixed `border-radius: 50%`,
+  as `.lb-spinner` does, because a loading ring is a shape, not a corner
+  style. The play button under it still follows the theme. The other
+  37 `--lb-radius-full` uses only restyle when square (buttons, chips,
+  pills, dots, markers, thumbs) and are unchanged.
+
 ## [1.25.1] — 2026-11-25
 
 Patch: the phone video player's play disc sits at the picture's centre.
