@@ -5,6 +5,18 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+- **A single-item lightbox has no footer.** A group of 1 (a lone photo
+  or video) showed a footer with only "1 of 1" (mihailo.net finding
+  81). `LB.Lightbox` now hides the whole footer for a group of 1 and
+  reserves only the chrome that shows, so the photo or video takes the
+  footer's 4.5rem too: a tall single photo grows from 676px to 748px
+  high on a 900px desktop screen, and from 358 × 636 to 375 × 667 on a
+  375px phone. The arrow keys do nothing on a single item (they
+  re-showed the same picture). Groups of 2 or more are unchanged
+  (counter, arrows, swipe, keys), and the footer comes back when a
+  group opens after a single item. The demo's "Single item" section
+  shows a lone photo and a lone video.
+
 ## [1.25.2] — 2026-12-01
 
 Patch: the video loading ring stays round in square themes.

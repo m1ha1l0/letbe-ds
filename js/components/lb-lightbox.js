@@ -14,6 +14,8 @@
  * What it does:
  *   - Grouped navigation: prev/next buttons + ←/→ arrow keys walk the
  *     group, wrapping at the ends; a 1-of-N counter sits in the footer.
+ *     A group of 1 has no footer at all (no "1 of 1", no arrows) and its
+ *     photo or video takes the footer's height.
  *     The group is: links sharing this link's data-lb-lightbox VALUE
  *     (e.g. data-lb-lightbox="press") — or, for bare attributes, the
  *     links inside the closest [data-lb-gallery] container — or, with
@@ -109,6 +111,7 @@
       this._sub = this.el.querySelector('.lb-lightbox__sub');
       this._count = this.el.querySelector('.lb-lightbox__count');
       this._nav = this.el.querySelector('.lb-lightbox__nav');
+      this._footer = this.el.querySelector('.lb-lightbox__footer');
 
       this.el.querySelector('[data-lb-lightbox-prev]').addEventListener('click', () => this.show(this._index - 1));
       this.el.querySelector('[data-lb-lightbox-next]').addEventListener('click', () => this.show(this._index + 1));
@@ -118,7 +121,7 @@
       this.el.addEventListener('lb-modal-close', () => { this._open = false; this._video.pause(); });
 
       this._onKey = (e) => {
-        if (!this._open) return;
+        if (!this._open || this._items.length < 2) return; // a single item has nowhere to go
         if (document.activeElement === this._video) return; // arrows seek the video
         if (e.key === 'ArrowRight') this.show(this._index + 1);
         if (e.key === 'ArrowLeft') this.show(this._index - 1);
@@ -168,11 +171,15 @@
     // numbers mirror the .lb-lightbox CSS: dialog max-width
     // min(96vw, 90rem) minus ~3rem chrome; height minus ~14rem of
     // header/footer chrome (11rem in the ≤640px full-screen layout).
+    // Only the chrome that shows is reserved: a group of 1 has no footer
+    // (4.5rem: 2 × size-4x padding + the 40px arrow buttons), so its
+    // photo or video takes that height too.
     _fit(natW, natH) {
       const vw = window.innerWidth, vh = window.innerHeight, r = rem();
       const mobile = vw <= 640;
+      const footer = this._footer && this._footer.hidden ? 4.5 * r : 0;
       const maxW = mobile ? vw : Math.min(vw * 0.96, 90 * r) - 3 * r;
-      const maxH = mobile ? vh - 11 * r : vh - 14 * r;
+      const maxH = (mobile ? vh - 11 * r : vh - 14 * r) + footer;
       const s = Math.min(maxW / natW, maxH / natH, 1);
       return { w: Math.round(natW * s), h: Math.round(natH * s) };
     }
@@ -337,7 +344,11 @@
       if (!this._items.length) return;
       const href = link.getAttribute('href');
       const start = this._items.findIndex((it) => it.href === href);
-      this._nav.hidden = this._items.length < 2;
+      // A group of 1: no footer at all (counter and arrows). A group of
+      // 2+ brings it back, also after a single item was shown.
+      const single = this._items.length < 2;
+      this._footer.hidden = single;
+      this._nav.hidden = single;
       LB.inheritMotion(this.el, link);
       // The frame stays unseen (--loading) until the photo is in place,
       // then rises in at its final size and the photo fades in after it.
