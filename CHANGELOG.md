@@ -5,6 +5,11 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+## [1.25.3] — 2026-12-01
+
+Patch: a single-item lightbox has no footer and gives its height to the
+photo or video.
+
 - **A single-item lightbox has no footer.** A group of 1 (a lone photo
   or video) showed a footer with only "1 of 1" (mihailo.net finding
   81). `LB.Lightbox` now hides the whole footer for a group of 1 and
