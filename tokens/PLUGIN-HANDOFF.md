@@ -1930,3 +1930,11 @@ end. "Check" = confirm the library already matches, no change expected.
   by `LB.alert()` had no size and never showed. Check: the alert's icon
   is 24 (`size/6x`) square, centred on the title line, 8 (`size/2x`)
   before the title. No change expected.
+- **Input, multiline (Heartshuffle input-multiline-radius).** Code:
+  the multiline corner radius is `min(radius/field, radius/overlay)`.
+  Default theme: 4 either way, nothing changes. Figma has no min(), so
+  a multiline frame bound to `radius/field` shows 9999 when a Pill
+  theme is applied, while code shows 12. Decide in the library session:
+  keep `radius/field` and note the cap on the component, or bind the
+  multiline frame to `radius/overlay` (right for Pill, but 12 instead of
+  4 in the default theme). No plugin action, no new token.

@@ -150,6 +150,12 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   0×0 and never showed, since v1.0.0 (found while fixing the colour
   above). The slot is now `--lb-size-6x` square with the icon filling
   it, the size the hand-written example already used.
+- **Multiline input stays a box in pill themes.** `.lb-input--multiline`
+  took `--lb-radius-field`, which the Pill radius preset sets to 9999px,
+  so a textarea became an ellipse and its corners cut the text
+  (Heartshuffle finding input-multiline-radius). Its radius is now the
+  field radius capped at `--lb-radius-overlay`: no change in the Square,
+  Soft and Rounded presets, 12px in Pill. No new token.
 
 ## [1.25.3] — 2026-12-01
 
