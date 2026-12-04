@@ -32,6 +32,15 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   in place in every variant. The toast demo has a long-path toast and a
   long path with an action. Chrome breaks at hyphens, so a hyphenated
   path could hide the bug.
+- **Long words stay inside banners, accordions, kanban, breadcrumbs and
+  sheets.** The same bug as the toast (mihailo.net finding 83). Messages
+  and headings now wrap a word with no break points: the banner body,
+  the accordion trigger label, the kanban card title and the sheet
+  header title. Single-line names next to a control end with "…" and
+  keep their full text in the page for screen readers: the kanban lane
+  name, each breadcrumb item (so the app shell top bar keeps its
+  actions) and the peek sheet's bar title. The sheet close no longer
+  shrinks from 32px to 24px next to a long title.
 
 ## [1.25.3] — 2026-12-01
 

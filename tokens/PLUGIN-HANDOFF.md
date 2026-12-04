@@ -1854,3 +1854,17 @@ end. "Check" = confirm the library already matches, no change expected.
   message "Saved as /home/user/Documents/exports/quarterly_report_final_2026_12_02_v3_approved.pdf"
   at the toast's 352 width. Change only if a text layer is fixed width
   or auto width.
+- **Banner, accordion, kanban, breadcrumb, sheet (long text, finding
+  83).** Code bug: a long word with no break points pushed the close,
+  the actions, the chevron or the ⋯ out of the box. Two rules now, the
+  same in Figma:
+  - Text that is a message or a heading wraps: the banner title and
+    message, the accordion trigger label, the kanban card title, the
+    sheet header title. Check each text layer fills its row (fill
+    container, height hug, wrap on) and the button next to it is fixed
+    size. The sheet close stays 32 (`size/8x`).
+  - A 1-line name next to a control ends with "…": the kanban lane
+    name (next to the count and the menu), each breadcrumb item, the
+    sheet's peek bar title (next to the meta and the chevron). Change:
+    set these text layers to truncate (1 line, ellipsis, fill
+    container) if they are auto width.

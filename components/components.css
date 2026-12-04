@@ -1513,7 +1513,9 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 .lb-banner--s .lb-banner__title { font-size: var(--lb-t-body-s-font-size); }
 .lb-banner__icon  { display: flex; align-items: center; flex-shrink: 0; margin-top: 0.1em; width: 1.25rem; height: 1.25rem; }
 .lb-banner__icon svg { width: 100%; height: 100%; }
-.lb-banner__body  { flex: 1; display: flex; flex-direction: column; gap: var(--lb-size-1x); }
+/* min-width: 0 + overflow-wrap: a word with no break points (a path, a
+   URL) wraps inside instead of pushing the actions and close out. */
+.lb-banner__body  { flex: 1; min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: var(--lb-size-1x); }
 .lb-banner__title { font-weight: var(--lb-font-weight-semibold); }
 
 /* Actions slot — optional CTA(s) next to body (inline on --m / --s,
@@ -1537,9 +1539,15 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
    BREADCRUMB
    ═══════════════════════════════════════════════════════════ */
 
-.lb-breadcrumb { display: inline-flex; }
+/* A long item ends with "…" (full text stays in the DOM for screen
+   readers) so the breadcrumb shrinks in a row instead of pushing the
+   row's actions out (the app shell top bar). */
+.lb-breadcrumb { display: inline-flex; min-width: 0; }
 .lb-breadcrumb__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lb-size-1x); list-style: none; margin: 0; padding: 0; font-family: var(--lb-t-action-s-font-family); font-size: var(--lb-t-action-s-font-size); letter-spacing: var(--lb-t-action-s-letter-spacing); }
-.lb-breadcrumb__item { display: flex; align-items: center; gap: var(--lb-size-1x); }
+.lb-breadcrumb__item { display: flex; align-items: center; gap: var(--lb-size-1x); min-width: 0; }
+.lb-breadcrumb__list { min-width: 0; }
+.lb-breadcrumb__link, .lb-breadcrumb__current { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-breadcrumb__separator { flex-shrink: 0; }
 .lb-breadcrumb__link { color: var(--lb-fg-muted); text-decoration: none; transition: color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
 .lb-breadcrumb__link--button { background: none; border: none; padding: 0; cursor: pointer; font-family: inherit; font-size: inherit; }
 .lb-breadcrumb__link:hover { color: var(--lb-fg-default); text-decoration: underline; }
@@ -2780,7 +2788,8 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-accordion__trigger:hover:not(:disabled) { color: var(--lb-fg-default); }
 .lb-accordion__trigger:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); border-radius: var(--lb-radius-interactive); }
 .lb-accordion__trigger:disabled { color: var(--lb-fg-disabled); cursor: default; }
-.lb-accordion__trigger-label { flex: 1; }
+/* Wraps a word with no break points so the chevron stays in the row. */
+.lb-accordion__trigger-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 
 /* Optional leading icon slot — sits before the label, inherits color
    from the trigger so disabled/hover states flow through. */
@@ -3043,8 +3052,8 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
   .lb-sheet, .lb-sheet-overlay { animation: none; }
 }
 .lb-sheet__header { display: flex; align-items: center; justify-content: space-between; padding: var(--lb-size-4x) var(--lb-size-4x) var(--lb-size-3x); border-bottom: var(--lb-border-width-thin) solid var(--lb-surface-border-overlay); flex-shrink: 0; }
-.lb-sheet__title { margin: 0; font-family: var(--lb-t-heading-s-font-family); font-size: var(--lb-t-heading-s-font-size); font-weight: var(--lb-t-heading-s-font-weight); line-height: var(--lb-t-heading-s-line-height); letter-spacing: var(--lb-t-heading-s-letter-spacing); color: var(--lb-fg-default); }
-.lb-sheet__close { display: flex; align-items: center; justify-content: center; width: var(--lb-size-8x); height: var(--lb-size-8x); padding: 0; background: none; border: none; border-radius: var(--lb-radius-interactive); color: var(--lb-fg-muted); cursor: pointer; transition: background var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); margin-left: auto; }
+.lb-sheet__title { margin: 0; min-width: 0; overflow-wrap: anywhere; font-family: var(--lb-t-heading-s-font-family); font-size: var(--lb-t-heading-s-font-size); font-weight: var(--lb-t-heading-s-font-weight); line-height: var(--lb-t-heading-s-line-height); letter-spacing: var(--lb-t-heading-s-letter-spacing); color: var(--lb-fg-default); }
+.lb-sheet__close { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: var(--lb-size-8x); height: var(--lb-size-8x); padding: 0; background: none; border: none; border-radius: var(--lb-radius-interactive); color: var(--lb-fg-muted); cursor: pointer; transition: background var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); margin-left: auto; }
 .lb-sheet__close:hover { background: var(--lb-action-bg-ghost-hover); color: var(--lb-fg-default); }
 .lb-sheet__close:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
 /* The body is the sheet's content: default ink (muted is for meta). */
@@ -3066,7 +3075,10 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-sheet-root--peek.lb-sheet-root--expanded .lb-sheet-overlay { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui), visibility 0s; }
 .lb-sheet__bar { display: flex; align-items: center; gap: var(--lb-size-3x); width: 100%; flex-shrink: 0; padding: var(--lb-size-4x); border: none; background: none; color: var(--lb-fg-default); font: inherit; text-align: start; cursor: pointer; }
 .lb-sheet__bar:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: calc(-1 * var(--lb-border-width-medium)); }
-.lb-sheet__bar-meta { color: var(--lb-fg-muted); font-size: var(--lb-t-body-s-font-size); line-height: var(--lb-t-body-s-line-height); }
+/* In the bar the title is a 1-line name next to the meta and the chevron:
+   a long one ends with "…" and the chevron stays in the bar. */
+.lb-sheet__bar .lb-sheet__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-sheet__bar-meta { flex-shrink: 0; color: var(--lb-fg-muted); font-size: var(--lb-t-body-s-font-size); line-height: var(--lb-t-body-s-line-height); }
 .lb-sheet__bar-icon { display: inline-flex; flex: none; margin-inline-start: auto; width: var(--lb-size-5x); height: var(--lb-size-5x); transition: transform var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui); }
 .lb-sheet-root--expanded .lb-sheet__bar { border-bottom: var(--lb-border-width-thin) solid var(--lb-surface-border-overlay); }
 .lb-sheet-root--expanded .lb-sheet__bar-icon { transform: rotate(180deg); }
@@ -10751,7 +10763,8 @@ button[aria-expanded="true"] [data-lb-icon="chevron-down"] { transform: rotate(1
 .lb-board { display: flex; align-items: flex-start; gap: var(--lb-size-3x); overflow-x: auto; padding-bottom: var(--lb-size-2x); }
 .lb-board__column { flex: 0 0 17rem; /* design-intent: column width */ display: flex; flex-direction: column; background: var(--lb-bg-strong); border-radius: var(--lb-radius-surface); max-height: 100%; min-width: 0; }
 .lb-board__column-header { display: flex; align-items: center; gap: var(--lb-size-2x); padding: var(--lb-size-3x) var(--lb-size-3x) var(--lb-size-2x); }
-.lb-board__column-title { font-family: var(--lb-t-heading-2xs-font-family); font-size: var(--lb-t-heading-2xs-font-size); font-weight: var(--lb-t-heading-2xs-font-weight); line-height: var(--lb-t-heading-2xs-line-height); letter-spacing: var(--lb-t-heading-2xs-letter-spacing); color: var(--lb-fg-default); }
+/* A long lane name ends with "…" so the count and the menu stay in the header. */
+.lb-board__column-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--lb-t-heading-2xs-font-family); font-size: var(--lb-t-heading-2xs-font-size); font-weight: var(--lb-t-heading-2xs-font-weight); line-height: var(--lb-t-heading-2xs-line-height); letter-spacing: var(--lb-t-heading-2xs-letter-spacing); color: var(--lb-fg-default); }
 .lb-board__column-header .lb-menu-wrapper { margin-left: auto; }
 .lb-board__column-header .lb-menu-wrapper,
 .lb-board__card .lb-menu-wrapper { --lb-menu-align: end; }
@@ -10775,7 +10788,7 @@ button[aria-expanded="true"] [data-lb-icon="chevron-down"] { transform: rotate(1
    2026-08-04 over a flat, divider-free footer). */
 .lb-board__card .lb-card__body { display: block; }
 .lb-board__card-row { display: flex; align-items: flex-start; gap: var(--lb-size-2x); }
-.lb-board__card-title { flex: 1; font-size: var(--lb-t-body-s-font-size); line-height: var(--lb-t-body-s-line-height); font-weight: var(--lb-font-weight-medium); color: var(--lb-fg-default); }
+.lb-board__card-title { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--lb-t-body-s-font-size); line-height: var(--lb-t-body-s-line-height); font-weight: var(--lb-font-weight-medium); color: var(--lb-fg-default); }
 /* The kebab is the non-drag move path (WCAG 2.5.7): hover-reveal only
    where a mouse can hover; touch screens always show it. */
 .lb-board__card-kebab { transition: opacity var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
