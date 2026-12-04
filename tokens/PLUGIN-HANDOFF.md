@@ -1887,3 +1887,11 @@ end. "Check" = confirm the library already matches, no change expected.
   at the page's top right corner, not on the card. Check: the library's
   card layout shows the cluster 8 from the card's top and right edges
   (`size/2x`), on the cover, in its scrim pill. No change expected.
+- **Modal, popover, tooltip (long text, finding 83, the overlays the
+  sweep had not opened).** Code bug: a long word in a modal title ran
+  across the close and out of the modal; in a popover or tooltip it ran
+  past the 320 / 240 cap. All 3 wrap now. Check: the modal title text
+  layer fills the space left of the close (fill container, wrap on),
+  the close stays 40; the popover and tooltip text layers wrap inside
+  their max width. No change expected. Dropdown options already end
+  with "…" (the list label).

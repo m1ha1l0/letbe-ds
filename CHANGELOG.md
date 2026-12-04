@@ -59,6 +59,12 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   of the page (or of the nearest positioned parent) instead of on the
   cover. `.lb-media--card` is now `position: relative`. Found while
   testing the long-text fixes; not in a findings log.
+- **Long words wrap in modal titles, popovers and tooltips.** The
+  overlays the finding 83 sweep had not opened. A long modal title ran
+  across the close and out of the modal; it now wraps (the lightbox
+  title already did). Popovers and tooltips wrap a long word inside
+  their 320px and 15rem caps. Dropdown options were already fine (the
+  list label ends with "…").
 
 ## [1.25.3] — 2026-12-01
 
