@@ -164,6 +164,15 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   until the media reports its own. In a playlist it shows the playing
   row's `.lb-media__track-dur`, also right after a track switch, which
   before kept the previous track's length with `preload="none"`.
+- **Phone field builds its country list on first open.** Every
+  `data-lb-phone` field built all 172 country rows with their flag
+  images at page load, about 700 hidden elements and 172 images per
+  field, which audits flag as DOM size and image count (Vatroslav
+  finding 11). The rows and the List behaviour now mount on the first
+  open: before that the field holds 1 flag. Each open marks the current
+  country, also after `setCountry()` from code, which before left the
+  old row marked. Flag images carry `width`/`height` (20, their CSS
+  box) and `decoding="async"`; list flags stay `loading="lazy"`.
 
 ## [1.25.3] — 2026-12-01
 

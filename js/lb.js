@@ -7813,6 +7813,9 @@ const LB = (() => {
       this.flagImg.className = 'lb-phone__flag';
       this.flagImg.src = flagUrl(c.iso);
       this.flagImg.alt = '';
+      this.flagImg.width = 20; // the CSS box (1.25rem): stops the missing-size audit warning
+      this.flagImg.height = 20;
+      this.flagImg.decoding = 'async';
       this.flagImg.setAttribute('aria-hidden', 'true');
 
       this.codeSpan = document.createElement('span');
@@ -7894,11 +7897,16 @@ const LB = (() => {
       // Assemble
       el.textContent = '';
       el.append(this.trigger, divider, this.input, this.dropdown);
+      // The 172 country rows are built on first open (_ensureOptions), so
+      // a page with a phone field carries no hidden list until someone
+      // opens it.
+    }
 
+    // Build the country rows and mount the List primitive on them, once.
+    // List delegates filter, keyboard nav, ARIA and scroll-into-view.
+    _ensureOptions() {
+      if (this._listInstance) return;
       this._renderOptions(this.countries);
-
-      // Mount the List primitive on the dropdown (after items are in place).
-      // Delegates filter, keyboard nav, ARIA, scroll-into-view to List.
       this._listInstance = new List(this.dropdown);
     }
 
@@ -7920,6 +7928,9 @@ const LB = (() => {
         flag.src = flagUrl(c.iso);
         flag.alt = '';
         flag.loading = 'lazy';
+        flag.decoding = 'async';
+        flag.width = 20; // the .lb-list__icon box (1.25rem)
+        flag.height = 20;
 
         const name = document.createElement('span');
         name.className = 'lb-list__label';
@@ -7994,6 +8005,13 @@ const LB = (() => {
 
     _openDropdown() {
       if (this._cancelExit) { this._cancelExit(); this._cancelExit = null; }
+      this._ensureOptions();
+      // Mark the current country, also after setCountry() from code.
+      this.optionsList.querySelectorAll('.lb-list__item').forEach((li) => {
+        const on = li.dataset.lbValue === this.selected.iso;
+        li.classList.toggle('lb-list__item--selected', on);
+        li.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
       this.open = true;
       this.dropdown.hidden = false;
       if (this._unfloat) this._unfloat();

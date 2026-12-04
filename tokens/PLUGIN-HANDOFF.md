@@ -1941,3 +1941,5 @@ end. "Check" = confirm the library already matches, no change expected.
 - **Media player (length label, mihailo.net 80).** Code only: the
   length label keeps the written length until the media knows its own.
   Nothing to check in the library.
+- **Phone field (country list on first open, Vatroslav 11).** Code only.
+  Nothing to check in the library.
