@@ -1910,3 +1910,7 @@ end. "Check" = confirm the library already matches, no change expected.
   areas instead of being cut off. Nothing to check in the library.
 - **Phone field (built from script).** Code only: the field no longer
   throws when its markup has no input. Nothing to check in the library.
+- **Sheet, peek (collapsed).** Code bug: the collapsed sheet hid the
+  bar's bottom 1px. Check: the collapsed peek frame shows the sheet's
+  top border (`border-width/thin`) and the full bar under it, nothing
+  cut at the bottom. No change expected.

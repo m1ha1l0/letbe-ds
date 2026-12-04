@@ -110,6 +110,12 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   `opts is not defined`, because the build step read the constructor's
   options out of scope. It now builds its own input and takes the
   `placeholder` option (found while testing the fix above).
+- **The collapsed peek sheet shows its whole bar.** The peek offset
+  counted the bar's height but not the sheet's 1px top border, so the
+  collapsed sheet sat 1px low and the bar's bottom pixel was off screen
+  (Heartshuffle finding sheet-peek-border). The offset now also takes
+  `--lb-border-width-thin`, the token the border uses.
+  `--lb-sheet-bar-h` still holds the bar's own height.
 
 ## [1.25.3] — 2026-12-01
 

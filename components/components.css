@@ -3070,14 +3070,15 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 
 /* Peek — a non-modal bottom sheet that never leaves (.lb-sheet--peek on
    a .lb-sheet--bottom). Collapsed, only .lb-sheet__bar shows, docked at
-   the bottom (its height is measured into --lb-sheet-bar-h), and the
+   the bottom (its height is measured into --lb-sheet-bar-h; the sheet's
+   top border shows above it), and the
    page stays usable: the root lets clicks through, no scrim. Expanded
    (.lb-sheet-root--expanded, set by LB.Sheet) it slides up to
    --lb-sheet-peek-height (default: the full screen) as a modal with its
    scrim; collapsing slides it back to the bar. */
 .lb-sheet-root--peek { pointer-events: none; }
 .lb-sheet-root--peek .lb-sheet--peek { pointer-events: auto; }
-.lb-sheet--peek { height: var(--lb-sheet-peek-height, 100%); box-shadow: var(--lb-shadow-modal); animation: none; transform: translateY(calc(100% - var(--lb-sheet-bar-h, var(--lb-size-16x)) - env(safe-area-inset-bottom, 0px))); transition: transform var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui), border-radius var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui); }
+.lb-sheet--peek { height: var(--lb-sheet-peek-height, 100%); box-shadow: var(--lb-shadow-modal); animation: none; transform: translateY(calc(100% - var(--lb-sheet-bar-h, var(--lb-size-16x)) - var(--lb-border-width-thin) - env(safe-area-inset-bottom, 0px))); transition: transform var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui), border-radius var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui); }
 .lb-sheet-root--expanded .lb-sheet--peek { transform: none; }
 .lb-sheet-root--full.lb-sheet-root--expanded .lb-sheet--peek { border-radius: 0; }
 .lb-sheet-root--peek .lb-sheet-overlay { opacity: 0; visibility: hidden; animation: none; transition: opacity var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui), visibility 0s linear var(--lb-animation-dur-gentle); }
