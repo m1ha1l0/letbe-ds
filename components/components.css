@@ -3621,7 +3621,7 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    scrims: translucent bg-overlay pill, inverse-strong icons. */
 .lb-media--card .lb-media__now-actions { position: absolute; top: var(--lb-size-2x); right: var(--lb-size-2x); margin: 0; z-index: 3; padding: var(--lb-size-0-5x); border-radius: var(--lb-radius-full); background: color-mix(in srgb, var(--lb-bg-overlay) 55%, transparent); }
 .lb-media--card .lb-media__now-actions .lb-icon-btn { color: var(--lb-fg-inverse-strong); background: transparent; border-color: transparent; }
-.lb-media--card .lb-media__now-actions .lb-icon-btn:hover { background: color-mix(in srgb, var(--lb-fg-inverse-strong) 20%, transparent); }
+.lb-media--card .lb-media__now-actions .lb-icon-btn:hover:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--lb-fg-inverse-strong) 20%, transparent); color: var(--lb-fg-inverse-strong); }
 .lb-media--card .lb-media__now-actions .lb-menu-wrapper { --lb-menu-align: end; }
 
 /* Compact layout — apply .lb-media--compact. Play button overlays the
@@ -3687,9 +3687,13 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-media__skip-fb-icon svg { width: 100%; height: 100%; }
 .lb-media--rewinding .lb-media__skip-fb--left,
 .lb-media--ffwding   .lb-media__skip-fb--right { opacity: 1; }
-/* light controls over the scrim */
+/* light controls over the scrim. The scoped hovers (here, the video card
+   now-actions, the phone disc and the media card actions) carry the
+   variant's :not(:disabled):not([aria-disabled]) guard so they outrank
+   .lb-icon-btn--ghost:hover (0,4,0); with fewer parts they lost and the
+   icon fell to the page's ghost colour, dark on the scrim in light themes. */
 .lb-media--video .lb-icon-btn { color: var(--lb-fg-inverse-strong); background: transparent; border-color: transparent; }
-.lb-media--video .lb-icon-btn:hover { background: color-mix(in srgb, var(--lb-fg-inverse-strong) 20%, transparent); }
+.lb-media--video .lb-icon-btn:hover:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--lb-fg-inverse-strong) 20%, transparent); color: var(--lb-fg-inverse-strong); }
 /* Menu triggers (captions picker, ⋮) take the same round, see-through
    hover as the other video buttons, not the page's grey menu chip. */
 .lb-media--video .lb-menu__trigger.lb-icon-btn { border-radius: var(--lb-radius-full); color: var(--lb-fg-inverse-strong); }
@@ -3808,11 +3812,11 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
      (LB.Media sets --lb-media-top to the bar's height). A picture too
      short for both gets --no-disc (below). */
   .lb-media--video .lb-media__controls > [data-lb-media-playpause] { position: absolute; left: 50%; top: clamp(calc(var(--lb-media-top, 0px) + var(--lb-size-6x) + var(--lb-size-1x)), 50%, calc(100% - var(--lb-media-band) - var(--lb-size-6x) - var(--lb-size-1x))); translate: -50% -50%; width: var(--lb-size-12x); height: var(--lb-size-12x); background: color-mix(in srgb, var(--lb-bg-overlay) 70%, transparent); }
-  .lb-media--video .lb-media__controls > [data-lb-media-playpause]:hover { background: color-mix(in srgb, var(--lb-bg-overlay) 85%, transparent); }
+  .lb-media--video .lb-media__controls > [data-lb-media-playpause]:hover:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--lb-bg-overlay) 85%, transparent); }
   /* A picture too short for the disc between the top bar and the band
      (LB.Media adds --no-disc): play goes back to the start of the row. */
   .lb-media--no-disc .lb-media__controls > [data-lb-media-playpause] { position: relative; top: auto; left: auto; translate: none; width: var(--lb-media-btn); height: var(--lb-media-btn); background: transparent; }
-  .lb-media--no-disc .lb-media__controls > [data-lb-media-playpause]:hover { background: color-mix(in srgb, var(--lb-fg-inverse-strong) 20%, transparent); }
+  .lb-media--no-disc .lb-media__controls > [data-lb-media-playpause]:hover:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--lb-fg-inverse-strong) 20%, transparent); }
   /* While the controls are hidden, a thin progress line stays along the
      bottom edge. LB.Media keeps --lb-media-progress (0 to 1) current. */
   .lb-media--video .lb-media__stage::after { content: ""; position: absolute; left: 0; bottom: 0; width: calc(var(--lb-media-progress, 0) * 100%); height: var(--lb-size-1x); background: var(--lb-bg-accent-value); opacity: 0; pointer-events: none; transition: opacity var(--lb-animation-dur-slow) var(--lb-animation-ease-ui); }
@@ -10456,6 +10460,8 @@ button[aria-expanded="true"] [data-lb-icon="chevron-down"] { transform: rotate(1
 .lb-media-card:hover .lb-media-card__actions,
 .lb-media-card:focus-within .lb-media-card__actions { opacity: 1; }
 .lb-media-card__actions .lb-icon-btn { background: var(--lb-surface-bg-overlay); box-shadow: var(--lb-shadow-card); }
+/* Hover keeps the solid fill under the ghost hover tint (it went see-through). */
+.lb-media-card__actions .lb-icon-btn:hover:not(:disabled):not([aria-disabled="true"]) { background: linear-gradient(var(--lb-action-bg-ghost-hover), var(--lb-action-bg-ghost-hover)), var(--lb-surface-bg-overlay); }
 
 /* Duration / status badge — bottom-right over media. */
 .lb-media-card__duration {

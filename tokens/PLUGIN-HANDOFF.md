@@ -1834,3 +1834,14 @@ end. "Check" = confirm the library already matches, no change expected.
   beside Send. Check: the composer's rest state shows Send alone, the
   streaming state shows Stop alone (secondary, `action/*-secondary`),
   never both. No change expected.
+- **Media player and media card (hover).** Code bug only: in the light
+  theme a hovered video button took the page's ghost hover (dark icon,
+  4% dark chip) on the dark scrim, and the media card's solid action
+  buttons went see-through on hover. Check: wherever the library shows
+  a hover state for a button over a video scrim (top bar, band, card
+  now-actions, phone play disc), the icon stays `fg/inverse-strong` and
+  the chip is `fg/inverse-strong` at 20% (the disc: `bg/overlay` 70% at
+  rest, 85% on hover). Media card actions on hover: the solid
+  `surface/bg-overlay` fill stays, with the `action/bg-ghost-hover` tint
+  over it. No change expected unless a hover variant copies the page's
+  ghost hover.

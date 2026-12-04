@@ -12,6 +12,16 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   `hidden` toggle did nothing. `[data-lb-composer-send|stop|attach|mic][hidden]`
   now hides them, so Stop shows only while streaming and Send only
   when idle or sending. Consumers can hide attach and mic the same way.
+- **Video buttons keep a light icon on hover in the light theme.** The
+  video player's scoped hover (light icon, 20% light chip) had fewer
+  selector parts than `.lb-icon-btn--ghost:hover`, so in the light theme
+  a hovered button over the scrim turned its icon `#13110e` with a 4%
+  dark chip and nearly disappeared (mihailo.net finding 82). The same
+  happened to the video card's now-actions and the phone play disc, and
+  the media card's solid action buttons went see-through on hover. The
+  scoped hovers now carry the same `:not(:disabled)` guard as the
+  variant, so they win. The media card actions keep their solid fill
+  with the ghost hover tint on top. The dark theme was not affected.
 
 ## [1.25.3] — 2026-12-01
 
