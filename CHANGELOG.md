@@ -124,6 +124,18 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   any screen with a mouse, so a narrow window got the touch layout with
   a hidden control (board-kebab-narrow). Below the 768px breakpoint it
   now always shows.
+- **Kanban: a click on a card is a click, not a move.** The board's
+  pointer drag captured the pointer on every press, so the `click` went
+  to the board instead of the card, and every release fired
+  `lb-board-move`, even with the card still in place (job finding F6).
+  The drag now begins after 5px of travel: a still press stays a normal
+  click on the card, so a page can open a card's details on click. A
+  drag that ends where it began fires no `lb-board-move` and no
+  announcement. The lifted look starts with the drag, not on press.
+  `LB.pointerDrag` gained an internal `threshold` option for this, off
+  by default, so the other drags (resizable, timeline, playlist, colour
+  picker) are unchanged. The read-only board from the same finding is a
+  new option and waits for its own plan.
 
 ## [1.25.3] — 2026-12-01
 

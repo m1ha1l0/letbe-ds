@@ -183,6 +183,9 @@
       };
 
       LBg.pointerDrag(this.el, {
+        // A press that travels less than 5px stays a click on the card
+        // (no capture, no move event), so pages can open a card on click.
+        threshold: 5,
         onStart: (e, ctx) => {
           if (e.pointerType === 'touch') return false;
           // Controls and editable text on a card keep their own pointer
@@ -191,10 +194,11 @@
           const card = e.target.closest('[data-lb-board-card]');
           if (!card || !this.el.contains(card)) return false;
           ctx.card = card;
-          ctx.fromName = this.columnName(card.closest('[data-lb-board-column]'));
+          const fromCol = card.closest('[data-lb-board-column]');
+          ctx.fromName = this.columnName(fromCol);
+          ctx.fromIndex = this.cards(fromCol).indexOf(card);
           ctx.lastX = e.clientX;
           ctx.lastY = e.clientY;
-          card.classList.add('lb-board__card--dragging');
           const reEval = () => { if (ctx.card) evaluateDrop(ctx.lastX, ctx.lastY, ctx.card); };
           ctx.railAuto = LBg.edgeAutoScroll({ scroller: this.el, axis: 'x', onTick: reEval });
           ctx.bodyAuto = LBg.edgeAutoScroll({ onTick: reEval });
@@ -205,6 +209,7 @@
         },
         onMove: (e, ctx) => {
           if (!ctx.card) return;
+          ctx.card.classList.add('lb-board__card--dragging');
           ctx.lastX = e.clientX;
           ctx.lastY = e.clientY;
           const col = evaluateDrop(e.clientX, e.clientY, ctx.card);
@@ -220,6 +225,8 @@
           const toCol = ctx.card.closest('[data-lb-board-column]');
           const toName = this.columnName(toCol);
           const index = this.cards(toCol).indexOf(ctx.card);
+          // A click, or a drag that ends where it began, is not a move.
+          if (!ctx.dragged || (toName === ctx.fromName && index === ctx.fromIndex)) { ctx.card = null; return; }
           this.refresh();
           this.el.dispatchEvent(new CustomEvent('lb-board-move', {
             bubbles: true,

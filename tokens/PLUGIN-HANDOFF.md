@@ -1917,3 +1917,5 @@ end. "Check" = confirm the library already matches, no change expected.
 - **Kanban card menu (kebab).** Code only: when the kebab shows (hover,
   keyboard focus, open menu, always on touch and below 768px). Nothing
   to check in the library.
+- **Kanban (click vs drag).** Code only: a still press is a click, a
+  drag begins after 5px. Nothing to check in the library.

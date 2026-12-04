@@ -298,7 +298,14 @@ const LB = (() => {
   //     onMove(e, ctx) { … },
   //     onEnd(e, ctx) { … },
   //     draggingClass: 'lb-timeline__handle--dragging', // optional
+  //     threshold: 5, // optional px of travel before the drag begins
   //   });
+  //
+  // With `threshold`, a press that travels less than that stays a plain
+  // click: no pointer capture (so the click reaches the element under
+  // the pointer), no onMove, and onEnd runs with ctx.dragged === false
+  // so the caller can undo what onStart set up. Without it (default) the
+  // drag begins on pointerdown, as before.
   //
   // The shared `ctx` object lives across one drag and is passed to each
   // callback. It carries:
@@ -320,6 +327,7 @@ const LB = (() => {
     const preventDefaultOnStart = o.preventDefault !== false; // default true
     const draggingClass = o.draggingClass || null;
     const draggingClassTarget = o.draggingClassTarget || captureEl;
+    const threshold = o.threshold > 0 ? o.threshold : 0;
     const rectFrom = typeof o.rectFrom === 'function'
       ? o.rectFrom
       : (el) => el.getBoundingClientRect();
@@ -339,11 +347,23 @@ const LB = (() => {
       // row).
       if (onStart && onStart(e, ctx) === false) return;
       if (preventDefaultOnStart) e.preventDefault();
-      try { captureEl.setPointerCapture(e.pointerId); } catch (_) {}
-      if (draggingClass) draggingClassTarget.classList.add(draggingClass);
+      const begin = () => {
+        ctx.dragged = true;
+        try { captureEl.setPointerCapture(e.pointerId); } catch (_) {}
+        if (draggingClass) draggingClassTarget.classList.add(draggingClass);
+      };
+      ctx.dragged = false;
+      if (!threshold) begin();
+      // Before a threshold drag begins there is no capture, so the
+      // listeners sit on the window to see a pointer that leaves.
+      const host = threshold ? window : captureEl;
 
       function handleMove(ev) {
         if (ev.pointerId !== ctx.pointerId) return;
+        if (!ctx.dragged) {
+          if (Math.hypot(ev.clientX - ctx.startX, ev.clientY - ctx.startY) < threshold) return;
+          begin();
+        }
         if (onMove) onMove(ev, ctx);
       }
       function handleEnd(ev) {
@@ -351,15 +371,15 @@ const LB = (() => {
         if (onEnd) onEnd(ev, ctx);
         try { captureEl.releasePointerCapture(ctx.pointerId); } catch (_) {}
         if (draggingClass) draggingClassTarget.classList.remove(draggingClass);
-        captureEl.removeEventListener('pointermove', handleMove);
-        captureEl.removeEventListener('pointerup', handleEnd);
-        captureEl.removeEventListener('pointercancel', handleEnd);
-        captureEl.removeEventListener('lostpointercapture', handleEnd);
+        host.removeEventListener('pointermove', handleMove);
+        host.removeEventListener('pointerup', handleEnd);
+        host.removeEventListener('pointercancel', handleEnd);
+        host.removeEventListener('lostpointercapture', handleEnd);
       }
-      captureEl.addEventListener('pointermove', handleMove);
-      captureEl.addEventListener('pointerup', handleEnd);
-      captureEl.addEventListener('pointercancel', handleEnd);
-      captureEl.addEventListener('lostpointercapture', handleEnd);
+      host.addEventListener('pointermove', handleMove);
+      host.addEventListener('pointerup', handleEnd);
+      host.addEventListener('pointercancel', handleEnd);
+      host.addEventListener('lostpointercapture', handleEnd);
     }
     captureEl.addEventListener('pointerdown', onPointerDown);
     return () => captureEl.removeEventListener('pointerdown', onPointerDown);
