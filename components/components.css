@@ -7750,6 +7750,14 @@ img.lb-list__icon--round { object-fit: cover; }
 [data-lb-composer-stop]:hover {
   background: var(--lb-action-bg-secondary-hover);
 }
+/* The composer buttons carry no lb- class, so the global
+   [class*="lb-"][hidden] rule misses them and their own display wins
+   over the browser's [hidden]. The script hides Send while streaming
+   and Stop at rest; consumers may hide attach or mic. */
+[data-lb-composer-send][hidden],
+[data-lb-composer-stop][hidden],
+[data-lb-composer-attach][hidden],
+[data-lb-composer-mic][hidden] { display: none; }
 [data-lb-composer-send] [data-lb-icon],
 [data-lb-composer-stop] [data-lb-icon],
 [data-lb-composer-send] svg,

@@ -5,6 +5,14 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+- **Composer Stop hides at rest.** The Stop button showed beside Send
+  while nothing was streaming (mihailo.net finding 82). The composer
+  buttons carry only `data-lb-composer-*` attributes, so their own
+  `display` beat the browser's `[hidden]` rule and the script's
+  `hidden` toggle did nothing. `[data-lb-composer-send|stop|attach|mic][hidden]`
+  now hides them, so Stop shows only while streaming and Send only
+  when idle or sending. Consumers can hide attach and mic the same way.
+
 ## [1.25.3] — 2026-12-01
 
 Patch: a single-item lightbox has no footer and gives its height to the

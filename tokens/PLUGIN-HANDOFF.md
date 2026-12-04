@@ -1821,3 +1821,16 @@ controls, the player's role and name, the loading ring, captions
 moving above the controls, forced colours, the crowded-row steps
 (`--tight-1/2/3`, `--top-tight`, `--no-disc`), the iPhone fullscreen
 fallback and the round hover on video menu buttons.
+
+### 53. Block 1 bug fixes (v1.25.4) — library check list — no plugin action, no new tokens
+
+Fixes from the combined findings plan (blocks 1–7, agreed 2026-12-04).
+Every fix reuses existing tokens. One entry per component, added as each
+fix lands; the owner hands the whole list to a library session at the
+end. "Check" = confirm the library already matches, no change expected.
+"Change" = the library must be updated.
+
+- **Composer (AI chat).** Code bug only: at rest the Stop button showed
+  beside Send. Check: the composer's rest state shows Send alone, the
+  streaming state shows Stop alone (secondary, `action/*-secondary`),
+  never both. No change expected.
