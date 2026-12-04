@@ -1914,3 +1914,6 @@ end. "Check" = confirm the library already matches, no change expected.
   bar's bottom 1px. Check: the collapsed peek frame shows the sheet's
   top border (`border-width/thin`) and the full bar under it, nothing
   cut at the bottom. No change expected.
+- **Kanban card menu (kebab).** Code only: when the kebab shows (hover,
+  keyboard focus, open menu, always on touch and below 768px). Nothing
+  to check in the library.

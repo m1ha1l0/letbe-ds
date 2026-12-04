@@ -116,6 +116,14 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   (Heartshuffle finding sheet-peek-border). The offset now also takes
   `--lb-border-width-thin`, the token the border uses.
   `--lb-sheet-bar-h` still holds the bar's own height.
+- **Kanban card menu: no longer stuck on after a click, shown on narrow
+  screens.** The kebab showed on `:focus-within`, so a click that left
+  focus in the card kept it on after the pointer moved on (Heartshuffle
+  finding board-kebab-focus). It now shows on hover, on keyboard focus
+  (`:focus-visible`) and while its menu is open. It hid until hover on
+  any screen with a mouse, so a narrow window got the touch layout with
+  a hidden control (board-kebab-narrow). Below the 768px breakpoint it
+  now always shows.
 
 ## [1.25.3] — 2026-12-01
 

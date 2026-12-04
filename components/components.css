@@ -10816,12 +10816,18 @@ button[aria-expanded="true"] [data-lb-icon="chevron-down"] { transform: rotate(1
 .lb-board__card-row { display: flex; align-items: flex-start; gap: var(--lb-size-2x); }
 .lb-board__card-title { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--lb-t-body-s-font-size); line-height: var(--lb-t-body-s-line-height); font-weight: var(--lb-font-weight-medium); color: var(--lb-fg-default); }
 /* The kebab is the non-drag move path (WCAG 2.5.7): hover-reveal only
-   where a mouse can hover; touch screens always show it. */
+   where a mouse can hover on a wide screen; touch screens and narrow
+   layouts (the 768px breakpoint) always show it. Revealed on hover, on
+   keyboard focus and while its menu is open, so a click does not leave
+   it on after the pointer moves on. The :has() rules stand alone so a
+   browser without :has() still gets the hover rule. */
 .lb-board__card-kebab { transition: opacity var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
   .lb-board__card-kebab { opacity: 0; }
   .lb-board__card:hover .lb-board__card-kebab,
-  .lb-board__card:focus-within .lb-board__card-kebab { opacity: 1; }
+  .lb-board__card:focus-visible .lb-board__card-kebab { opacity: 1; }
+  .lb-board__card:has(:focus-visible) .lb-board__card-kebab { opacity: 1; }
+  .lb-board__card:has([aria-expanded="true"]) .lb-board__card-kebab { opacity: 1; }
 }
 .lb-board__card-meta { display: flex; flex-wrap: wrap; gap: var(--lb-size-1x); margin-top: var(--lb-size-2x); }
 .lb-board__card-due { font-size: var(--lb-t-caption-s-font-size); color: var(--lb-fg-muted); white-space: nowrap; }
