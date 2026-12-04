@@ -755,7 +755,7 @@ const LB = (() => {
   //   message: 'This cannot be undone.',
   //   confirmText: 'Delete',           // default 'Confirm'
   //   cancelText: 'Cancel',            // default 'Cancel'
-  //   danger: true,                    // red confirm button + red icon
+  //   danger: true,                    // red confirm button, red icon and title
   //   icon: 'circle-alert',            // 'circle-alert' | 'triangle' | custom SVG string | false
   // }).then(ok => { ... })
 

@@ -136,6 +136,15 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   by default, so the other drags (resizable, timeline, playlist, colour
   picker) are unchanged. The read-only board from the same finding is a
   new option and waits for its own plan.
+- **Alert dialog: red only when it is destructive.** `.lb-modal--alert`
+  painted the title and icon in `--lb-fg-danger` every time, so a
+  friendly question from `LB.alert()` without `danger: true` read like
+  an error (Heartshuffle finding alert-neutral). The title and icon are
+  now red only when the footer holds a `.lb-btn--danger`, which
+  `danger: true` sets and hand-written destructive alerts already use.
+  Otherwise the title keeps the default ink. The non-destructive
+  example on the Modal page now carries `.lb-modal--alert`, as its text
+  always said.
 
 ## [1.25.3] — 2026-12-01
 

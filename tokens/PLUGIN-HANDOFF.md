@@ -1919,3 +1919,10 @@ end. "Check" = confirm the library already matches, no change expected.
   to check in the library.
 - **Kanban (click vs drag).** Code only: a still press is a click, a
   drag begins after 5px. Nothing to check in the library.
+- **Modal, alert dialog (Heartshuffle alert-neutral).** Change: the
+  alert's title and icon use `fg/danger` only in the destructive alert
+  (danger confirm button). A non-destructive alert (primary confirm)
+  has its title in `fg/default` and, if it shows an icon, the icon in
+  `fg/default` too. If the library has a single alert component with a
+  red title, add or fix the non-destructive variant so its title binds
+  `fg/default`.

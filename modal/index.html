@@ -120,7 +120,7 @@
     <button type="button" class="lb-btn lb-btn--primary lb-btn--medium" onclick="document.getElementById('demo-alert-signout')._lbModal.open()">Sign out…</button>
 
     <div class="lb-modal-backdrop" id="demo-alert-signout" data-lb-modal style="display:none;" role="alertdialog" aria-modal="true" aria-labelledby="alert-signout-title" aria-describedby="alert-signout-body">
-      <div class="lb-modal lb-modal--small">
+      <div class="lb-modal lb-modal--small lb-modal--alert">
         <div class="lb-modal__header">
           <div class="lb-modal__header-title">
             <h3 class="lb-modal__title" id="alert-signout-title">Sign out of letbe.design?</h3>
@@ -142,7 +142,7 @@
   message: 'Cannot be undone.', // optional body text
   confirmText: 'Delete',        // default 'Confirm'
   cancelText: 'Cancel',         // default 'Cancel'
-  danger: true,                 // makes confirm button red + adds alert icon
+  danger: true,                 // red confirm button, alert icon, red icon and title
   icon: 'circle-alert' | 'triangle' | false | '&lt;svg>...&lt;/svg>',
 });
 if (ok) { /* user confirmed */ }</code></div>
