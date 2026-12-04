@@ -1845,3 +1845,12 @@ end. "Check" = confirm the library already matches, no change expected.
   `surface/bg-overlay` fill stays, with the `action/bg-ghost-hover` tint
   over it. No change expected unless a hover variant copies the page's
   ghost hover.
+- **Toast (long text, finding 83).** Code bug: a long word with no break
+  points (a path, a URL, a hash) pushed the close and the action out of
+  the toast. It now wraps inside. Check: in every toast variant the
+  title and message text layers fill the space between the icon and the
+  action or close (fill container, height hug, wrap on), so a long
+  message adds lines and the close stays pinned top right. Try the
+  message "Saved as /home/user/Documents/exports/quarterly_report_final_2026_12_02_v3_approved.pdf"
+  at the toast's 352 width. Change only if a text layer is fixed width
+  or auto width.

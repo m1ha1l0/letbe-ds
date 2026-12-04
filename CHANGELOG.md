@@ -22,6 +22,16 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   scoped hovers now carry the same `:not(:disabled)` guard as the
   variant, so they win. The media card actions keep their solid fill
   with the ghost hover tint on top. The dark theme was not affected.
+- **Toast wraps long words.** A message with a word that has no break
+  points, such as a file path, a URL or a hash, made the toast body grow
+  past the toast and pushed the close (and the action) out of it, about
+  250px at the 22rem width (MaloVocal finding 7, mihailo.net finding
+  83). `.lb-toast__body` had `flex: 1` with the default
+  `min-width: auto`; it now has `min-width: 0` and
+  `overflow-wrap: anywhere`, so the text wraps inside and the close stays
+  in place in every variant. The toast demo has a long-path toast and a
+  long path with an action. Chrome breaks at hyphens, so a hyphenated
+  path could hide the bug.
 
 ## [1.25.3] — 2026-12-01
 

@@ -39,6 +39,13 @@
       <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-action-status">Status toast + action</button>
     </div>
 
+    <h2 class="gallery-section__title">Long text</h2>
+    <p class="gallery-section__desc">A message with a word that has no break points, such as a file path, a URL or a hash, wraps inside the toast. The close and the action stay in place.</p>
+    <div class="gallery-row">
+      <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-long-path">Long file path</button>
+      <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-long-action">Long path + action</button>
+    </div>
+
   </section>
 </main>
 
@@ -67,6 +74,13 @@
       action: { label: 'Undo', onClick: () => toastMgr.show({ variant: 'neutral', message: 'Rows restored', duration: 3000 }) } });
     bind('toast-action-status', { variant: 'success', title: 'Changes published', message: 'Live for everyone on the workspace.',
       action: { label: 'View', onClick: () => {} } });
+    // Long unbroken text: placeholder paths with no hyphens, so nothing
+    // offers the browser a break point.
+    bind('toast-long-path', { variant: 'success', title: 'Export saved',
+      message: 'Saved as /home/user/Documents/exports/quarterly_report_final_2026_12_02_v3_approved.pdf' });
+    bind('toast-long-action', { variant: 'neutral',
+      message: 'Moved /home/user/Projects/archive/a3f9c2e1b7d4f8a6c0e2b9d1e5f7a2c4b6d8e0f1.zip to Trash',
+      action: { label: 'Undo', onClick: () => toastMgr.show({ variant: 'neutral', message: 'Restored', duration: 3000 }) } });
   });
 </script>
 </body>

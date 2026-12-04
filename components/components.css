@@ -4624,7 +4624,11 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-toast--success .lb-toast__icon { color: var(--lb-fg-success); }
 .lb-toast--warning .lb-toast__icon { color: var(--lb-fg-warning); }
 .lb-toast--danger  .lb-toast__icon { color: var(--lb-fg-danger); }
-.lb-toast__body   { flex: 1; color: var(--lb-fg-default); }
+/* min-width: 0 lets the body shrink below its longest word, and
+   overflow-wrap breaks a word with no break points (a file path, a URL,
+   a hash), so a long message wraps inside the toast instead of pushing
+   the close and the action out of it. */
+.lb-toast__body   { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--lb-fg-default); }
 .lb-toast__title  { font-weight: var(--lb-font-weight-semibold); display: block; margin-bottom: 0.1em; }
 .lb-toast__close  { background: none; border: none; padding: 0; cursor: pointer; color: var(--lb-fg-muted); display: flex; flex-shrink: 0; }
 .lb-toast__close:hover { color: var(--lb-fg-default); }
