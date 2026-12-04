@@ -8295,7 +8295,10 @@ const LB = (() => {
 
         const lead = optionLead(opt, 'lb-chip__icon');
         if (lead) chip.appendChild(lead);
-        chip.appendChild(document.createTextNode(opt.label));
+        const label = document.createElement('span');
+        label.className = 'lb-chip__label';
+        label.textContent = opt.label;
+        chip.appendChild(label);
 
         const remove = document.createElement('button');
         remove.type = 'button';

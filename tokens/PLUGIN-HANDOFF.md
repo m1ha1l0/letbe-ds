@@ -1868,3 +1868,17 @@ end. "Check" = confirm the library already matches, no change expected.
     sheet's peek bar title (next to the meta and the chevron). Change:
     set these text layers to truncate (1 line, ellipsis, fill
     container) if they are auto width.
+- **Chat, tool call, description list, list, chip, link, card, media
+  player (long text, finding 83).** Code bug: user text with a word
+  that has no break points ran past the edge. Messages and values now
+  wrap; the tool call's second line and chip labels end with "…".
+  - Check: the bubble body, the description list term and value, the
+    list subtext, the link text, the card title and description and
+    the media player's artist line wrap inside their box (fill
+    container, wrap on). No change expected.
+  - Check: the tool call name line truncates with "…" like the verb
+    line above it.
+  - Change (chip): the chip's label text layer truncates with "…"
+    (1 line) when the chip is narrower than its label, and the check
+    and the remove keep their 16 size. The chip never grows wider than
+    its container.

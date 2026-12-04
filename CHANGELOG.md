@@ -41,6 +41,18 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   name, each breadcrumb item (so the app shell top bar keeps its
   actions) and the peek sheet's bar title. The sheet close no longer
   shrinks from 32px to 24px next to a long title.
+- **Long words wrap in chat, lists, cards and links.** User text with a
+  word that has no break points ran past its box (mihailo.net finding
+  83, group B). These now wrap it with `overflow-wrap: anywhere`, which
+  leaves normal text unchanged: the chat bubble body, the description
+  list term and value, the list subtext, `.lb-link` (a raw URL as the
+  link text), the card title and description (they were cut by the
+  card's edge) and the media player's artist line. The tool call's
+  name line ends with "…" like its verb line.
+- **Chip label.** A chip now stops at its container's width. A new
+  optional `.lb-chip__label` wrapper makes a long label end with "…"
+  while the check or remove stays in the chip; `LB.Dropdown`
+  multi-select chips use it. The chip demo shows a long label.
 
 ## [1.25.3] — 2026-12-01
 
