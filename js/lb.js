@@ -1175,6 +1175,7 @@ const LB = (() => {
         const opt = this._activeIndex >= 0 ? this._filtered[this._activeIndex] : null;
         if (opt && !opt.disabled) this._select(opt);
       } else if (e.key === 'Escape') {
+        e.stopPropagation(); // only the top layer closes: a sheet or modal around it stays open
         this._hide();
       }
     }
@@ -1461,6 +1462,7 @@ const LB = (() => {
         }
       } else if (e.key === 'Escape') {
         e.preventDefault();
+        e.stopPropagation(); // only the top layer closes: a sheet or modal around it stays open
         this._close();
       }
     }
@@ -1693,7 +1695,8 @@ const LB = (() => {
       else if (e.key === 'ArrowUp') { e.preventDefault(); items[(current - 1 + items.length) % items.length]?.focus(); }
       else if (e.key === 'Home') { e.preventDefault(); items[0]?.focus(); }
       else if (e.key === 'End') { e.preventDefault(); items[items.length - 1]?.focus(); }
-      else if (e.key === 'Escape' || e.key === 'Tab') { this._close(); }
+      else if (e.key === 'Escape') { e.stopPropagation(); this._close(); } // only the top layer closes: a sheet or modal around it stays open
+      else if (e.key === 'Tab') { this._close(); }
     }
 
     destroy() {
@@ -1730,7 +1733,7 @@ const LB = (() => {
 
       this.trigger.addEventListener('click', () => this._toggle());
       this.host.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && this._open) this._close();
+        if (e.key === 'Escape' && this._open) { e.stopPropagation(); this._close(); } // only the top layer closes: a sheet or modal around it stays open
       });
 
       this._removeClickOutside = onClickOutside(this.host, () => {
@@ -4432,7 +4435,9 @@ const LB = (() => {
 
       this._trigger.addEventListener('click', () => this._toggleFloater());
       // Close on Esc, click-outside, scroll/resize.
-      this._onKeyClose = (e) => { if (e.key === 'Escape' && this._open) this._closeFloater(); };
+      // Capture phase (see open/close below): the floater's Esc runs before
+      // a sheet or modal root hears it, then stops it there. only the top layer closes: a sheet or modal around it stays open.
+      this._onKeyClose = (e) => { if (e.key === 'Escape' && this._open) { e.stopPropagation(); this._closeFloater(); } };
       this._onClickOutside = (e) => {
         if (!this._open) return;
         if (this.el.contains(e.target) || this._floater.contains(e.target)) return;
@@ -4453,7 +4458,7 @@ const LB = (() => {
       this._positionFloater();
       // Stays positioned during page scroll / window resize. Capture
       // phase so popovers in nested scrollers also reposition.
-      document.addEventListener('keydown', this._onKeyClose);
+      document.addEventListener('keydown', this._onKeyClose, true);
       document.addEventListener('mousedown', this._onClickOutside);
       window.addEventListener('scroll', this._onReposition, true);
       window.addEventListener('resize', this._onReposition);
@@ -4462,7 +4467,7 @@ const LB = (() => {
       this._open = false;
       this._floater.style.display = 'none';
       this._trigger.setAttribute('aria-expanded', 'false');
-      document.removeEventListener('keydown', this._onKeyClose);
+      document.removeEventListener('keydown', this._onKeyClose, true);
       document.removeEventListener('mousedown', this._onClickOutside);
       window.removeEventListener('scroll', this._onReposition, true);
       window.removeEventListener('resize', this._onReposition);
@@ -5511,7 +5516,7 @@ const LB = (() => {
       });
 
       this.el.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && this._open) this._closePopover();
+        if (e.key === 'Escape' && this._open) { e.stopPropagation(); this._closePopover(); } // only the top layer closes: a sheet or modal around it stays open
       });
 
       this._renderContent();
@@ -5624,11 +5629,13 @@ const LB = (() => {
       // Keyboard
       trigger.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); show(); }
-        if (e.key === 'Escape') { e.preventDefault(); hide(); trigger.focus(); }
+        // Esc closes only this list when it is open, not the calendar
+        // or a sheet around it.
+        if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); hide(); trigger.focus(); }
       });
 
       list.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { e.preventDefault(); hide(); trigger.focus(); }
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); hide(); trigger.focus(); }
       });
 
       // Close on outside click
@@ -7806,6 +7813,7 @@ const LB = (() => {
       this.dropdown.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           e.preventDefault();
+          e.stopPropagation(); // only the top layer closes: a sheet or modal around it stays open
           this._close();
           this.trigger.focus();
         }
@@ -8349,6 +8357,7 @@ const LB = (() => {
       }
       if (e.key === 'Escape') {
         e.preventDefault();
+        e.stopPropagation(); // only the top layer closes: a sheet or modal around it stays open
         this._close();
       }
     }

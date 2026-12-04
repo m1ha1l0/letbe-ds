@@ -1895,3 +1895,6 @@ end. "Check" = confirm the library already matches, no change expected.
   the close stays 40; the popover and tooltip text layers wrap inside
   their max width. No change expected. Dropdown options already end
   with "…" (the list label).
+- **Menu, popover, select, dropdown, multi-select, date picker, colour
+  picker, phone field (Esc).** Code only: Esc closes just the top
+  layer. Nothing to check in the library.

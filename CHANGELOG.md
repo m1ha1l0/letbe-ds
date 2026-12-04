@@ -65,6 +65,15 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   title already did). Popovers and tooltips wrap a long word inside
   their 320px and 15rem caps. Dropdown options were already fine (the
   list label ends with "…").
+- **Esc closes only the top layer.** Esc in an open menu inside a sheet
+  closed the menu and the sheet with one press (Heartshuffle finding
+  menu-esc-bubbles). Every control that closes on Esc now stops the key
+  once it has closed itself: `LB.Menu`, `LB.Popover`, `LB.Select`,
+  `LB.Dropdown`, the multi-select, the date picker (its calendar and its
+  month and year lists), the colour picker and the phone field's
+  country list. The colour picker listens in the capture phase, so it
+  wins over a sheet or modal around it. With nothing open, Esc still
+  reaches the sheet or modal and closes it.
 
 ## [1.25.3] — 2026-12-01
 
