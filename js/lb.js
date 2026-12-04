@@ -7749,7 +7749,7 @@ const LB = (() => {
       this.name = opts.name || el.dataset.lbName || '';
       this.required = el.hasAttribute('data-lb-required');
 
-      this._build();
+      this._build(opts);
       this._bind();
       this._initForm();
     }
@@ -7776,7 +7776,7 @@ const LB = (() => {
       if (this._hidden) this._hidden.value = this.getValue().e164;
     }
 
-    _build() {
+    _build(opts = {}) {
       const el = this.el;
       const c = this.selected;
 

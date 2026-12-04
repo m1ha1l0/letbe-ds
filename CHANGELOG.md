@@ -105,6 +105,11 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   resize and close when the field scrolls out of its box. They stay in
   place in the DOM, so listeners and CSS that target them keep working.
   Browsers without the Popover API keep the in-flow drop.
+- **Phone field builds without an input in the markup.** `new
+  LB.PhoneInput(el)` on a `.lb-phone` with no `<input>` inside threw
+  `opts is not defined`, because the build step read the constructor's
+  options out of scope. It now builds its own input and takes the
+  `placeholder` option (found while testing the fix above).
 
 ## [1.25.3] — 2026-12-01
 

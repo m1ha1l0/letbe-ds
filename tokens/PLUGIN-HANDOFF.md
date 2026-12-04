@@ -1908,3 +1908,5 @@ end. "Check" = confirm the library already matches, no change expected.
 - **Select, dropdown, multi-select, phone field, date picker (lists in
   a card).** Code only: the open list now floats above cards and scroll
   areas instead of being cut off. Nothing to check in the library.
+- **Phone field (built from script).** Code only: the field no longer
+  throws when its markup has no input. Nothing to check in the library.
