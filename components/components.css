@@ -3604,7 +3604,9 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    centred title + artist, scrubber spanning a row, then current time
    (left) · play (centre) · total time (right). Same markup + controls as
    any player; only the arrangement changes (via order + flex). */
-.lb-media--card { text-align: center; }
+/* position: relative anchors the now-actions cluster (absolute, top
+   right) to the card; without it the cluster sat at the page corner. */
+.lb-media--card { position: relative; text-align: center; }
 .lb-media--card .lb-media__now { flex-direction: column; align-items: center; text-align: center; gap: var(--lb-size-3x); }
 .lb-media--card .lb-media__art { width: 100%; max-width: 220px; /* design-intent: media card art square cap */ height: auto; aspect-ratio: 1 / 1; }
 /* Art ratio modifiers on the root — same ratio set as .lb-card__media--*

@@ -53,6 +53,12 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   optional `.lb-chip__label` wrapper makes a long label end with "…"
   while the check or remove stays in the chip; `LB.Dropdown`
   multi-select chips use it. The chip demo shows a long label.
+- **Card player actions sit on the card.** In `.lb-media--card` the
+  share and ⋯ cluster is placed top right with `position: absolute`,
+  but the card had no positioned box, so the cluster sat at the corner
+  of the page (or of the nearest positioned parent) instead of on the
+  cover. `.lb-media--card` is now `position: relative`. Found while
+  testing the long-text fixes; not in a findings log.
 
 ## [1.25.3] — 2026-12-01
 

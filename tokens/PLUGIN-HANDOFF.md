@@ -1882,3 +1882,8 @@ end. "Check" = confirm the library already matches, no change expected.
     (1 line) when the chip is narrower than its label, and the check
     and the remove keep their 16 size. The chip never grows wider than
     its container.
+- **Media player, card layout (found while testing).** Code bug: the
+  card player's share and ⋯ cluster had no positioned parent, so it sat
+  at the page's top right corner, not on the card. Check: the library's
+  card layout shows the cluster 8 from the card's top and right edges
+  (`size/2x`), on the cover, in its scrim pill. No change expected.
