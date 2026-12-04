@@ -1905,3 +1905,6 @@ end. "Check" = confirm the library already matches, no change expected.
   `--lb-scroll-lock-gap` is a measured runtime value set on `<html>`
   while locked (like `--lb-sheet-bar-h`), not a token: the plugin must
   not register it. Nothing to check in the library.
+- **Select, dropdown, multi-select, phone field, date picker (lists in
+  a card).** Code only: the open list now floats above cards and scroll
+  areas instead of being cut off. Nothing to check in the library.

@@ -3208,6 +3208,13 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    JS places it, colour comes from the page. --lb-menu-align: end (or
    data-lb-menu-align="end") lines it up with the trigger's right edge. */
 .lb-menu[popover] { inset: auto; color: inherit; overflow: visible; }
+/* Dropdown lists in the top layer (floatList in lb.js): fixed, placed by
+   script under or over the field, never cut by a card. Select, Dropdown,
+   Multi-select and the Phone country list take the field's width; the
+   Date Picker popover keeps its own. */
+.lb-dropdown-list[popover] { position: fixed; inset: auto; color: inherit; }
+.lb-phone__dropdown[popover],
+.lb-datepicker-popover[popover] { position: fixed; inset: auto; color: inherit; overflow: visible; }
 
 /* Menu header — optional account/identity block at the top of a menu
    (avatar + name + email pattern, sign-out separator below). */

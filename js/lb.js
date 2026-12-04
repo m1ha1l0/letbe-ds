@@ -223,6 +223,57 @@ const LB = (() => {
     return down ? 'bottom' : 'top';
   }
 
+  // Lift an open dropdown list (Select, Dropdown, Multi-select) into the
+  // top layer where the browser has the Popover API, the way LB.Menu
+  // does: a card's overflow: hidden, a scroll area or a z-index context
+  // can no longer cut it off, and it keeps its place in the DOM, so its
+  // listeners and descendant selectors keep working. It takes the
+  // field's width, follows the field on scroll and resize, and calls
+  // onLost when the field scrolls out of its clipping box. Returns the
+  // detach function. Older browsers keep the absolute drop. Also used by
+  // the Phone country list and the Date Picker popover, which stay in
+  // the DOM between opens: they pass matchWidth: false when they keep
+  // their own width, and call unfloatHide() once their close is done.
+  function floatList(anchor, list, onLost, { matchWidth = true } = {}) {
+    if (typeof list.showPopover !== 'function') return () => {};
+    list.setAttribute('popover', 'manual');
+    const place = () => {
+      if (matchWidth) list.style.width = `${anchor.getBoundingClientRect().width}px`;
+      placeFloating(anchor, list);
+    };
+    if (!list.matches(':popover-open')) list.showPopover();
+    place();
+    let raf = 0;
+    const onMove = (e) => {
+      if (e && e.target instanceof Node && list.contains(e.target)) return;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (!list.isConnected) return;
+        const t = anchor.getBoundingClientRect();
+        const c = clipRectOf(anchor);
+        if (t.bottom <= c.top || t.top >= c.bottom || t.right <= c.left || t.left >= c.right) {
+          if (onLost) onLost();
+          return;
+        }
+        place();
+      });
+    };
+    window.addEventListener('scroll', onMove, true);
+    window.addEventListener('resize', onMove);
+    return () => {
+      window.removeEventListener('scroll', onMove, true);
+      window.removeEventListener('resize', onMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }
+
+  // Take a floated element out of the top layer (no-op where it never
+  // went in). The element keeps its popover attribute for the next open.
+  function unfloatHide(el) {
+    if (typeof el.hidePopover === 'function' && el.matches(':popover-open')) el.hidePopover();
+  }
+
   // ─── POINTER DRAG ──────────────────────────────────────────
   // Shared lifecycle helper for pointer-event drags. Replaces the
   // hand-rolled pointerdown / setPointerCapture / pointermove / pointerup
@@ -1043,6 +1094,7 @@ const LB = (() => {
 
     _hide() {
       this._open = false;
+      if (this._unfloat) { this._unfloat(); this._unfloat = null; }
       if (this._list) { this._list.remove(); this._list = null; }
       this.input.setAttribute('aria-expanded', 'false');
       this.input.removeAttribute('aria-activedescendant');
@@ -1077,6 +1129,7 @@ const LB = (() => {
     }
 
     _render() {
+      if (this._unfloat) { this._unfloat(); this._unfloat = null; }
       if (this._list) this._list.remove();
       if (!this._open || !this._filtered.length) { this._list = null; this._renderedCount = 0; return; }
 
@@ -1101,6 +1154,7 @@ const LB = (() => {
       this._appendRows(initialCount);
 
       this.wrap.appendChild(this._list);
+      this._unfloat = floatList(this.wrap, this._list, () => this._hide());
 
       // Scroll-driven appending when chunked. 120 px lookahead so rows
       // are usually ready by the time the user scrolls onto them.
@@ -1362,8 +1416,9 @@ const LB = (() => {
       if (chev) chev.classList.add('lb-select-wrap__chevron--open');
     }
 
-    _close() {
+    _close(refocus = true) {
       this._open = false;
+      if (this._unfloat) { this._unfloat(); this._unfloat = null; }
       if (this._list) {
         const list = this._list;
         this._list = null;
@@ -1374,7 +1429,7 @@ const LB = (() => {
       this.trigger.removeAttribute('aria-activedescendant');
       const chev = this.trigger.querySelector('.lb-select-wrap__chevron');
       if (chev) chev.classList.remove('lb-select-wrap__chevron--open');
-      this.trigger.focus();
+      if (refocus) this.trigger.focus();
     }
 
     _select(option) {
@@ -1389,6 +1444,7 @@ const LB = (() => {
     }
 
     _render() {
+      if (this._unfloat) { this._unfloat(); this._unfloat = null; }
       if (this._list) this._list.remove();
       if (!this._open) { this._list = null; return; }
 
@@ -1429,6 +1485,7 @@ const LB = (() => {
       wrap.style.position = 'relative';
       wrap.appendChild(this._list);
       initIcons(this._list);
+      this._unfloat = floatList(wrap, this._list, () => this._close(false));
 
       // Scroll active into view
       if (this._activeIndex >= 0) {
@@ -5578,7 +5635,11 @@ const LB = (() => {
 
     _openPopover() {
       this._open = true;
-      if (this.popover) this.popover.style.display = '';
+      if (this.popover) {
+        this.popover.style.display = '';
+        if (this._unfloat) this._unfloat();
+        this._unfloat = floatList(this.el, this.popover, () => this._closePopover(), { matchWidth: false });
+      }
       if (this.trigger) {
         this.trigger.setAttribute('aria-expanded', 'true');
         const chev = this.trigger.querySelector('.lb-datepicker-trigger__chevron');
@@ -5588,7 +5649,8 @@ const LB = (() => {
 
     _closePopover() {
       this._open = false;
-      if (this.popover) this.popover.style.display = 'none';
+      if (this._unfloat) { this._unfloat(); this._unfloat = null; }
+      if (this.popover) { this.popover.style.display = 'none'; unfloatHide(this.popover); }
       if (this.trigger) {
         this.trigger.setAttribute('aria-expanded', 'false');
         const chev = this.trigger.querySelector('.lb-datepicker-trigger__chevron');
@@ -6319,6 +6381,7 @@ const LB = (() => {
 
     destroy() {
       if (this._removeClickOutside) this._removeClickOutside();
+      if (this._unfloat) { this._unfloat(); this._unfloat = null; }
       if (this._form && this._onFormReset) this._form.removeEventListener('reset', this._onFormReset);
       if (this._hidden) this._hidden.remove();
       if (this._hiddenStart) this._hiddenStart.remove();
@@ -7913,6 +7976,8 @@ const LB = (() => {
       if (this._cancelExit) { this._cancelExit(); this._cancelExit = null; }
       this.open = true;
       this.dropdown.hidden = false;
+      if (this._unfloat) this._unfloat();
+      this._unfloat = floatList(this.el, this.dropdown, () => this._close());
       this.trigger.setAttribute('aria-expanded', 'true');
       this.chevron.classList.add('lb-phone__chevron--open');
       // Reset search via the List primitive's own filter()
@@ -7931,7 +7996,8 @@ const LB = (() => {
       this.open = false;
       this.trigger.setAttribute('aria-expanded', 'false');
       this.chevron.classList.remove('lb-phone__chevron--open');
-      this._cancelExit = playExit(this.dropdown, 'lb-phone__dropdown--leaving', () => { this._cancelExit = null; this.dropdown.hidden = true; });
+      if (this._unfloat) { this._unfloat(); this._unfloat = null; }
+      this._cancelExit = playExit(this.dropdown, 'lb-phone__dropdown--leaving', () => { this._cancelExit = null; this.dropdown.hidden = true; unfloatHide(this.dropdown); });
     }
 
     _applyCountry(country) {
@@ -8010,6 +8076,7 @@ const LB = (() => {
 
     destroy() {
       document.removeEventListener('mousedown', this._outsideHandler);
+      if (this._unfloat) { this._unfloat(); this._unfloat = null; }
       if (this._form && this._onFormReset) this._form.removeEventListener('reset', this._onFormReset);
     }
   }
@@ -8238,19 +8305,21 @@ const LB = (() => {
       this._buildList();
     }
 
-    _close() {
+    _close(refocus = true) {
       this._open = false;
       this.trigger.setAttribute('aria-expanded', 'false');
       this.chevron.classList.remove('lb-multi-select-wrap__chevron--open');
+      if (this._unfloat) { this._unfloat(); this._unfloat = null; }
       if (this._list) {
         const list = this._list;
         this._list = null; this._listInstance = null;
         playExit(list, 'lb-dropdown-list--leaving', () => list.remove());
       }
-      this.trigger.focus();
+      if (refocus) this.trigger.focus();
     }
 
     _buildList() {
+      if (this._unfloat) { this._unfloat(); this._unfloat = null; }
       if (this._list) this._list.remove();
 
       // Container holds optional search + scrollable items list.
@@ -8313,6 +8382,7 @@ const LB = (() => {
       // Mount BEFORE instantiating List — constructor scans the DOM.
       const wrap = this.field.querySelector('.lb-multi-select-wrap');
       wrap.appendChild(this._list);
+      this._unfloat = floatList(wrap, this._list, () => this._close(false));
 
       this._listInstance = new List(this._list);
       this._list._lbList = this._listInstance;

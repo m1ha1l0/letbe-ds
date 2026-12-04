@@ -94,6 +94,17 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   stable`. The width is also set as `--lb-scroll-lock-gap` on `<html>`
   while locked, for fixed bars of your own. A measured value, not a
   token.
+- **Open lists escape cards.** A Select inside `.lb-card` opened its
+  list inside the card, and the card's `overflow: hidden` cut it off
+  (midikey finding card-clips-dropdown). The open list of Select,
+  Dropdown and MultiSelect, the Phone country list and the Date Picker
+  popover now sit in the top layer (Popover API, as `LB.Menu` already
+  did), placed under or over the field, so no card, scroll area or
+  z-index context can cut them off. The lists keep the field's width,
+  the date picker keeps its own. They follow the field on scroll and
+  resize and close when the field scrolls out of its box. They stay in
+  place in the DOM, so listeners and CSS that target them keep working.
+  Browsers without the Popover API keep the in-flow drop.
 
 ## [1.25.3] — 2026-12-01
 
