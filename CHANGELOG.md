@@ -173,6 +173,13 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   country, also after `setCountry()` from code, which before left the
   old row marked. Flag images carry `width`/`height` (20, their CSS
   box) and `decoding="async"`; list flags stay `loading="lazy"`.
+- **README: the theming example works on devices in dark mode.** The
+  example set its dark accent only under `[data-theme="dark"]`. theme.css
+  also sets dark values under `@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) }`, which outranks a plain `:root`, so
+  on a device in dark mode the brand accent fell back to the letbe-ds
+  violet, dark switch or not (brain-map finding 3a). The example now
+  sets its dark values in both blocks, and a short note explains why.
 
 ## [1.25.3] — 2026-12-01
 

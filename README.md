@@ -182,10 +182,30 @@ because every component consumes tokens and nothing else:
   --lb-radius-surface: 16px;
   --lb-t-body-m-font-size: 18px;               /* marketing scale, up from 16 */
 }
+/* Dark values go in BOTH dark scopes theme.css uses: the data-theme
+   switch, and the device setting when no data-theme is set. */
 [data-theme="dark"] {
+  --lb-bg-accent: #0f766e;
   --lb-fg-accent: #5eead4;                     /* keep contrast honest per theme */
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --lb-bg-accent: #0f766e;
+    --lb-fg-accent: #5eead4;
+  }
+}
 ```
+
+**Dark mode needs both scopes.** Colour tokens have dark values in
+`theme.css`, set twice: under `[data-theme="dark"]` and, for a device in
+dark mode with no `data-theme` on the page, under
+`@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }`.
+That second selector outranks a plain `:root`, so a colour you set only in
+`:root` loses to the letbe-ds dark value on any device in dark mode, dark
+switch or not, while on a light device the dark switch shows your light
+value. Give every colour you retune its dark value in both blocks, as
+above. Values that do not change per theme (fonts, radii, sizes) go in
+`:root` once.
 
 Rules of thumb: retune **values**, never invent parallel class names; theme at
 the token layer, not per-component; text on saturated fills uses
