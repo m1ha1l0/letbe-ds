@@ -1818,10 +1818,27 @@ const LB = (() => {
       this._triggerEl.setAttribute('aria-describedby', tooltipId);
       this.tooltip.setAttribute('role', 'tooltip');
 
+      // A closed bubble is [hidden] (out of layout), so one near the edge
+      // of a scrolling panel never widens the panel's scroll area.
+      // aria-describedby still reads a hidden description.
+      this.tooltip.hidden = true;
+
       this._triggerEl.addEventListener('mouseenter', () => this._showDelayed());
       this._triggerEl.addEventListener('mouseleave', () => this._hide());
-      this._triggerEl.addEventListener('focus', () => this._showImmediate());
+      // Focus opens it only when the focus ring shows (keyboard), so a
+      // click, or focus a page hands back to the trigger, stays quiet.
+      this._triggerEl.addEventListener('focus', () => {
+        if (this._triggerEl.matches(':focus-visible')) this._showImmediate();
+      });
       this._triggerEl.addEventListener('blur', () => this._hide());
+      // Esc dismisses it without moving focus (WCAG 1.4.13) and stops
+      // there, so a sheet or modal around it stays open.
+      this._triggerEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && this.tooltip.classList.contains('lb-tooltip--open')) {
+          e.stopPropagation();
+          this._hide();
+        }
+      });
     }
 
     _showDelayed() {
@@ -1831,7 +1848,9 @@ const LB = (() => {
 
     _showImmediate() {
       this._cancelTimer();
-      this._fit();
+      clearTimeout(this._idleTimer);
+      this.tooltip.hidden = false;
+      this._fit(); // lays the bubble out (still invisible) before it fades in
       this.tooltip.classList.add('lb-tooltip--open');
     }
 
@@ -1865,7 +1884,16 @@ const LB = (() => {
 
     _hide() {
       this._cancelTimer();
-      this.tooltip.classList.remove('lb-tooltip--open');
+      const t = this.tooltip;
+      if (!t.classList.contains('lb-tooltip--open')) return;
+      t.classList.remove('lb-tooltip--open');
+      // Leave the layout once the fade-out ends (the first transition
+      // listed is opacity; 0 under reduced motion).
+      const ms = (parseFloat(getComputedStyle(t).transitionDuration) || 0) * 1000;
+      clearTimeout(this._idleTimer);
+      this._idleTimer = setTimeout(() => {
+        if (!t.classList.contains('lb-tooltip--open')) t.hidden = true;
+      }, ms);
     }
 
     _cancelTimer() {

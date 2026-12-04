@@ -74,6 +74,16 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   country list. The colour picker listens in the capture phase, so it
   wins over a sheet or modal around it. With nothing open, Esc still
   reaches the sheet or modal and closes it.
+- **Tooltip: quiet on scripted focus, Esc closes it, no scroll when
+  closed.** 3 Heartshuffle findings. `LB.Tooltip` opened on every
+  `focus`, so a page handing focus back to a trigger after a click
+  popped the tooltip up (tooltip-focus-programmatic); it now opens on
+  focus only when the trigger matches `:focus-visible`, so keyboard
+  users still get it. Esc closes an open tooltip without moving focus
+  (WCAG 1.4.13) and stops there. A closed bubble sat at full width in
+  the layout, so one near the edge of a scrolling panel made the panel
+  scroll sideways (tooltip-closed-overflow); it is now `hidden` while
+  closed and leaves the layout after its fade-out.
 
 ## [1.25.3] — 2026-12-01
 

@@ -1898,3 +1898,5 @@ end. "Check" = confirm the library already matches, no change expected.
 - **Menu, popover, select, dropdown, multi-select, date picker, colour
   picker, phone field (Esc).** Code only: Esc closes just the top
   layer. Nothing to check in the library.
+- **Tooltip.** Code only: opens on keyboard focus only, Esc closes it,
+  a closed bubble leaves the layout. Nothing to check in the library.
