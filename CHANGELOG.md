@@ -156,6 +156,14 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   (Heartshuffle finding input-multiline-radius). Its radius is now the
   field radius capped at `--lb-radius-overlay`: no change in the Square,
   Soft and Rounded presets, 12px in Pill. No new token.
+- **Media player keeps the written length with `preload="none"`.**
+  `LB.Media` wrote the media's length into `[data-lb-media-duration]`
+  on start, and before any data that length is unknown, so a length
+  written in the markup ("2:19") turned into 0:00 until Play
+  (mihailo.net finding 80). The label now keeps the written length
+  until the media reports its own. In a playlist it shows the playing
+  row's `.lb-media__track-dur`, also right after a track switch, which
+  before kept the previous track's length with `preload="none"`.
 
 ## [1.25.3] — 2026-12-01
 

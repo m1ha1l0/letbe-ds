@@ -1938,3 +1938,6 @@ end. "Check" = confirm the library already matches, no change expected.
   keep `radius/field` and note the cap on the component, or bind the
   multiline frame to `radius/overlay` (right for Pill, but 12 instead of
   4 in the default theme). No plugin action, no new token.
+- **Media player (length label, mihailo.net 80).** Code only: the
+  length label keeps the written length until the media knows its own.
+  Nothing to check in the library.

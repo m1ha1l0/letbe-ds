@@ -79,6 +79,9 @@
       this.buffered  = el.querySelector('[data-lb-media-buffered]');
       this.curTime   = el.querySelector('[data-lb-media-current]');
       this.durTime   = el.querySelector('[data-lb-media-duration]');
+      // The length written in the markup, shown until the media knows
+      // its own (preload="none" loads nothing before Play).
+      this._authoredDur = this.durTime ? this.durTime.textContent.trim() : '';
       this.muteBtn   = el.querySelector('[data-lb-media-mute]');
       this.volWrap   = el.querySelector('[data-lb-media-volume]');
       this.volInput  = this.volWrap && this.volWrap.querySelector('.lb-media__range');
@@ -130,6 +133,7 @@
           seed.setAttribute('aria-current', 'true');
         }
       }
+      this._seedBtn = this._currentBtn; // the track the authored length belongs to
 
       // Repeat-all mode (Vatroslav finding V7): when the LAST track
       // ends, wrap to track 1 and keep playing instead of stopping.
@@ -1248,6 +1252,9 @@
       const art = btn.getAttribute('data-art');
       if (this.art && art) this.art.src = art; // per-track cover override (optional)
       this.media.load();
+      // load() clears the length without a durationchange event: show
+      // this row's length until the new metadata arrives.
+      this._reflectDuration();
       if (autoplay) this.media.play();
     }
 
@@ -1266,10 +1273,24 @@
     }
 
     _reflectDuration() {
-      if (this.durTime) this.durTime.textContent = fmtTime(this.media.duration);
+      if (this.durTime) {
+        const d = this.media.duration;
+        this.durTime.textContent = isFinite(d) ? fmtTime(d) : this._fallbackDur();
+      }
       if (this.seek && document.activeElement !== this.seek) this._seekText(true);
       // A longer time label ("50:39") can tip the phone band into 2 lines.
       if (this.isVideo) this._fitControls();
+    }
+
+    // Before the media reports a length (preload="none", or a track still
+    // loading): the playing row's own length in a playlist, else the
+    // length authored in [data-lb-media-duration], else 0:00.
+    _fallbackDur() {
+      const row = this._currentBtn && this._currentBtn.querySelector('.lb-media__track-dur');
+      const rowDur = row && row.textContent.trim();
+      if (rowDur) return rowDur;
+      if (this._currentBtn && this._currentBtn !== this._seedBtn) return fmtTime(NaN);
+      return this._authoredDur || fmtTime(NaN);
     }
 
     // VBR MP3s without a Xing/Info header report duration === Infinity,
