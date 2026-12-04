@@ -1900,3 +1900,8 @@ end. "Check" = confirm the library already matches, no change expected.
   layer. Nothing to check in the library.
 - **Tooltip.** Code only: opens on keyboard focus only, Esc closes it,
   a closed bubble leaves the layout. Nothing to check in the library.
+- **Scroll lock (modal, sheet, drawers).** Code only: the page no
+  longer jumps by the scrollbar's width when an overlay opens.
+  `--lb-scroll-lock-gap` is a measured runtime value set on `<html>`
+  while locked (like `--lb-sheet-bar-h`), not a token: the plugin must
+  not register it. Nothing to check in the library.

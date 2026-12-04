@@ -72,20 +72,44 @@ const LB = (() => {
   // overlay. Owners are kept in a Set, so stacked overlays keep the page
   // locked until the last one closes, and a repeated lock or unlock from
   // one owner is a no-op.
+  //
+  // Hiding the overflow also hides a classic scrollbar, so the page got
+  // wider by its width and text rewrapped and jumped. The lock measures
+  // the scroller's width before and after and pads that side by the
+  // difference (0 with overlay scrollbars or scrollbar-gutter: stable),
+  // and publishes it as --lb-scroll-lock-gap on <html> for fixed bars.
   const _scrollLockOwners = new Set();
+  let _scrollLockPad = null;
   function lockScroll(owner) {
     const html = document.documentElement;
     if (!_scrollLockOwners.size && document.body) {
       const b = getComputedStyle(document.body).overflowY;
       const bodyScrolls = (b === 'auto' || b === 'scroll') && document.body.scrollHeight > document.body.clientHeight;
+      const scroller = bodyScrolls ? document.body : html;
+      const before = scroller.clientWidth;
       html.classList.toggle('lb-scroll-locked--body', bodyScrolls);
+      html.classList.add('lb-scroll-locked');
+      const gap = scroller.clientWidth - before;
+      if (gap > 0) {
+        const side = getComputedStyle(scroller).direction === 'rtl' ? 'paddingLeft' : 'paddingRight';
+        _scrollLockPad = { el: scroller, side, prev: scroller.style[side] };
+        scroller.style[side] = `${(parseFloat(getComputedStyle(scroller)[side]) || 0) + gap}px`;
+        html.style.setProperty('--lb-scroll-lock-gap', `${gap}px`);
+      }
     }
     _scrollLockOwners.add(owner);
     html.classList.add('lb-scroll-locked');
   }
   function unlockScroll(owner) {
     _scrollLockOwners.delete(owner);
-    if (!_scrollLockOwners.size) document.documentElement.classList.remove('lb-scroll-locked', 'lb-scroll-locked--body');
+    if (_scrollLockOwners.size) return;
+    const html = document.documentElement;
+    html.classList.remove('lb-scroll-locked', 'lb-scroll-locked--body');
+    if (_scrollLockPad) {
+      _scrollLockPad.el.style[_scrollLockPad.side] = _scrollLockPad.prev;
+      html.style.removeProperty('--lb-scroll-lock-gap');
+      _scrollLockPad = null;
+    }
   }
 
   // ─── MOTION MODE ───────────────────────────────────────────

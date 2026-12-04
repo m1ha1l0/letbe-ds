@@ -84,6 +84,16 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   the layout, so one near the edge of a scrolling panel made the panel
   scroll sideways (tooltip-closed-overflow); it is now `hidden` while
   closed and leaves the layout after its fade-out.
+- **The page no longer jumps when an overlay locks scrolling.**
+  `LB.lockScroll()` hides the page's overflow, which also hid a classic
+  scrollbar, so the page got about 10px wider while a modal, sheet or
+  drawer was open and text rewrapped (Heartshuffle finding
+  scroll-lock-gutter). The lock now measures the scroller's width before
+  and after, pads that side by the difference and removes the padding
+  on unlock. It is 0 with overlay scrollbars or `scrollbar-gutter:
+  stable`. The width is also set as `--lb-scroll-lock-gap` on `<html>`
+  while locked, for fixed bars of your own. A measured value, not a
+  token.
 
 ## [1.25.3] — 2026-12-01
 
