@@ -1926,3 +1926,7 @@ end. "Check" = confirm the library already matches, no change expected.
   `fg/default` too. If the library has a single alert component with a
   red title, add or fix the non-destructive variant so its title binds
   `fg/default`.
+- **Modal, alert icon (found while testing).** Code bug: the icon built
+  by `LB.alert()` had no size and never showed. Check: the alert's icon
+  is 24 (`size/6x`) square, centred on the title line, 8 (`size/2x`)
+  before the title. No change expected.

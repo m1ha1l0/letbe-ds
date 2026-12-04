@@ -145,6 +145,11 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   Otherwise the title keeps the default ink. The non-destructive
   example on the Modal page now carries `.lb-modal--alert`, as its text
   always said.
+- **The icon in `LB.alert()` shows.** The alert icon slot had no size,
+  so the icon `LB.alert()` builds (`danger: true` or `icon`) rendered at
+  0×0 and never showed, since v1.0.0 (found while fixing the colour
+  above). The slot is now `--lb-size-6x` square with the icon filling
+  it, the size the hand-written example already used.
 
 ## [1.25.3] — 2026-12-01
 
