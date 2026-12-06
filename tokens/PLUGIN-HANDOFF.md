@@ -2050,6 +2050,13 @@ end. "Check" = confirm the library already matches, no change expected.
   the message, aligned right, when it does not. Show both: "Low disk
   space" with Review in the row, and "3 rows deleted" plus its message
   with Undo under the text, aligned right.
+- **Neutral toast surface (slice 3 follow-up, owner review).** Change:
+  the neutral toast's fill binds `surface/bg-overlay` (was
+  `surface/bg-elevated`) and its stroke `surface/border-overlay` (was
+  `surface/border-elevated`), the same pair as Menu, Popover and Modal.
+  Keep the 94% fill opacity and the 12 background blur. Check light and
+  dark: light is a lighter fill with a darker stroke, dark is the page
+  colour with the stroke. Status toasts do not change.
 - **Toast action row under the message (slice 3 follow-up 2, owner
   review).** Change: when the action drops under the message it takes
   the full width of the toast's content, so its right edge lines up

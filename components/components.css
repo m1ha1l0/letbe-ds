@@ -4757,8 +4757,12 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 /* ── Neutral toast — the actionable/undo flavor ──────────────
    A neutral event ("Moved to Archive", "3 items deleted") is not a
    status, and under the accent doctrine colour must carry information —
-   so this variant drops status colour and uses the plain elevated surface
-   instead. It follows the theme exactly like the status variants do:
+   so this variant drops status colour and uses the overlay surface
+   instead, the one every floating component (menu, popover, modal,
+   sheet, tooltip) sits on, so toasts and menus read as one family. On
+   the light theme the fill is lighter than the old grey and the border
+   a step darker, so the edge is crisp and the shadow reads as depth.
+   It follows the theme exactly like the status variants do:
    neutral and status toasts share one region and are frequently on screen
    together, so an inverted (dark-on-light) pill would read as a different
    component rather than a sibling. Slightly translucent with a backdrop
@@ -4766,10 +4770,10 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    blur is progressive enhancement, without support it is simply opaque.
    No icon slot: an icon here would imply a status. */
 .lb-toast--neutral {
-  background: color-mix(in srgb, var(--lb-surface-bg-elevated) 94%, transparent);
+  background: color-mix(in srgb, var(--lb-surface-bg-overlay) 94%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-color: var(--lb-surface-border-elevated);
+  border-color: var(--lb-surface-border-overlay);
   border-radius: var(--lb-radius-overlay);
 }
 

@@ -88,6 +88,16 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   the toast under the pointer). Off by default, so existing toasts do
   not change. Screen readers always hear the whole message (finding
   83). The message now sits in `.lb-toast__message`.
+- **Neutral toast on the overlay surface.** The neutral toast was the
+  only floating component on the elevated surface
+  (`--lb-surface-bg-elevated`, the grey one step darker than the page).
+  It now uses the
+  overlay surface and border that menus, popovers, modals and sheets use
+  (`--lb-surface-bg-overlay`, `--lb-surface-border-overlay`), still 94%
+  opaque with the blur. Light theme: a lighter fill and a darker border,
+  so the edge is crisp and the shadow reads as depth (owner review).
+  Dark theme: the fill is the page colour, separated by its border, like
+  the menus. No new tokens.
 - **`.lb-link` works on a `<button>`.** The browser's button box
   (background, border, padding) goes, so a control that changes the page
   in place ("Show more") can look like a link.
