@@ -171,6 +171,24 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   composer popover is 10px taller (80px to 90px with tools and models):
   its footer row was the 22px custom tools and picker, and the model
   picker is now a 32px small button.
+- **Shell drawer covers the chat dock.** On screens 768px wide or
+  less, the open sidebar drawer and its scrim sat under the chat dock:
+  the banner and message box showed on top of the drawer, stayed
+  clickable and typeable while the drawer was open, and hid the
+  drawer's account row (owner review). The dock is `z-index: 50` so it
+  stays above the messages, and nothing kept that inside the main
+  column. `.lb-shell__main` now has `isolation: isolate`, so the drawer
+  and scrim cover the whole column. On desktop this also keeps a
+  peeking icon rail above the dock. Table sticky cells and the dock
+  tray are unchanged.
+- **Composer footer keeps attach and mic on one row.** The footer's
+  right group never shrinks, so with a context budget bar in it (AI
+  chat) the attach and mic buttons wrapped onto 2 rows when the
+  composer was narrow (owner review). The footer is now a named
+  container (`lb-composer-footer`), and under 340px the compact budget
+  bar hides its token count ("38k / 200k") and keeps its bar. Screen
+  readers get the value from the progressbar either way. The popover
+  composer is not a container and does not change.
 
 ## [1.26.0] — 2026-12-06
 

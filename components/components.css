@@ -8144,6 +8144,18 @@ img.lb-list__icon--round { object-fit: cover; }
   gap: var(--lb-size-1x);
 }
 .lb-composer__model { flex: none; position: relative; }
+/* Narrow footer: the right cluster never shrinks, so with a context
+   budget bar in it the attach and mic buttons were left too little
+   room and wrapped onto 2 rows. Under 340px the budget bar's token
+   count steps aside and its bar stays (screen readers get the value
+   from the progressbar either way). The popover composer has no budget
+   bar, so its footer keeps sizing to its content. */
+.lb-composer:not(.lb-composer--popover) .lb-composer__footer {
+  container: lb-composer-footer / inline-size;
+}
+@container lb-composer-footer (max-width: 340px) {
+  .lb-context-budget-bar--compact .lb-context-budget-bar__label { display: none; }
+}
 
 /* Tool toggles are DS chips (.lb-chip, lb-chat.js setTools) and the
    model picker a DS menu (.lb-menu-wrapper with a small ghost trigger
@@ -10176,6 +10188,10 @@ img.lb-list__icon--round { object-fit: cover; }
   min-width: 0;
   display: flex;
   flex-direction: column;
+  /* Keeps the stacking inside the main column (the chat dock is
+     z-index 50 so it stays above the messages), so the mobile drawer
+     and its scrim cover the whole column, dock included. */
+  isolation: isolate;
 }
 .lb-shell__topbar {
   display: flex;
