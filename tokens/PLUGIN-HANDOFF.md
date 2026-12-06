@@ -2082,3 +2082,32 @@ end. "Check" = confirm the library already matches, no change expected.
   normal bottom padding under the action (no negative margin on the
   action in this case). Check "3 rows deleted" and "Moved “Q3 roadmap”
   to Archive": Undo bottom right, right edge under the ✕.
+- **Composer attach and mic (slice 5).** Change: both become ghost S
+  icon button instances (32 box, 16 glyph, `action/fg-ghost-default`;
+  were 20 glyphs in `fg/muted`), icons `plus` and `mic`. Chat, AI chat
+  and dock composers.
+- **Thread jump to bottom (slice 5).** Change: the custom round frame
+  becomes a secondary S icon button instance (32 round box, 16 glyph
+  `chevron-down`) with the `shadow/dropdown` effect. The stroke takes
+  the button's action width (was thin).
+- **Conversation list ⋯ (slice 5).** Change: the custom 20 square
+  frame becomes a ghost XS icon button instance (24 round box, 16 glyph
+  `more-horizontal`, `action/fg-ghost-default`; was `fg/muted`). It sits
+  2 outside the row's top, bottom and right padding edges so the row
+  stays 36 high. Shown on hover, focus, the active row and while its
+  menu is open.
+- **Composer tool toggles (slice 5).** Change: each tool (Web, Code,
+  Image) becomes a Chip instance, label and leading icon. Selected
+  state: the chip's selected variant, with the ✓ in place of the tool's
+  icon (no icon and ✓ side by side). Chip size as the Chip component
+  (12 label, 26.7 high in code).
+- **Composer model picker (slice 5).** Change: the picker becomes a
+  ghost S Button instance with a trailing `chevron-down` (label = model
+  name). Its open state is a Menu instance in radio mode: one item per
+  model, ✓ on the current one, right edge on the trigger's right edge.
+- **Composer footer alignment (slice 5).** Change if the library
+  copied the old offset: attach, mic, tools, the model picker and Send
+  share one vertical centre (the model picker and Send were 2 lower).
+  The footer has 4 (`size/1x`) top padding, in the composer popover
+  too (under its divider). The popover's footer row grows from 22 to
+  32 (the model picker is a 32 S button), so the popover is 10 taller.

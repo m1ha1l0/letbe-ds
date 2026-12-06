@@ -960,6 +960,9 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
    added by initChips); trailing × = removal (Multi-Select field pills
    only). Padding compacts toward whichever indicator is present. */
 .lb-chip:has(> .lb-chip__check) { padding-left: var(--lb-size-2x); }
+/* A chip with a leading icon (a composer tool chip) swaps the icon for
+   the check while selected, so the chip keeps one leading glyph. */
+.lb-chip:has(> .lb-chip__check) > .lb-chip__icon { display: none; }
 .lb-chip:has(> .lb-chip__remove) { padding-right: var(--lb-size-2x); }
 /* Optional label wrapper: a long label ends with "…" and the check or
    the remove stays in the chip. LB.Dropdown's multi-select chips use it. */
@@ -7763,10 +7766,26 @@ img.lb-list__icon--round { object-fit: cover; }
   scrollbar-gutter: stable;
 }
 
+/* Jump to bottom: a small secondary icon button (lb-chat.js writes the
+   classes; its hover stays opaque over the messages). This class adds
+   the float and the fade-in, with the button's own colour and press
+   transitions kept. A bare .lb-thread__jump-pill keeps its own look. */
 .lb-thread__jump-pill {
   position: absolute;
   right: var(--lb-size-4x);
   bottom: var(--lb-size-3x);
+  box-shadow: var(--lb-shadow-dropdown);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui),
+              transform var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui),
+              background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
+              border-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
+              color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
+              scale var(--lb-animation-dur-fast) var(--lb-animation-ease-bounce);
+}
+.lb-thread__jump-pill:not(.lb-icon-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -7777,21 +7796,15 @@ img.lb-list__icon--round { object-fit: cover; }
   border-radius: var(--lb-radius-full);
   background: var(--lb-surface-bg-overlay);
   color: var(--lb-fg-default);
-  box-shadow: var(--lb-shadow-dropdown);
   cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(4px);
-  transition: opacity var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui),
-              transform var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui);
 }
-.lb-thread__jump-pill:hover { background: var(--lb-action-bg-ghost-hover); }
-.lb-thread__jump-pill:focus-visible {
+.lb-thread__jump-pill:not(.lb-icon-btn):hover { background: var(--lb-action-bg-ghost-hover); }
+.lb-thread__jump-pill:not(.lb-icon-btn):focus-visible {
   outline: var(--lb-border-width-medium) solid var(--lb-border-focus);
   outline-offset: var(--lb-size-0-5x);
 }
-.lb-thread__jump-pill [data-lb-icon],
-.lb-thread__jump-pill svg {
+.lb-thread__jump-pill:not(.lb-icon-btn) [data-lb-icon],
+.lb-thread__jump-pill:not(.lb-icon-btn) svg {
   width: var(--lb-size-4x);
   height: var(--lb-size-4x);
 }
@@ -8052,8 +8065,10 @@ img.lb-list__icon--round { object-fit: cover; }
 .lb-composer-chip__remove [data-lb-icon],
 .lb-composer-chip__remove svg { width: var(--lb-size-3x); height: var(--lb-size-3x); }
 
-/* Attach button (leading +) */
-[data-lb-composer-attach] {
+/* Attach (leading +) and mic: small ghost icon buttons in the markup
+   (lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small). Bare markup from
+   older pages keeps the look below. */
+[data-lb-composer-attach]:not(.lb-icon-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -8069,15 +8084,14 @@ img.lb-list__icon--round { object-fit: cover; }
   transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
               color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui);
 }
-[data-lb-composer-attach]:hover {
+[data-lb-composer-attach]:not(.lb-icon-btn):hover {
   background: var(--lb-action-bg-ghost-hover);
   color: var(--lb-fg-default);
 }
-[data-lb-composer-attach] [data-lb-icon],
-[data-lb-composer-attach] svg { width: var(--lb-size-5x); height: var(--lb-size-5x); }
+[data-lb-composer-attach]:not(.lb-icon-btn) [data-lb-icon],
+[data-lb-composer-attach]:not(.lb-icon-btn) svg { width: var(--lb-size-5x); height: var(--lb-size-5x); }
 
-/* Mic button — same look as attach, sits in actions row */
-[data-lb-composer-mic] {
+[data-lb-composer-mic]:not(.lb-icon-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -8093,19 +8107,23 @@ img.lb-list__icon--round { object-fit: cover; }
   transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
               color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui);
 }
-[data-lb-composer-mic]:hover {
+[data-lb-composer-mic]:not(.lb-icon-btn):hover {
   background: var(--lb-action-bg-ghost-hover);
   color: var(--lb-fg-default);
 }
-[data-lb-composer-mic] [data-lb-icon],
-[data-lb-composer-mic] svg { width: var(--lb-size-5x); height: var(--lb-size-5x); }
+[data-lb-composer-mic]:not(.lb-icon-btn) [data-lb-icon],
+[data-lb-composer-mic]:not(.lb-icon-btn) svg { width: var(--lb-size-5x); height: var(--lb-size-5x); }
 
-/* Footer row: tools left, model picker right */
+/* Footer row: tools left, model picker right. The 4px top padding
+   sits on the row (it was on the right cluster only, which put the
+   right side 2px below the left), so both clusters share one centre
+   line. */
 .lb-composer__footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--lb-size-2x);
+  padding-top: var(--lb-size-1x);
 }
 /* Right cluster of the footer: model selector + send/stop. The input
    row above holds ONLY the textarea (full width) — all actions live in
@@ -8115,95 +8133,22 @@ img.lb-list__icon--round { object-fit: cover; }
   align-items: center;
   gap: var(--lb-size-2x);
   flex-shrink: 0;
-  padding-top: var(--lb-size-1x);
   flex-wrap: wrap;
 }
+/* align-items: center so a tool chip keeps its own height beside the
+   32px attach and mic buttons. */
 .lb-composer__tools {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--lb-size-1x);
 }
 .lb-composer__model { flex: none; position: relative; }
 
-/* Tool toggle chips */
-.lb-composer-tool {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--lb-size-1x);
-  padding: var(--lb-size-0-5x) var(--lb-size-2x);
-  background: transparent;
-  border: var(--lb-border-width-thin) solid var(--lb-border-muted);
-  border-radius: var(--lb-radius-full);
-  color: var(--lb-fg-muted);
-  font-family: var(--lb-t-body-s-font-family);
-  font-size: var(--lb-t-body-s-font-size);
-  cursor: pointer;
-  transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
-              color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
-              border-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui);
-}
-.lb-composer-tool:hover {
-  border-color: var(--lb-border-strong);
-  color: var(--lb-fg-default);
-}
-.lb-composer-tool--active {
-  background: var(--lb-action-bg-selected);
-  border-color: var(--lb-action-border-selected);
-  color: var(--lb-action-fg-selected);
-}
-.lb-composer-tool__icon {
-  display: inline-flex;
-  width: var(--lb-size-3-5x);
-  height: var(--lb-size-3-5x);
-}
-
-/* Model picker */
-.lb-composer-model {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--lb-size-1x);
-  padding: var(--lb-size-0-5x) var(--lb-size-2x);
-  background: transparent;
-  border: none;
-  border-radius: var(--lb-radius-interactive);
-  color: var(--lb-fg-muted);
-  font-family: var(--lb-t-body-s-font-family);
-  font-size: var(--lb-t-body-s-font-size);
-  cursor: pointer;
-  transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui);
-}
-.lb-composer-model:hover {
-  background: var(--lb-action-bg-ghost-hover);
-  color: var(--lb-fg-default);
-}
-.lb-composer-model__chevron { width: var(--lb-size-3-5x); height: var(--lb-size-3-5x); }
-.lb-composer-model__menu {
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  margin-bottom: var(--lb-size-1x);
-  min-width: 200px;
-  background: var(--lb-surface-bg-overlay);
-  border: var(--lb-border-width-thin) solid var(--lb-surface-border-overlay);
-  border-radius: var(--lb-radius-overlay);
-  box-shadow: var(--lb-shadow-dropdown);
-  padding: var(--lb-size-1x) 0;
-  z-index: 100;
-}
-.lb-composer-model__item {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: var(--lb-size-1x) var(--lb-size-3x);
-  background: transparent;
-  border: none;
-  color: var(--lb-fg-default);
-  font-family: var(--lb-t-body-m-font-family);
-  font-size: var(--lb-t-body-m-font-size);
-  cursor: pointer;
-}
-.lb-composer-model__item:hover { background: var(--lb-action-bg-ghost-hover); }
-.lb-composer-model__item--active { color: var(--lb-fg-accent); font-weight: var(--lb-t-label-m-font-weight); }
+/* Tool toggles are DS chips (.lb-chip, lb-chat.js setTools) and the
+   model picker a DS menu (.lb-menu-wrapper with a small ghost trigger
+   and a radio .lb-menu, setModels). .lb-composer-tool and
+   .lb-composer-model stay on them as hooks. */
 
 /* Slash command palette — appears anchored to the bottom of the
    composer card, opens above the input. Auto-removes when slash
@@ -8561,33 +8506,27 @@ img.lb-list__icon--round { object-fit: cover; }
   font-weight: var(--lb-font-weight-medium);
   line-height: 1;
 }
+/* Row actions: an xs ghost icon button (24px box, 16px glyph; lb-chat.js
+   writes the classes). The negative margin keeps the 36px row and the
+   glyph where they were. It shows on hover, focus, the open row and
+   while its menu is open; the opacity fade joins the button's own
+   transitions. */
 .lb-conv__kebab {
   flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--lb-size-5x);
-  height: var(--lb-size-5x);
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: var(--lb-radius-interactive);
-  color: var(--lb-fg-muted);
-  cursor: pointer;
+  margin-block: calc(-1 * var(--lb-size-0-5x));
+  margin-inline-end: calc(-1 * var(--lb-size-0-5x));
   opacity: 0;
-  transition: opacity var(--lb-animation-dur-fast) var(--lb-animation-ease-ui);
+  transition: opacity var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
+              background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
+              border-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
+              color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
+              scale var(--lb-animation-dur-fast) var(--lb-animation-ease-bounce);
 }
 .lb-conv:hover .lb-conv__kebab,
 .lb-conv:focus-within .lb-conv__kebab,
 .lb-conv--active .lb-conv__kebab,
 .lb-conv .lb-conv__kebab[aria-expanded="true"] { opacity: 1; }
-.lb-conv__kebab:hover { background: var(--lb-action-bg-ghost-hover); color: var(--lb-fg-default); }
-.lb-conv__kebab:focus-visible {
-  opacity: 1;
-  outline: var(--lb-border-width-action) solid var(--lb-border-default);
-  outline-offset: -2px;
-}
-.lb-conv__kebab svg { width: 16px; height: 16px; }
+.lb-conv__kebab:focus-visible { opacity: 1; }
 
 /* Kebab popover surface — positioning only. The .lb-menu primitive
    already supplies background, border, radius, shadow, item styling.

@@ -384,10 +384,12 @@
       if (!this._jumpBtn) {
         this._jumpBtn = document.createElement('button');
         this._jumpBtn.type = 'button';
-        this._jumpBtn.className = 'lb-thread__jump-pill';
+        // A small secondary icon button; .lb-thread__jump-pill adds the
+        // float (position, shadow) and the fade-in.
+        this._jumpBtn.className = 'lb-icon-btn lb-icon-btn--secondary lb-icon-btn--small lb-thread__jump-pill';
         this._jumpBtn.setAttribute('data-lb-thread-jump', '');
         this._jumpBtn.setAttribute('aria-label', 'Jump to bottom');
-        this._jumpBtn.innerHTML = '<span data-lb-icon="chevron-down" aria-hidden="true"></span>';
+        this._jumpBtn.innerHTML = '<span class="lb-icon-btn__icon" data-lb-icon="chevron-down" aria-hidden="true"></span>';
         el.appendChild(this._jumpBtn);
         // Ask the icon system to swap the placeholder for SVG.
         if (window.LB && window.LB.initIcons) window.LB.initIcons(this._jumpBtn);
@@ -758,6 +760,10 @@
   //       </div>
   //     </div>
   //   </div>
+  // Optional attach and mic: small ghost icon buttons, e.g.
+  //   <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-composer-attach aria-label="Attach files">...</button>
+  // setTools() renders DS toggle chips (.lb-chip) and setModels() a DS
+  // menu (a small ghost button opening a radio .lb-menu).
   //
   // Public API at el._lbComposer:
   //   getValue() / setValue(t) / clear() / focus()
@@ -994,7 +1000,9 @@
     // ── Tool toggles ──────────────────────────────────────────
     setTools(tools) {
       if (!this._toolsEl) return;
-      this._toolsEl.innerHTML = '';
+      // Only the tool chips go: the attach and mic buttons can share
+      // this container.
+      this._tools.forEach((t) => t.el.remove());
       this._tools.clear();
       (tools || []).forEach((t) => this.addTool(t));
     }
@@ -1007,31 +1015,33 @@
       const label = opts.label || id;
       const icon = opts.icon || null;
       const active = !!opts.active;
+      // A DS toggle chip: LB.init wires the selection (the class, the
+      // leading check that replaces the icon, aria-pressed and
+      // lb-chip-toggle); the composer mirrors it in its own event.
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'lb-composer-tool';
+      btn.className = 'lb-chip lb-composer-tool' + (active ? ' lb-chip--selected' : '');
       btn.dataset.toolId = id;
-      btn.setAttribute('aria-pressed', String(active));
       let html = '';
-      if (icon) html += '<span class="lb-composer-tool__icon" data-lb-icon="' + icon + '" aria-hidden="true"></span>';
-      html += '<span class="lb-composer-tool__label">' + escapeHtml(label) + '</span>';
+      if (icon) html += '<span class="lb-chip__icon" data-lb-icon="' + escapeHtml(icon) + '" aria-hidden="true"></span>';
+      html += '<span class="lb-chip__label">' + escapeHtml(label) + '</span>';
       btn.innerHTML = html;
       this._toolsEl.appendChild(btn);
-      if (window.LB && window.LB.initIcons) window.LB.initIcons(btn);
-      btn.addEventListener('click', () => this.toggleTool(id));
-      this._tools.set(id, { id, label, icon, active, el: btn });
+      const tool = { id, label, icon, active, el: btn };
+      this._tools.set(id, tool);
+      btn.addEventListener('lb-chip-toggle', (e) => {
+        tool.active = !!(e.detail && e.detail.selected);
+        this.el.dispatchEvent(new CustomEvent('lb-composer-tool-toggle', {
+          bubbles: true, detail: { id, active: tool.active },
+        }));
+      });
+      if (window.LB && window.LB.init) window.LB.init(btn);
       return btn;
     }
 
     toggleTool(id) {
       const t = this._tools.get(id);
-      if (!t) return;
-      t.active = !t.active;
-      t.el.setAttribute('aria-pressed', String(t.active));
-      t.el.classList.toggle('lb-composer-tool--active', t.active);
-      this.el.dispatchEvent(new CustomEvent('lb-composer-tool-toggle', {
-        bubbles: true, detail: { id, active: t.active },
-      }));
+      if (t) t.el.click();
     }
 
     getTools() {
@@ -1051,7 +1061,7 @@
     setModel(id) {
       if (!this._models.find((m) => m.id === id)) return;
       this._currentModel = id;
-      this._renderModelPicker();
+      this._syncModelPicker();
       this.el.dispatchEvent(new CustomEvent('lb-composer-model-change', {
         bubbles: true, detail: { id },
       }));
@@ -1059,45 +1069,52 @@
 
     getModel() { return this._currentModel; }
 
+    // A DS menu: a small ghost button with a chevron opens a radio
+    // .lb-menu whose check marks the current model. Built once per
+    // setModels(); picking a model or setModel() only moves the check
+    // and the label.
     _renderModelPicker() {
       if (!this._modelEl) return;
+      if (this._modelMenu && this._modelMenu._lbMenu) this._modelMenu._lbMenu.destroy();
       this._modelEl.innerHTML = '';
+      this._modelMenu = null;
       if (!this._models.length) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'lb-menu-wrapper';
+      wrap.setAttribute('data-lb-menu', '');
+      wrap.dataset.lbMenuMode = 'radio';
+      wrap.dataset.lbMenuAlign = 'end';
+      wrap.innerHTML = ''
+        + '<button type="button" class="lb-menu__trigger lb-btn lb-btn--ghost lb-btn--small lb-composer-model">'
+        +   '<span class="lb-composer-model__label"></span>'
+        +   '<span class="lb-btn__icon" data-lb-icon="chevron-down" aria-hidden="true"></span>'
+        + '</button>'
+        + '<ul class="lb-menu lb-list lb-composer-model__menu">'
+        + this._models.map((m) => '<li><button type="button" class="lb-list__item" data-lb-id="' + escapeHtml(m.id) + '">'
+          + '<span class="lb-list__check" data-lb-icon="check" aria-hidden="true"></span>'
+          + '<span class="lb-list__label">' + escapeHtml(m.label) + '</span></button></li>').join('')
+        + '</ul>';
+      this._modelEl.appendChild(wrap);
+      this._modelMenu = wrap;
+      this._syncModelPicker();
+      wrap.addEventListener('lb-menu-select', (e) => {
+        const id = e.detail && e.detail.item && e.detail.item.dataset.lbId;
+        if (id && id !== this._currentModel) this.setModel(id);
+      });
+      if (window.LB) {
+        if (window.LB.Menu) wrap._lbMenu = new window.LB.Menu(wrap);
+        if (window.LB.initIcons) window.LB.initIcons(wrap);
+      }
+    }
+
+    _syncModelPicker() {
+      const wrap = this._modelMenu;
+      if (!wrap) return;
       const current = this._models.find((m) => m.id === this._currentModel) || this._models[0];
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'lb-composer-model';
-      btn.innerHTML = ''
-        + '<span class="lb-composer-model__label">' + escapeHtml(current.label) + '</span>'
-        + '<span class="lb-composer-model__chevron" data-lb-icon="chevron-down" aria-hidden="true"></span>';
-      // Build a tiny inline dropdown using existing patterns (no
-      // dependency on LB.Dropdown for Slice 4 minimum — popover-style
-      // menu inline below the button).
-      const menu = document.createElement('div');
-      menu.className = 'lb-composer-model__menu';
-      menu.hidden = true;
-      this._models.forEach((m) => {
-        const item = document.createElement('button');
-        item.type = 'button';
-        item.className = 'lb-composer-model__item';
-        if (m.id === current.id) item.classList.add('lb-composer-model__item--active');
-        item.textContent = m.label;
-        item.addEventListener('click', () => {
-          this.setModel(m.id);
-          menu.hidden = true;
-        });
-        menu.appendChild(item);
+      wrap.querySelector('.lb-composer-model__label').textContent = current.label;
+      wrap.querySelectorAll('.lb-list__item').forEach((it) => {
+        it.classList.toggle('lb-list__item--checked', it.dataset.lbId === current.id);
       });
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        menu.hidden = !menu.hidden;
-      });
-      document.addEventListener('click', (e) => {
-        if (!this._modelEl.contains(e.target)) menu.hidden = true;
-      });
-      this._modelEl.appendChild(btn);
-      this._modelEl.appendChild(menu);
-      if (window.LB && window.LB.initIcons) window.LB.initIcons(btn);
     }
 
     // ── Slash commands ────────────────────────────────────────
@@ -1869,7 +1886,7 @@
       if (c.unread && c.unread > 0) {
         html += '<span class="lb-conv__unread">' + (c.unread > 99 ? '99+' : c.unread) + '</span>';
       }
-      html += '<button type="button" class="lb-conv__kebab" data-lb-conv-kebab aria-label="More actions" aria-haspopup="menu" aria-expanded="false"><span data-lb-icon="more-horizontal" aria-hidden="true"></span></button>';
+      html += '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-conv__kebab" data-lb-conv-kebab aria-label="More actions" aria-haspopup="menu" aria-expanded="false"><span class="lb-icon-btn__icon" data-lb-icon="more-horizontal" aria-hidden="true"></span></button>';
       html += '</li>';
       return html;
     }

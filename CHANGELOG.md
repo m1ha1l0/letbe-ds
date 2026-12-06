@@ -135,6 +135,42 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   shown (and again when web fonts load): the action gets its own row,
   its right edge on the toast's content edge under the ✕, 12px above it
   and the toast's full padding below.
+- **Chat attach, mic, jump to bottom and the conversation ⋯ are icon
+  buttons (slice 5).** Attach and mic are small ghost icon buttons in
+  the chat, AI chat and dock composers: 32px box, 16px glyph in the
+  default text colour (were 20px muted glyphs). The jump to bottom
+  button is a small secondary icon button with the dropdown shadow:
+  same 32px round box and fill, the border takes the button's width,
+  and its hover stays opaque over the messages. The conversation list
+  ⋯ is an xs ghost icon button (24px round box, 16px glyph, default
+  text colour; was a 20px square, muted at rest), and a negative margin
+  keeps rows 36px high. Bare attach, mic and jump markup without the
+  button classes keeps the old look.
+- **Composer tool toggles are chips.** `addTool()` and `setTools()`
+  write each tool as a `.lb-chip` (`lb-composer-tool` stays as a hook),
+  so tools take the chip's border, hover, selected colours and
+  `aria-pressed`. While a tool is on, the chip's ✓ replaces its icon (a
+  new chip rule: a chip with an icon and the ✓ shows only the ✓).
+  `toggleTool(id)` clicks the chip, and `lb-composer-tool-toggle` still
+  fires once per toggle with `{ id, active }`. The `.lb-composer-tool*`
+  CSS is gone.
+- **Composer model picker is a Menu.** The picker is a small ghost
+  button with a chevron (`.lb-menu__trigger lb-btn lb-btn--ghost
+  lb-btn--small`) that opens a radio `.lb-menu`, aligned to the
+  trigger's right edge, with a ✓ on the current model. Keyboard, focus
+  return, outside click and the top layer come from `LB.Menu`.
+  `setModel()`, `setModels()` and `lb-composer-model-change` work as
+  before. The `.lb-composer-model*` dropdown CSS is gone, and changing
+  the model list no longer leaves the old picker's document listeners
+  behind.
+- **Composer footer fixes.** `setTools()` emptied the whole tools row,
+  attach and mic included. It now removes only the tools it added. The
+  model picker and Send sat 2px lower than attach, mic and the tools:
+  the footer now holds the 4px top padding, so every footer control
+  shares one centre and the card composers keep their height. The
+  composer popover is 10px taller (80px to 90px with tools and models):
+  its footer row was the 22px custom tools and picker, and the model
+  picker is now a 32px small button.
 
 ## [1.26.0] — 2026-12-06
 

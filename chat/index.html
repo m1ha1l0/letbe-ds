@@ -233,12 +233,12 @@ bubble.setBodyText('Reset.');</code></pre>
     <p class="gallery-section__desc">The composer is a workbench, not just a textarea and a send button. Five new pieces:</p>
 
     <ol class="gallery-section__desc">
-      <li><strong>Attach button</strong> (leading <code class="lb-code">+</code>) opens a file picker. Drag-and-drop anywhere on the composer card also works &mdash; including <strong>folders</strong> (uses <code class="lb-code">webkitGetAsEntry()</code>). The whole card highlights on drag-over.</li>
+      <li><strong>Attach button</strong> (leading <code class="lb-code">+</code>, a small ghost icon button: <code class="lb-code">lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small</code> plus <code class="lb-code">data-lb-composer-attach</code>) opens a file picker. Drag-and-drop anywhere on the composer card also works &mdash; including <strong>folders</strong> (uses <code class="lb-code">webkitGetAsEntry()</code>). The whole card highlights on drag-over.</li>
       <li><strong>Context chips</strong> appear above the textarea. Each is removable; clicking the &times; removes the chip and emits <code class="lb-code">lb-composer-chip-remove</code>. Programmatic API: <code class="lb-code">composer.addChip({label, kind, data})</code> / <code class="lb-code">removeChip(id)</code> / <code class="lb-code">getChips()</code> / <code class="lb-code">clearChips()</code>.</li>
-      <li><strong>Tool toggle chips</strong> below the input. Consumer registers tools with <code class="lb-code">composer.setTools([...])</code> &mdash; pass <code class="lb-code">{id, label, icon, active}</code>. Each click toggles <code class="lb-code">aria-pressed</code> and emits <code class="lb-code">lb-composer-tool-toggle</code>. <code class="lb-code">composer.getTools()</code> returns the active IDs.</li>
-      <li><strong>Model picker</strong> right-side dropdown. <code class="lb-code">composer.setModels([...], defaultId)</code>; emits <code class="lb-code">lb-composer-model-change</code>.</li>
+      <li><strong>Tool toggle chips</strong> below the input. Consumer registers tools with <code class="lb-code">composer.setTools([...])</code> &mdash; pass <code class="lb-code">{id, label, icon, active}</code>. Each tool is a DS toggle chip (<code class="lb-code">.lb-chip</code>): a click selects it, a check replaces its icon, <code class="lb-code">aria-pressed</code> follows, and the composer emits <code class="lb-code">lb-composer-tool-toggle</code>. <code class="lb-code">composer.getTools()</code> returns the active IDs.</li>
+      <li><strong>Model picker</strong> on the right: a DS menu, a small ghost button that opens a radio menu with a check on the current model. <code class="lb-code">composer.setModels([...], defaultId)</code>; emits <code class="lb-code">lb-composer-model-change</code>.</li>
       <li><strong>Slash command palette</strong> &mdash; type <code class="lb-code">/</code> in an empty composer to open. Filter by typing. <kbd>&uarr;/&darr;</kbd> navigates, <kbd>Enter</kbd> selects, <kbd>Esc</kbd> closes. Consumer registers commands with <code class="lb-code">composer.registerCommand({id, label, hint, run})</code>. Commands either run a callback or just emit <code class="lb-code">lb-composer-command</code> for the consumer to handle.</li>
-      <li><strong>Mic button</strong> (per Q8) emits <code class="lb-code">lb-composer-voice-request</code>. No voice handling shipped &mdash; consumer wires speech recognition (web Speech API, whisper, etc.).</li>
+      <li><strong>Mic button</strong> (per Q8, a small ghost icon button with <code class="lb-code">data-lb-composer-mic</code>) emits <code class="lb-code">lb-composer-voice-request</code>. No voice handling shipped &mdash; consumer wires speech recognition (web Speech API, whisper, etc.).</li>
     </ol>
 
     <p class="gallery-section__desc">The expanded submit event detail now carries everything the consumer needs to call their model: <code class="lb-code">{value, chips, tools, model}</code>.</p>
@@ -471,10 +471,10 @@ df.describe()</pre>
         </div>
         <div class="lb-composer__footer">
           <div class="lb-composer__tools" data-lb-composer-tools>
-            <button type="button" data-lb-composer-attach aria-label="Attach files">
+            <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-composer-attach aria-label="Attach files">
               <span data-lb-icon="plus" aria-hidden="true"></span>
             </button>
-            <button type="button" data-lb-composer-mic aria-label="Voice">
+            <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-composer-mic aria-label="Voice">
               <span data-lb-icon="mic" aria-hidden="true"></span>
             </button>
           </div>
