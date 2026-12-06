@@ -7170,6 +7170,10 @@ const LB = (() => {
       // notice the message AND decide about the action. Set to 0 for the
       // strictest WCAG 2.2.1 reading (persist until dismissed).
       this.autoDismissWithAction = options.autoDismissWithAction ?? 10000;
+      // Line limit for the message: 0 = off (the whole message shows).
+      // A cut message ends with "…" and opens in full on hover, on tap
+      // and while focus is inside the toast. Per toast: show({ lines }).
+      this.lines = options.lines ?? 0;
       this._region = document.querySelector('.lb-toast-region');
       if (!this._region) {
         this._region = document.createElement('div');
@@ -7180,7 +7184,9 @@ const LB = (() => {
 
     // action: { label, onClick } — exactly one, per the snackbar convention
     // (two or more choices belong in a dialog). dismissOnAction defaults true.
-    show({ variant = 'info', title, message, icon, duration, action, dismissOnAction = true } = {}) {
+    // icon: a DS icon name ('lock') or SVG markup. lines: the message's
+    // line limit for this toast (overrides the manager's; 0 = off).
+    show({ variant = 'info', title, message, icon, duration, action, dismissOnAction = true, lines } = {}) {
       const id = uid('toast');
       const toast = document.createElement('div');
       toast.className = `lb-toast lb-toast--${variant}`;
@@ -7200,17 +7206,40 @@ const LB = (() => {
       };
 
       // The neutral variant carries no status, so it takes no icon —
-      // an icon there would imply one.
-      const glyph = variant === 'neutral' ? (icon || '') : (icon || iconMap[variant] || '');
+      // an icon there would imply one. A string without markup is a DS
+      // icon name: the slot itself carries data-lb-icon, so the glyph
+      // fills the 24px slot.
+      const iconName = typeof icon === 'string' && icon.trim() && !icon.trim().startsWith('<') ? icon.trim() : '';
+      const glyph = iconName ? '' : (variant === 'neutral' ? (icon || '') : (icon || iconMap[variant] || ''));
+      const iconHtml = iconName
+        ? `<span class="lb-toast__icon" data-lb-icon="${_escapeHtml(iconName)}" aria-hidden="true"></span>`
+        : (glyph ? `<span class="lb-toast__icon" aria-hidden="true">${glyph}</span>` : '');
+      const maxLines = Math.max(0, parseInt(lines ?? this.lines, 10) || 0);
+      if (maxLines && message) {
+        toast.classList.add('lb-toast--clamp');
+        toast.style.setProperty('--_lb-toast-lines', String(maxLines));
+      }
+      // The close and the action are the DS buttons: a small ghost icon
+      // button and a small secondary button. Their own classes stay as
+      // hooks (and style bare markup from older pages).
       toast.innerHTML = `
-        ${glyph ? `<span class="lb-toast__icon" aria-hidden="true">${glyph}</span>` : ''}
+        ${iconHtml}
         <div class="lb-toast__body">
           ${title ? `<strong class="lb-toast__title">${title}</strong>` : ''}
-          ${message || ''}
+          ${message ? `<div class="lb-toast__message">${message}</div>` : ''}
         </div>
-        ${action ? `<button type="button" class="lb-toast__action">${_escapeHtml(String(action.label ?? ''))}</button>` : ''}
-        <button type="button" class="lb-toast__close" aria-label="Dismiss">${SVG_CLOSE}</button>
+        ${action ? `<button type="button" class="lb-btn lb-btn--secondary lb-btn--small lb-toast__action">${_escapeHtml(String(action.label ?? ''))}</button>` : ''}
+        <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-toast__close" aria-label="Dismiss"><span class="lb-icon-btn__icon" aria-hidden="true">${SVG_CLOSE}</span></button>
       `;
+      if (iconName) initIcons(toast);
+      // Tap opens a cut message (touch has no hover); a second tap
+      // closes it again. Clicks on the buttons are left alone.
+      if (maxLines && message) {
+        toast.addEventListener('click', (e) => {
+          if (e.target.closest('button, a')) return;
+          toast.classList.toggle('lb-toast--expanded');
+        });
+      }
 
       const closeBtn = toast.querySelector('.lb-toast__close');
       closeBtn.addEventListener('click', () => this.dismiss(id));

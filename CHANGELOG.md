@@ -58,6 +58,32 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   same box: a small button shows the 24px icon, a medium one the 32px
   icon. For an icon that must read at a glance without a bigger target
   (Heartshuffle finding icon-btn-big-glyph).
+- **Toast close is a small ghost icon button.** `LB.ToastManager` writes
+  the close as `lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small`: a
+  32px target with a 16px ✕ (was a 24px ✕ with no target around it),
+  the icon button's hover, pressed and focus ring, and the default text
+  colour at rest (was muted). A negative `size-1x` margin keeps it in
+  the toast's 24px row, so toast heights do not change and the ✕ stays
+  centred on the status icon.
+- **Toast action is a small secondary button.** The action was a chip
+  drawn from `currentColor` (16% fill, 42% border) that read as a grey
+  filled chip next to sites' outlined buttons (Heartshuffle finding
+  toast-action-filled). It is now `lb-btn lb-btn--secondary
+  lb-btn--small`: outlined, 32px high, the button's own hover, pressed
+  and focus. Contrast passes on all 5 toast colours in both themes.
+  `.lb-toast__close` and `.lb-toast__action` stay as hooks; bare
+  markup without the button classes keeps the old look.
+- **New: toast icon by name.** `show({ icon: 'lock' })` draws the DS
+  icon at the full 24px slot in the variant's colour (mihailo.net
+  finding 61). Before, only SVG markup worked, and a
+  `<span data-lb-icon>` inside the slot drew a 14px glyph. SVG markup
+  still works.
+- **New: toast `lines` option.** `show({ lines: 2 })` or
+  `new LB.ToastManager({ lines: 2 })` ends a longer message with "…"
+  after that many lines. Hover, a tap, or focus inside the toast shows
+  the whole message; a second tap closes it again. Off by default, so
+  existing toasts do not change. Screen readers always hear the whole
+  message (finding 83). The message now sits in `.lb-toast__message`.
 
 ## [1.26.0] — 2026-12-06
 

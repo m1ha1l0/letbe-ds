@@ -20,7 +20,7 @@
     <h1 class="gallery-section__title" style="font-size: var(--lb-t-heading-l-font-size); line-height: var(--lb-t-heading-l-line-height);">Toast</h1>
     <p class="gallery-section__desc">Brief non-blocking notification appearing bottom-right. Four status variants (info, success, warning, danger) plus <strong>neutral</strong> — the actionable flavor: a floating elevated-surface pill for events that carry an <strong>Undo</strong> rather than a status. Auto-dismiss after 5 seconds by default. Use for transient confirmations (saved, copied) or non-blocking errors — the warning and danger variants still announce assertively. For critical errors use Banner or Modal.</p>
     <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>a11y (built in):</strong> each toast carries its own live semantics — info and success render as <code class="lb-code">role="status"</code> + <code class="lb-code">aria-live="polite"</code>, warning and danger as <code class="lb-code">role="alert"</code> + <code class="lb-code">aria-live="assertive"</code>. The status glyph is <code class="lb-code">aria-hidden</code> decoration and the dismiss control is a real <code class="lb-code">button</code> with <code class="lb-code">aria-label="Dismiss"</code> and its own <code class="lb-code">:focus-visible</code> ring. Auto-dismiss is opt-out for anyone who needs more time: pass <code class="lb-code">duration: 0</code> to <code class="lb-code">show()</code> for one toast, or <code class="lb-code">new LB.ToastManager({ autoDismiss: 0 })</code> for all of them, and the toast stays until it is dismissed. Timers also pause while the pointer is over a toast or focus is inside it. <strong>A toast carrying an action gets double the reading time</strong> — 10s instead of 5s — because the reader has to take in the message and decide about the action; its timer pauses the moment the pointer or focus arrives. A timed action is still a time limit on functionality under WCAG 2.2.1 (Level A), so the strictest reading is one call away: <code class="lb-code">duration: 0</code> for a single toast, or <code class="lb-code">new LB.ToastManager({ autoDismissWithAction: 0 })</code> to make every actionable toast persist. An actionable toast is also always <code class="lb-code">role="status"</code>, never <code class="lb-code">alert</code>, since assertive announcements race the button. <kbd>Esc</kbd> dismisses a toast while focus is inside it. One caveat the pattern cannot solve: a control inside a live region is not reliably reachable for assistive tech, so the action must be <strong>safe to ignore</strong> — always leave a durable path to the same operation (a Trash view, a history panel).</p>
-    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> Instantiate once: <code class="lb-code">const mgr = new LB.ToastManager(); mgr.show({ variant, title, message })</code> — the region is created on first use and <code class="lb-code">show()</code> returns an id for <code class="lb-code">mgr.dismiss(id)</code>. Add <code class="lb-code">action: { label, onClick }</code> for the undo flavor (pair it with <code class="lb-code">variant: 'neutral'</code>); exactly one action is supported by design — two or more choices belong in a Modal. The action closes the toast after firing unless you pass <code class="lb-code">dismissOnAction: false</code>. Options: <code class="lb-code">duration</code> (ms, <code class="lb-code">0</code> = persist), <code class="lb-code">icon</code> (neutral takes none by default), and <code class="lb-code">new LB.ToastManager({ autoDismiss })</code> for the global default.</p>
+    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> Instantiate once: <code class="lb-code">const mgr = new LB.ToastManager(); mgr.show({ variant, title, message })</code> — the region is created on first use and <code class="lb-code">show()</code> returns an id for <code class="lb-code">mgr.dismiss(id)</code>. Add <code class="lb-code">action: { label, onClick }</code> for the undo flavor (pair it with <code class="lb-code">variant: 'neutral'</code>); exactly one action is supported by design — two or more choices belong in a Modal. The action closes the toast after firing unless you pass <code class="lb-code">dismissOnAction: false</code>. Options: <code class="lb-code">duration</code> (ms, <code class="lb-code">0</code> = persist), <code class="lb-code">icon</code> (a DS icon name such as <code class="lb-code">'lock'</code>, drawn at the 24px slot in the variant's colour, or SVG markup; neutral takes none by default), <code class="lb-code">lines</code> (a line limit for the message, off by default), and <code class="lb-code">new LB.ToastManager({ autoDismiss, lines })</code> for the global defaults. The close is a small ghost icon button and the action a small secondary button.</p>
 <hr class="gallery-desc-divider">
 
 <h2 class="gallery-section__title">Toast Demo</h2>
@@ -37,6 +37,7 @@
       <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-undo">Archive item</button>
       <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-undo-title">Delete 3 rows</button>
       <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-action-status">Status toast + action</button>
+      <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-icon-name">Icon by name</button>
     </div>
 
     <h2 class="gallery-section__title">Long text</h2>
@@ -44,6 +45,13 @@
     <div class="gallery-row">
       <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-long-path">Long file path</button>
       <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-long-action">Long path + action</button>
+    </div>
+
+    <h2 class="gallery-section__title">Line limit — <code class="lb-code">lines</code></h2>
+    <p class="gallery-section__desc">Off by default, so the whole message shows. With <code class="lb-code">lines: 2</code> a longer message ends with "…" after 2 lines and opens in full on hover, on tap, or while focus is inside the toast; a second tap closes it again. Screen readers always hear the whole message. Set it per toast in <code class="lb-code">show({ lines })</code>, or for every toast with <code class="lb-code">new LB.ToastManager({ lines: 2 })</code> (<code class="lb-code">lines: 0</code> on one toast turns it off again).</p>
+    <div class="gallery-row">
+      <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-lines">Long message, lines: 2</button>
+      <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-lines-action">Long message + action, lines: 2</button>
     </div>
 
   </section>
@@ -74,12 +82,19 @@
       action: { label: 'Undo', onClick: () => toastMgr.show({ variant: 'neutral', message: 'Rows restored', duration: 3000 }) } });
     bind('toast-action-status', { variant: 'success', title: 'Changes published', message: 'Live for everyone on the workspace.',
       action: { label: 'View', onClick: () => {} } });
+    bind('toast-icon-name', { variant: 'info', icon: 'lock', title: 'Locked', message: 'Only owners can edit this page.' });
     // Long unbroken text: placeholder paths with no hyphens, so nothing
     // offers the browser a break point.
     bind('toast-long-path', { variant: 'success', title: 'Export saved',
       message: 'Saved as /home/user/Documents/exports/quarterly_report_final_2026_12_02_v3_approved.pdf' });
     bind('toast-long-action', { variant: 'neutral',
       message: 'Moved /home/user/Projects/archive/a3f9c2e1b7d4f8a6c0e2b9d1e5f7a2c4b6d8e0f1.zip to Trash',
+      action: { label: 'Undo', onClick: () => toastMgr.show({ variant: 'neutral', message: 'Restored', duration: 3000 }) } });
+    // Line limit: a long message cut after 2 lines.
+    bind('toast-lines', { variant: 'success', title: 'Export saved', lines: 2,
+      message: 'Saved as /home/user/Documents/exports/quarterly_report_final_2026_12_02_v3_approved.pdf after merging 14 sheets into one export for the review.' });
+    bind('toast-lines-action', { variant: 'neutral', lines: 2,
+      message: 'Moved 24 files from Projects to Archive. Shared links to them stop working, and people with access lose it until you move them back.',
       action: { label: 'Undo', onClick: () => toastMgr.show({ variant: 'neutral', message: 'Restored', duration: 3000 }) } });
   });
 </script>

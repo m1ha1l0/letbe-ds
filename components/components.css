@@ -4709,9 +4709,22 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    the close and the action out of it. */
 .lb-toast__body   { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--lb-fg-default); }
 .lb-toast__title  { font-weight: var(--lb-font-weight-semibold); display: block; margin-bottom: 0.1em; }
-.lb-toast__close  { background: none; border: none; padding: 0; cursor: pointer; color: var(--lb-fg-muted); display: flex; flex-shrink: 0; }
-.lb-toast__close:hover { color: var(--lb-fg-default); }
-.lb-toast__close:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); border-radius: var(--lb-radius-2); }
+/* Line limit (LB.ToastManager lines option): the message ends with "…"
+   after --_lb-toast-lines lines and opens in full on hover, while focus
+   is inside the toast, or after a tap (.lb-toast--expanded). The text
+   stays in the DOM, so screen readers always hear all of it. */
+.lb-toast--clamp .lb-toast__message { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--_lb-toast-lines); line-clamp: var(--_lb-toast-lines); overflow: hidden; }
+.lb-toast--clamp:hover .lb-toast__message,
+.lb-toast--clamp:focus-within .lb-toast__message,
+.lb-toast--expanded .lb-toast__message { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+/* Close: a small ghost icon button (32px box, 16px glyph). The negative
+   margin lets the 32px target sit in the toast's 24px row, so the toast
+   keeps its height and the glyph stays centred on the status icon. */
+.lb-toast__close.lb-icon-btn { margin: calc(-1 * var(--lb-size-1x)); }
+/* Bare .lb-toast__close from older markup keeps its own look. */
+.lb-toast__close:not(.lb-icon-btn)  { background: none; border: none; padding: 0; cursor: pointer; color: var(--lb-fg-muted); display: flex; flex-shrink: 0; }
+.lb-toast__close:not(.lb-icon-btn):hover { color: var(--lb-fg-default); }
+.lb-toast__close:not(.lb-icon-btn):focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); border-radius: var(--lb-radius-2); }
 
 /* ── Neutral toast — the actionable/undo flavor ──────────────
    A neutral event ("Moved to Archive", "3 items deleted") is not a
@@ -4733,14 +4746,17 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
   align-items: center;
 }
 
-/* ── Toast action — exactly one, never a filled button ───────
-   Styled from currentColor so one rule works on every variant: a quiet
-   chip on the toast's own ink. Deliberately not .lb-btn — a filled or
-   accented button in a transient surface pulls more attention than the
-   message it belongs to. */
-.lb-toast__action {
-  flex-shrink: 0;
-  align-self: center;
+/* ── Toast action — exactly one, a small secondary button ────
+   lb.js writes .lb-btn--secondary.lb-btn--small: outlined, never filled
+   or accented, so it does not pull more attention than the message. The
+   contrast holds on every toast tint in both themes. The negative block
+   margin lets the 32px button sit in the toast's 24px row, like the
+   close. */
+.lb-toast__action { flex-shrink: 0; align-self: center; }
+.lb-toast__action.lb-btn { margin-block: calc(-1 * var(--lb-size-1x)); }
+/* Bare .lb-toast__action from older markup keeps its own quiet chip,
+   styled from currentColor so it works on every variant. */
+.lb-toast__action:not(.lb-btn) {
   padding: var(--lb-size-1x) var(--lb-size-3x);
   background: color-mix(in srgb, currentColor 16%, transparent);
   border: var(--lb-border-width-thin) solid color-mix(in srgb, currentColor 42%, transparent);
@@ -4754,8 +4770,8 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
   white-space: nowrap;
   transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui);
 }
-.lb-toast__action:hover { background: color-mix(in srgb, currentColor 28%, transparent); border-color: color-mix(in srgb, currentColor 60%, transparent); }
-.lb-toast__action:focus-visible {
+.lb-toast__action:not(.lb-btn):hover { background: color-mix(in srgb, currentColor 28%, transparent); border-color: color-mix(in srgb, currentColor 60%, transparent); }
+.lb-toast__action:not(.lb-btn):focus-visible {
   outline: var(--lb-border-width-medium) solid currentColor;
   outline-offset: var(--lb-size-0-5x);
 }

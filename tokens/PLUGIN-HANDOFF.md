@@ -2013,3 +2013,25 @@ end. "Check" = confirm the library already matches, no change expected.
 - **Icon button: large glyph (slice 2).** Change: a boolean or variant
   "large glyph" on S (icon 24, `size/6x`) and M (icon 32, `size/8x`),
   same box size.
+- **Toast close (slice 3).** Change: the close becomes a ghost S icon
+  button instance (32 box, 16 icon `x`, `action/fg-ghost-default`, was
+  a 24 `fg/muted` glyph). In code it has a -4 margin (`size/1x`) on
+  every side so it takes 24 in the layout: in Figma, keep the row
+  height and place the 32 instance so the icon's centre lines up with
+  the status icon's centre (absolute position or negative spacing),
+  right edge 4 into the right padding. Every variant (info, success,
+  warning, danger, neutral).
+- **Toast action (slice 3).** Change: the action becomes a secondary S
+  button instance (32 high, `action/bg-secondary-default`,
+  `action/border-secondary-default`, label `action/fg-secondary-default`),
+  replacing the custom chip with node-opacity fill and border layers.
+  Same -4 top and bottom margin idea as the close: the toast keeps its
+  height. Every variant that shows an action.
+- **Toast message line limit (slice 3).** Change if the library wants
+  to show it: an optional "2 lines" toast example whose message text
+  layer has max lines 2 with ellipsis (Figma: truncate text, max lines
+  2). Off by default in code, so the default toast is unchanged.
+- **Toast icon by name (slice 3).** Code only: any DS icon can sit in
+  the 24 icon slot, in the variant's `fg/*` colour. Check: the icon slot
+  is a 24 instance swap that accepts any `icons/*` component. No change
+  expected unless the slot only takes the 4 status glyphs.
