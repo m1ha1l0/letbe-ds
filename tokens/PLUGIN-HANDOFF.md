@@ -1955,3 +1955,6 @@ end. "Check" = confirm the library already matches, no change expected.
   segmented component (each size, with and without icon, full width)
   has the stroke, inside, following the pill radius; resting and hover
   segments have none.
+- **Retired textarea classes (brain-map 2b).** Code only: a console
+  warning when a page still uses `.lb-textarea`. Nothing to check in
+  the library.

@@ -199,6 +199,13 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   ring, about 3:1 against the track in light and dark (WCAG 1.4.11),
   paired with the shadow the way the interactive card pairs them on
   hover. The light theme gains the same thin grey ring. No new token.
+- **A console warning names the retired textarea classes.**
+  `.lb-textarea` and `.lb-textarea-field` were folded into
+  `.lb-input--multiline` and `.lb-field` in May and have no CSS left, so
+  a page still using them showed a bare browser textarea with no error
+  (brain-map finding 2b). At window load lb.js now warns once for each
+  retired class it finds and names the replacement, next to the
+  existing "controller is not loaded" warning. No CSS alias comes back.
 
 ## [1.25.3] — 2026-12-01
 

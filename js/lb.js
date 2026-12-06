@@ -9837,7 +9837,16 @@ const LB = (() => {
       if (_registered.some((r) => r.selector === sel || (name && r.name === name))) return;
       console.warn(`letbe-ds: found ${sel} but its controller is not loaded — include js/components/${file} after lb.js.`);
     });
+    // Retired class names have no CSS left, so the markup renders bare
+    // without an error. Name the replacement once, at the same moment.
+    _RETIRED_CLASSES.forEach(([sel, use]) => {
+      if (document.querySelector(sel)) console.warn(`letbe-ds: ${sel} was retired and has no styles — use ${use}.`);
+    });
   }
+  const _RETIRED_CLASSES = [
+    ['.lb-textarea', '<textarea class="lb-input lb-input--multiline"> (see the Input page)'],
+    ['.lb-textarea-field', '.lb-field around the multiline input'],
+  ];
   if (typeof window !== 'undefined') {
     if (document.readyState === 'complete') _warnMissingModules();
     else window.addEventListener('load', _warnMissingModules);
