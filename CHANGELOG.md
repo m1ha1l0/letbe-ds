@@ -5,6 +5,16 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+## [1.26.0] — 2026-12-06
+
+Minor: block 1 of the consumer findings. Long words wrap or end with "…"
+everywhere instead of breaking out of their box, Esc closes only the top
+layer, open lists float above cards, a click on a kanban card stays a
+click, overlays no longer shift the page, the alert dialog is red only
+when destructive, and the selected segment shows in dark mode. New:
+`.lb-chip__label` and the read-only `LB.interaction` table. Intentional
+visual changes. No new tokens and no renames.
+
 - **Composer Stop hides at rest.** The Stop button showed beside Send
   while nothing was streaming (mihailo.net finding 82). The composer
   buttons carry only `data-lb-composer-*` attributes, so their own
