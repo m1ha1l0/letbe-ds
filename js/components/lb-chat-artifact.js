@@ -25,7 +25,7 @@
  *   - LB.Tabs                                          (Preview / Code)
  *   - LB.Select                                        (artifact + version)
  *   - LB.CodeBlock                                     (Code tab body)
- *   - .lb-icon-btn + .lb-btn--ghost / .lb-btn--primary (toolbar buttons)
+ *   - .lb-icon-btn + .lb-icon-btn--ghost              (toolbar buttons)
  *   - .lb-segmented (none here — see ChatWorkspace)
  *
  * Dependencies — all from the public LB API:
@@ -147,7 +147,7 @@
         +     '<span class="lb-artifact__icon" data-lb-artifact-icon data-lb-icon="file" aria-hidden="true"></span>'
         +     '<div class="lb-artifact__title" data-lb-artifact-title>Artifact</div>'
         +   '</div>'
-        +   '<button type="button" class="lb-icon-btn lb-icon-btn--small lb-btn--ghost lb-artifact__close" data-lb-artifact-close aria-label="Close artifact">'
+        +   '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-artifact__close" data-lb-artifact-close aria-label="Close artifact">'
         +     '<span data-lb-icon="x" aria-hidden="true"></span>'
         +   '</button>'
         + '</div>'
@@ -165,9 +165,9 @@
         +     '<div class="lb-select-wrap"></div>'
         +   '</div>'
         +   '<div class="lb-artifact__actions">'
-        +     '<button type="button" class="lb-icon-btn lb-icon-btn--small lb-btn--ghost" data-lb-artifact-copy aria-label="Copy source"><span data-lb-icon="copy" aria-hidden="true"></span></button>'
-        +     '<button type="button" class="lb-icon-btn lb-icon-btn--small lb-btn--ghost" data-lb-artifact-download aria-label="Download"><span data-lb-icon="download" aria-hidden="true"></span></button>'
-        +     '<button type="button" class="lb-icon-btn lb-icon-btn--small lb-btn--ghost" data-lb-artifact-share aria-label="Share"><span data-lb-icon="share-2" aria-hidden="true"></span></button>'
+        +     '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-artifact-copy aria-label="Copy source"><span data-lb-icon="copy" aria-hidden="true"></span></button>'
+        +     '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-artifact-download aria-label="Download"><span data-lb-icon="download" aria-hidden="true"></span></button>'
+        +     '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-artifact-share aria-label="Share"><span data-lb-icon="share-2" aria-hidden="true"></span></button>'
         +   '</div>'
         + '</div>';
 

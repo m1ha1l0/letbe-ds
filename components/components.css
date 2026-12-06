@@ -4490,9 +4490,9 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-datepicker__select-option { padding: var(--lb-size-1x) var(--lb-size-2x); font-size: var(--lb-t-body-s-font-size); color: var(--lb-fg-default); cursor: pointer; transition: background var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
 .lb-datepicker__select-option:hover { background: var(--lb-action-bg-ghost-hover); }
 .lb-datepicker__select-option--selected { font-weight: var(--lb-font-weight-semibold); color: var(--lb-fg-accent); }
-.lb-datepicker__nav-btn { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; border: none; background: none; color: var(--lb-fg-default); cursor: pointer; flex-shrink: 0; padding: var(--lb-size-2x); transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
-.lb-datepicker__nav-btn:hover { background: var(--lb-action-bg-ghost-hover); }
-.lb-datepicker__nav-btn:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
+/* Prev / next arrows: lb.js builds them as small ghost icon buttons
+   (same as the calendar's). .lb-datepicker__nav-btn stays on them as a
+   hook only, with no styling of its own. */
 .lb-datepicker__weekday { font-family: var(--lb-t-body-xs-font-family); font-size: var(--lb-t-body-xs-font-size); font-weight: var(--lb-t-body-xs-font-weight); color: var(--lb-fg-muted); text-align: center; padding-bottom: var(--lb-size-2x); width: var(--lb-size-10x); }
 .lb-datepicker__cell { padding: var(--lb-size-0-5x); text-align: center; }
 .lb-datepicker__day { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--lb-radius-field); border: none; background: none; font-family: var(--lb-t-body-m-font-family); font-size: var(--lb-t-body-m-font-size); font-weight: var(--lb-t-body-m-font-weight); color: var(--lb-fg-default); cursor: pointer; transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); line-height: 1; }
@@ -7772,11 +7772,14 @@ img.lb-list__icon--round { object-fit: cover; }
   flex: none;
 }
 
-/* Send / stop buttons — sized consistently with the icon-btn rhythm
-   on the rest of the system. The two share the same physical slot;
-   only one is visible at a time based on composer state. */
-[data-lb-composer-send],
-[data-lb-composer-stop] {
+/* Send / stop buttons share one slot; only one shows at a time based
+   on composer state. The markup is a small primary icon button (send)
+   and a small secondary icon button (stop), so .lb-icon-btn owns their
+   look. The :not(.lb-icon-btn) rules below are the fallback for
+   older bare markup (<button data-lb-composer-send>) and match the
+   icon button at rest. */
+[data-lb-composer-send]:not(.lb-icon-btn),
+[data-lb-composer-stop]:not(.lb-icon-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -7789,27 +7792,27 @@ img.lb-list__icon--round { object-fit: cover; }
   transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
               color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui);
 }
-[data-lb-composer-send] {
+[data-lb-composer-send]:not(.lb-icon-btn) {
   background: var(--lb-action-bg-primary-default);
   color: var(--lb-action-fg-primary-default);
 }
-[data-lb-composer-send]:hover:not(:disabled) {
+[data-lb-composer-send]:not(.lb-icon-btn):hover:not(:disabled) {
   background: var(--lb-action-bg-primary-hover);
 }
-[data-lb-composer-send]:disabled {
+[data-lb-composer-send]:not(.lb-icon-btn):disabled {
   background: var(--lb-action-bg-primary-disabled);
   color: var(--lb-action-fg-primary-disabled);
   cursor: default;
 }
-[data-lb-composer-stop] {
+[data-lb-composer-stop]:not(.lb-icon-btn) {
   background: var(--lb-action-bg-secondary-default);
   color: var(--lb-action-fg-secondary-default);
   border: var(--lb-border-width-action) solid var(--lb-action-border-secondary-default);
 }
-[data-lb-composer-stop]:hover {
+[data-lb-composer-stop]:not(.lb-icon-btn):hover {
   background: var(--lb-action-bg-secondary-hover);
 }
-/* The composer buttons carry no lb- class, so the global
+/* Bare composer buttons carry no lb- class, so the global
    [class*="lb-"][hidden] rule misses them and their own display wins
    over the browser's [hidden]. The script hides Send while streaming
    and Stop at rest; consumers may hide attach or mic. */
@@ -7817,10 +7820,10 @@ img.lb-list__icon--round { object-fit: cover; }
 [data-lb-composer-stop][hidden],
 [data-lb-composer-attach][hidden],
 [data-lb-composer-mic][hidden] { display: none; }
-[data-lb-composer-send] [data-lb-icon],
-[data-lb-composer-stop] [data-lb-icon],
-[data-lb-composer-send] svg,
-[data-lb-composer-stop] svg {
+[data-lb-composer-send]:not(.lb-icon-btn) [data-lb-icon],
+[data-lb-composer-stop]:not(.lb-icon-btn) [data-lb-icon],
+[data-lb-composer-send]:not(.lb-icon-btn) svg,
+[data-lb-composer-stop]:not(.lb-icon-btn) svg {
   width: var(--lb-size-4x);
   height: var(--lb-size-4x);
 }

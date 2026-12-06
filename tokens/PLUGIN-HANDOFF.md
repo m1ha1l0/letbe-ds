@@ -1958,3 +1958,32 @@ end. "Check" = confirm the library already matches, no change expected.
 - **Retired textarea classes (brain-map 2b).** Code only: a console
   warning when a page still uses `.lb-textarea`. Nothing to check in
   the library.
+
+### 54. Block 2 button rebuild (v1.27.0) — library check list — no plugin action, no new tokens
+
+Every button-like part inside a component becomes a real button or
+icon button instance (mihailo.net finding 82, report in
+`audits/button-reuse-2026-12-01.md`, section 8 lists the library parts).
+Every change reuses existing tokens. One entry per slice, added as each
+slice lands; the owner hands the whole list to a library session at the
+end. "Check" = confirm the library already matches, no change expected.
+"Change" = the library must be updated.
+
+- **Composer Send and Stop (slice 1).** Code: Send is a small primary
+  icon button, Stop a small secondary icon button, same 32 box and 16
+  icon as before. Change if the library draws them as custom circles:
+  swap Send for an icon button instance (primary, S, icon `send`) and
+  Stop for one (secondary, S, icon `square-rounded`), in the chat, AI
+  chat and dock composers and the composer popover.
+- **Artifact panel toolbar (slice 1).** Code only: Close, Copy,
+  Download and Share were already icon buttons, their class is
+  cleaned up. Check: they are ghost S icon button instances. No change
+  expected.
+- **Date picker arrows (slice 1).** Code: the prev and next arrows are
+  small ghost icon buttons, same 32 circle and 16 arrow as before.
+  Change if the library draws them as custom frames: swap for ghost S
+  icon button instances (icons `arrow-left`, `arrow-right`), in the day
+  view and the month view header.
+- **Toast close and action, code block Save (slice 1).** Code only:
+  the action label is escaped, the close has `type="button"`, Save is
+  announced "Save as file". Nothing to check in the library.

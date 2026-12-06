@@ -39,7 +39,7 @@
  *   - LB.Composer                                  the composer engine
  *   - .lb-popover                                  surface chrome
  *   - .lb-composer + .lb-composer__row             markup
- *   - .lb-icon-btn + .lb-btn--ghost                buttons
+ *   - .lb-icon-btn (primary send, secondary stop)  buttons
  *
  * No bespoke surface, no bespoke composer skin.
  */
@@ -98,8 +98,8 @@
       +   '<div class="lb-composer__row">'
       +     '<textarea data-lb-composer-input placeholder="' + escapeAttr(placeholder) + '" rows="1"></textarea>'
       +     '<div class="lb-composer__actions">'
-      +       '<button type="button" class="lb-icon-btn lb-icon-btn--small lb-btn--ghost" data-lb-composer-send aria-label="Send"><span data-lb-icon="send" aria-hidden="true"></span></button>'
-      +       '<button type="button" class="lb-icon-btn lb-icon-btn--small lb-btn--ghost" data-lb-composer-stop aria-label="Stop" hidden><span data-lb-icon="square-rounded" aria-hidden="true"></span></button>'
+      +       '<button type="button" class="lb-icon-btn lb-icon-btn--primary lb-icon-btn--small" data-lb-composer-send aria-label="Send"><span data-lb-icon="send" aria-hidden="true"></span></button>'
+      +       '<button type="button" class="lb-icon-btn lb-icon-btn--secondary lb-icon-btn--small" data-lb-composer-stop aria-label="Stop" hidden><span data-lb-icon="square-rounded" aria-hidden="true"></span></button>'
       +     '</div>'
       +   '</div>';
     // Footer only present if we have tools or models.

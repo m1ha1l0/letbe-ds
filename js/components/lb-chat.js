@@ -753,8 +753,8 @@
   //     <div class="lb-composer__row">
   //       <textarea data-lb-composer-input placeholder="..."></textarea>
   //       <div class="lb-composer__actions">
-  //         <button data-lb-composer-send>...</button>
-  //         <button data-lb-composer-stop hidden>...</button>
+  //         <button class="lb-icon-btn lb-icon-btn--primary lb-icon-btn--small" data-lb-composer-send>...</button>
+  //         <button class="lb-icon-btn lb-icon-btn--secondary lb-icon-btn--small" data-lb-composer-stop hidden>...</button>
   //       </div>
   //     </div>
   //   </div>

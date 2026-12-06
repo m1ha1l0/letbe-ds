@@ -5189,7 +5189,7 @@ const LB = (() => {
     _actionsHtml() {
       const buttons = [];
       if (!this.noCopy)   buttons.push(this._buttonHtml('copy',  'Copy',  'Copy code to clipboard'));
-      if (!this.noSave)   buttons.push(this._buttonHtml('save',  'Save',  'Download as file'));
+      if (!this.noSave)   buttons.push(this._buttonHtml('save',  'Save',  'Save as file'));
       if (this.showOpen)  buttons.push(this._buttonHtml('open',  'Open',  'Open in editor'));
       if (this.showApply) buttons.push(this._buttonHtml('apply', 'Apply', 'Apply this change', true));
       if (!buttons.length) return '';
@@ -5833,8 +5833,8 @@ const LB = (() => {
 
       const prevBtn = document.createElement('button');
       prevBtn.type = 'button';
-      prevBtn.className = 'lb-datepicker__nav-btn';
-      prevBtn.innerHTML = SVG_ARROW_LEFT;
+      prevBtn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-datepicker__nav-btn';
+      prevBtn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_ARROW_LEFT + '</span>';
       prevBtn.setAttribute('aria-label', 'Previous month');
       prevBtn.addEventListener('click', () => this._shiftMonth(-1));
 
@@ -5872,8 +5872,8 @@ const LB = (() => {
 
       const nextBtn = document.createElement('button');
       nextBtn.type = 'button';
-      nextBtn.className = 'lb-datepicker__nav-btn';
-      nextBtn.innerHTML = SVG_ARROW_RIGHT;
+      nextBtn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-datepicker__nav-btn';
+      nextBtn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_ARROW_RIGHT + '</span>';
       nextBtn.setAttribute('aria-label', 'Next month');
       nextBtn.addEventListener('click', () => this._shiftMonth(1));
 
@@ -5998,8 +5998,8 @@ const LB = (() => {
 
       const prevBtn = document.createElement('button');
       prevBtn.type = 'button';
-      prevBtn.className = 'lb-datepicker__nav-btn';
-      prevBtn.innerHTML = SVG_ARROW_LEFT;
+      prevBtn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-datepicker__nav-btn';
+      prevBtn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_ARROW_LEFT + '</span>';
       prevBtn.setAttribute('aria-label', 'Previous year');
       prevBtn.addEventListener('click', () => { this._viewYear--; this._renderMonthGrid(); });
 
@@ -6019,8 +6019,8 @@ const LB = (() => {
 
       const nextBtn = document.createElement('button');
       nextBtn.type = 'button';
-      nextBtn.className = 'lb-datepicker__nav-btn';
-      nextBtn.innerHTML = SVG_ARROW_RIGHT;
+      nextBtn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-datepicker__nav-btn';
+      nextBtn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_ARROW_RIGHT + '</span>';
       nextBtn.setAttribute('aria-label', 'Next year');
       nextBtn.addEventListener('click', () => { this._viewYear++; this._renderMonthGrid(); });
 
@@ -7208,8 +7208,8 @@ const LB = (() => {
           ${title ? `<strong class="lb-toast__title">${title}</strong>` : ''}
           ${message || ''}
         </div>
-        ${action ? `<button type="button" class="lb-toast__action">${action.label}</button>` : ''}
-        <button class="lb-toast__close" aria-label="Dismiss">${SVG_CLOSE}</button>
+        ${action ? `<button type="button" class="lb-toast__action">${_escapeHtml(String(action.label ?? ''))}</button>` : ''}
+        <button type="button" class="lb-toast__close" aria-label="Dismiss">${SVG_CLOSE}</button>
       `;
 
       const closeBtn = toast.querySelector('.lb-toast__close');

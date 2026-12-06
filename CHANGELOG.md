@@ -5,6 +5,35 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+Block 2 of the consumer findings: every button inside a component is a
+real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
+`audits/button-reuse-2026-12-01.md`). No new tokens.
+
+- **Composer Send and Stop are icon buttons.** The demo markup and the
+  composer popover now write Send as `lb-icon-btn lb-icon-btn--primary
+  lb-icon-btn--small` and Stop as `lb-icon-btn lb-icon-btn--secondary
+  lb-icon-btn--small`, so the icon button owns their look. The
+  composer's own `[data-lb-composer-send|stop]` rules now apply only to
+  bare markup (`:not(.lb-icon-btn)`), so pages with the old markup look
+  the same as before. At rest both measure the same as before in light
+  and dark. Disabled Send (shown while a message is sending) takes the
+  icon button's disabled look: the arrow is readable instead of nearly
+  invisible. In the composer popover, hovering Send or Stop no longer
+  turns them see-through: they carried `lb-btn--ghost`, whose hover won.
+- **Artifact toolbar buttons use `lb-icon-btn--ghost`.** Close, Copy,
+  Download and Share mixed the text button's `lb-btn--ghost` into the
+  icon button. No visible change.
+- **Date picker arrows are small ghost icon buttons,** the same as the
+  calendar's. Size, colour and the 16px arrow are unchanged in light and
+  dark. `.lb-datepicker__nav-btn` stays on them as a hook with no
+  styling of its own.
+- **Toast action label is text.** `action.label` went into the toast as
+  HTML, so a label built from user text could inject markup. It is now
+  escaped. The toast close button has `type="button"`.
+- **Code block Save says "Save".** Screen readers announced the Save
+  button as "Download as file", a name without the visible word (WCAG
+  2.5.3). It is now "Save as file".
+
 ## [1.26.0] — 2026-12-06
 
 Minor: block 1 of the consumer findings. Long words wrap or end with "…"
