@@ -48,7 +48,7 @@
     </div>
 
     <h2 class="gallery-section__title">Line limit — <code class="lb-code">lines</code></h2>
-    <p class="gallery-section__desc">Off by default, so the whole message shows. With <code class="lb-code">lines: 2</code> a longer message ends with "…" after 2 lines and opens in full on hover, on tap, or while focus is inside the toast; a second tap closes it again. Screen readers always hear the whole message. Set it per toast in <code class="lb-code">show({ lines })</code>, or for every toast with <code class="lb-code">new LB.ToastManager({ lines: 2 })</code> (<code class="lb-code">lines: 0</code> on one toast turns it off again).</p>
+    <p class="gallery-section__desc">Off by default, so the whole message shows. With <code class="lb-code">lines: 2</code> a longer message ends with "…" after 2 lines and gets a <strong>Show more</strong> button that opens the whole message and turns into <strong>Show less</strong>. The button only appears when the text is really cut, and with an action it sits on the left of the action's row. Screen readers always hear the whole message. Set it per toast in <code class="lb-code">show({ lines })</code>, or for every toast with <code class="lb-code">new LB.ToastManager({ lines: 2 })</code> (<code class="lb-code">lines: 0</code> on one toast turns it off again).</p>
     <div class="gallery-row">
       <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-lines">Long message, lines: 2</button>
       <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-lines-action">Long message + action, lines: 2</button>

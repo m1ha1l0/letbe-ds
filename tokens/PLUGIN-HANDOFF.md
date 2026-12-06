@@ -2030,7 +2030,11 @@ end. "Check" = confirm the library already matches, no change expected.
 - **Toast message line limit (slice 3).** Change if the library wants
   to show it: an optional "2 lines" toast example whose message text
   layer has max lines 2 with ellipsis (Figma: truncate text, max lines
-  2). Off by default in code, so the default toast is unchanged.
+  2), and a "Show more" text button under it: the Link component, small,
+  subtle (`fg/muted`, underlined), 12 (`size/3x`) under the message. With
+  an action, "Show more" sits on the left of the action's row and the
+  action on the right. An open state shows the whole message and "Show
+  less". Off by default in code, so the default toast is unchanged.
 - **Toast icon by name (slice 3).** Code only: any DS icon can sit in
   the 24 icon slot, in the variant's `fg/*` colour. Check: the icon slot
   is a 24 instance swap that accepts any `icons/*` component. No change

@@ -80,10 +80,17 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   still works.
 - **New: toast `lines` option.** `show({ lines: 2 })` or
   `new LB.ToastManager({ lines: 2 })` ends a longer message with "…"
-  after that many lines. Hover, a tap, or focus inside the toast shows
-  the whole message; a second tap closes it again. Off by default, so
-  existing toasts do not change. Screen readers always hear the whole
-  message (finding 83). The message now sits in `.lb-toast__message`.
+  after that many lines. A cut message gets a "Show more" button under
+  it (a small subtle link, `.lb-toast__more`) that opens the whole
+  message and turns into "Show less"; with an action, it sits on the
+  left of the action's row. Hover, focus and taps do not open the toast
+  (owner review: opening on hover is not a common pattern, and it moved
+  the toast under the pointer). Off by default, so existing toasts do
+  not change. Screen readers always hear the whole message (finding
+  83). The message now sits in `.lb-toast__message`.
+- **`.lb-link` works on a `<button>`.** The browser's button box
+  (background, border, padding) goes, so a control that changes the page
+  in place ("Show more") can look like a link.
 - **Toast close sits top right in every variant; the action moves under
   a longer message.** The neutral toast centred its close and action
   vertically while the status toasts kept the close at the top, so a

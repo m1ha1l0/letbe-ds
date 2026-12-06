@@ -1014,6 +1014,10 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 .lb-link--large  { font-size: var(--lb-t-action-l-font-size); line-height: var(--lb-t-action-l-line-height); letter-spacing: var(--lb-t-action-l-letter-spacing); }
 .lb-link--subtle { color: var(--lb-fg-muted); }
 .lb-link--subtle:hover { color: var(--lb-fg-default); }
+/* A link-styled <button>, for a control that changes the page in place
+   ("Show more"): the browser's button box goes, so it matches the
+   anchor. */
+button.lb-link { background: none; border: 0; padding: 0; text-align: start; }
 /* Link in running text (--inline): plain inline, so a link inside a
    sentence wraps word by word like the text around it (the inline-flex
    base is one unbreakable box that drops whole to the next line), and it
@@ -4731,13 +4735,16 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-toast__body { padding-block-start: max(0px, calc((var(--lb-size-6x) - 1lh) / 2)); }
 .lb-toast__title  { font-weight: var(--lb-font-weight-semibold); display: block; margin-bottom: 0.1em; }
 /* Line limit (LB.ToastManager lines option): the message ends with "…"
-   after --_lb-toast-lines lines and opens in full on hover, while focus
-   is inside the toast, or after a tap (.lb-toast--expanded). The text
-   stays in the DOM, so screen readers always hear all of it. */
+   after --_lb-toast-lines lines. When the text is really cut, lb.js
+   shows a "Show more" button (.lb-toast__more, a small subtle link) that
+   opens the whole message (.lb-toast--expanded) and turns into "Show
+   less" (the Atlassian flag pattern: opening is always a visible,
+   deliberate control, never hover). It starts the row under the message,
+   with the action on the right of the same row. The text stays in the
+   DOM, so screen readers always hear all of it. */
 .lb-toast--clamp .lb-toast__message { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--_lb-toast-lines); line-clamp: var(--_lb-toast-lines); overflow: hidden; }
-.lb-toast--clamp:hover .lb-toast__message,
-.lb-toast--clamp:focus-within .lb-toast__message,
 .lb-toast--expanded .lb-toast__message { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+.lb-toast__more { align-self: center; }
 /* Close: a small ghost icon button (32px box, 16px glyph). The negative
    margin lets the 32px target sit in the toast's 24px row, so the toast
    keeps its height and the glyph stays centred on the status icon. */

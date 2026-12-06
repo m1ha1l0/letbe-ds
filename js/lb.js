@@ -7171,8 +7171,8 @@ const LB = (() => {
       // strictest WCAG 2.2.1 reading (persist until dismissed).
       this.autoDismissWithAction = options.autoDismissWithAction ?? 10000;
       // Line limit for the message: 0 = off (the whole message shows).
-      // A cut message ends with "…" and opens in full on hover, on tap
-      // and while focus is inside the toast. Per toast: show({ lines }).
+      // A cut message ends with "…" and gets a "Show more" button that
+      // opens it in full. Per toast: show({ lines }).
       this.lines = options.lines ?? 0;
       this._region = document.querySelector('.lb-toast-region');
       if (!this._region) {
@@ -7215,7 +7215,8 @@ const LB = (() => {
         ? `<span class="lb-toast__icon" data-lb-icon="${_escapeHtml(iconName)}" aria-hidden="true"></span>`
         : (glyph ? `<span class="lb-toast__icon" aria-hidden="true">${glyph}</span>` : '');
       const maxLines = Math.max(0, parseInt(lines ?? this.lines, 10) || 0);
-      if (maxLines && message) {
+      const clamp = !!(maxLines && message);
+      if (clamp) {
         toast.classList.add('lb-toast--clamp');
         toast.style.setProperty('--_lb-toast-lines', String(maxLines));
       }
@@ -7229,19 +7230,21 @@ const LB = (() => {
         <div class="lb-toast__content">
           <div class="lb-toast__body">
             ${title ? `<strong class="lb-toast__title">${title}</strong>` : ''}
-            ${message ? `<div class="lb-toast__message">${message}</div>` : ''}
+            ${message ? `<div class="lb-toast__message"${clamp ? ` id="${id}-message"` : ''}>${message}</div>` : ''}
           </div>
+          ${clamp ? `<button type="button" class="lb-link lb-link--small lb-link--subtle lb-toast__more" aria-expanded="false" aria-controls="${id}-message" hidden>Show more</button>` : ''}
           ${action ? `<button type="button" class="lb-btn lb-btn--secondary lb-btn--small lb-toast__action">${_escapeHtml(String(action.label ?? ''))}</button>` : ''}
         </div>
         <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-toast__close" aria-label="Dismiss"><span class="lb-icon-btn__icon" aria-hidden="true">${SVG_CLOSE}</span></button>
       `;
       if (iconName) initIcons(toast);
-      // Tap opens a cut message (touch has no hover); a second tap
-      // closes it again. Clicks on the buttons are left alone.
-      if (maxLines && message) {
-        toast.addEventListener('click', (e) => {
-          if (e.target.closest('button, a')) return;
-          toast.classList.toggle('lb-toast--expanded');
+      // Show more / Show less: opens and closes a cut message.
+      const moreBtn = toast.querySelector('.lb-toast__more');
+      if (moreBtn) {
+        moreBtn.addEventListener('click', () => {
+          const open = toast.classList.toggle('lb-toast--expanded');
+          moreBtn.setAttribute('aria-expanded', String(open));
+          moreBtn.textContent = open ? 'Show less' : 'Show more';
         });
       }
 
@@ -7262,20 +7265,27 @@ const LB = (() => {
 
       this._region.appendChild(toast);
 
-      // Stacked layout: when the action wrapped under the message, mark
-      // the toast so the action takes its own row, right-aligned under
-      // the close. Measured once in place (no flash: reading offsetTop
-      // lays out synchronously) and again when web fonts finish, since
-      // they change how much text fits beside the action.
-      if (action) {
-        const bodyEl = toast.querySelector('.lb-toast__body');
-        const actEl = toast.querySelector('.lb-toast__action');
-        const stack = () => {
+      // Measured in place (no flash: reading layout is synchronous) and
+      // again when web fonts finish, since they change how much text
+      // fits. Show more only appears when the line limit really cut the
+      // message. Stacked layout: when the action wrapped under the
+      // message, mark the toast so the action takes its own row,
+      // right-aligned under the close.
+      const msgEl = toast.querySelector('.lb-toast__message');
+      const bodyEl = toast.querySelector('.lb-toast__body');
+      const actEl = toast.querySelector('.lb-toast__action');
+      const fit = () => {
+        if (moreBtn && !toast.classList.contains('lb-toast--expanded')) {
+          moreBtn.hidden = msgEl.scrollHeight <= msgEl.clientHeight;
+        }
+        if (actEl) {
           toast.classList.remove('lb-toast--stacked');
           toast.classList.toggle('lb-toast--stacked', actEl.offsetTop > bodyEl.offsetTop);
-        };
-        stack();
-        if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(stack);
+        }
+      };
+      if (moreBtn || actEl) {
+        fit();
+        if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(fit);
       }
 
       // TIMING — a toast carrying an action holds a path to that action, so
