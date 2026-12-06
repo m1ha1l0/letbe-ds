@@ -595,24 +595,10 @@ body.gallery-ready { visibility: visible; }
       margin-right: auto;
     }
 
-    /* ─── Mobile hamburger button ────────────────────────── */
-    .gallery-menu-btn {
-      display: none;
-      position: fixed;
-      top: var(--lb-size-3x);
-      left: var(--lb-size-3x);
-      z-index: 20;
-      width: 2.5rem;
-      height: 2.5rem;
-      align-items: center;
-      justify-content: center;
-      background: var(--lb-surface-bg-default);
-      border: var(--lb-border-width-thin) solid var(--lb-border-default);
-      border-radius: var(--lb-radius-field);
-      box-shadow: var(--lb-shadow-card);
-      cursor: pointer;
-      color: var(--lb-fg-default);
-    }
+    /* ─── Mobile menu button ────────────────────────────── */
+    /* The header's first item, a medium ghost icon button like the
+       theme button (gallery-layout.js). Shown on mobile only. */
+    .gallery-header .gallery-menu-btn { display: none; }
 
     .gallery-overlay {
       display: none;
@@ -633,7 +619,7 @@ body.gallery-ready { visibility: visible; }
 
     /* ─── Responsive: mobile ─────────────────────────────── */
     @media (max-width: 768px) {
-      .gallery-menu-btn { display: flex; }
+      .gallery-header .gallery-menu-btn { display: inline-flex; }
 
       .gallery-sidebar {
         transform: translateX(-100%);
@@ -649,8 +635,11 @@ body.gallery-ready { visibility: visible; }
         display: block;
       }
 
+      /* 16px left: the menu button's ghost box starts there, so its
+         glyph sits 24px in, mirroring the Theme Editor button's 24px
+         on the right. */
       .gallery-header {
-        padding-left: calc(var(--lb-size-4x) + 3rem);
+        padding-left: var(--lb-size-4x);
         gap: var(--lb-size-2x);
       }
 

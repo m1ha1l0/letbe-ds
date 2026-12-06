@@ -85,15 +85,6 @@
 
   // ─── Build header ──
   function buildHeader() {
-    // Menu button lives OUTSIDE the header (it's position: fixed top-left, shown only on mobile)
-    const menuBtn = document.createElement('button');
-    menuBtn.type = 'button';
-    menuBtn.className = 'gallery-menu-btn';
-    menuBtn.id = 'menu-toggle';
-    menuBtn.setAttribute('aria-label', 'Toggle menu');
-    menuBtn.innerHTML = '<span data-lb-icon="menu" style="width: 1.5rem; height: 1.5rem;"></span>';
-    document.body.insertBefore(menuBtn, document.body.firstChild);
-
     const brandMark = basePath('assets/brand/letbe-logo-square.svg');
     const hdr = document.createElement('header');
     hdr.className = 'gallery-header';
@@ -108,7 +99,16 @@
     // button (handled in CSS via .gallery-header__theme-icon-btn) and
     // the Theme Editor button drops its label, showing only the pencil
     // glyph (.lb-btn--mobile-icon-only modifier on the button itself).
+    //
+    // The menu button is the header's first item (shown on mobile only):
+    // a medium ghost icon button like the theme button, so it sits on the
+    // header's centre line with everything else. The header sits above
+    // the overlay and the sidebar, so it can close the menu too.
     hdr.innerHTML = `
+      <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium gallery-menu-btn" id="menu-toggle" aria-label="Toggle menu">
+        <span class="lb-icon-btn__icon" data-lb-icon="menu"></span>
+      </button>
+
       <div class="gallery-header__brand">
         <a href="${basePath('')}" class="gallery-header__brand-link">
           <img src="${brandMark}" alt="" class="gallery-header__mark" aria-hidden="true">
