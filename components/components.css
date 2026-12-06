@@ -2399,12 +2399,20 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
   color: var(--lb-fg-disabled);
   cursor: default;
 }
-/* Active — aria-checked for radiogroup, aria-pressed for button group */
+/* Active — aria-checked for radiogroup, aria-pressed for button group.
+   The surface fill alone sits close to the track in both themes, and in
+   dark the shadow does not show at all (MaloVocal finding 5), so the
+   selected segment also carries a thin border-strong ring, about 3:1
+   against the track in light and dark. Drawn inset so the group's scroll
+   box never clips it, the same ring + shadow pairing as the interactive
+   card's hover. */
 .lb-segmented__item[aria-checked="true"],
 .lb-segmented__item[aria-pressed="true"] {
   background: var(--lb-surface-bg-default);
   color: var(--lb-fg-default);
-  box-shadow: var(--lb-shadow-1);
+  box-shadow:
+    inset 0 0 0 var(--lb-border-width-thin) var(--lb-border-strong),
+    var(--lb-shadow-1);
 }
 
 /* Icon slot for segments */

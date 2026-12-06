@@ -191,6 +191,14 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   not design tokens: they are not in theme.css, the plugin does not
   register them and Figma has nothing to bind. Animation timing stays in
   the motion tokens.
+- **Segmented: the selected segment shows in dark mode.** The selected
+  segment was marked only by the surface fill and `--lb-shadow-1`. In
+  dark mode the fill sits next to the track at about 1.1:1 and the
+  shadow does not show, so the selected item was hard to find (MaloVocal
+  finding 5). It now also carries a thin inset `--lb-border-strong`
+  ring, about 3:1 against the track in light and dark (WCAG 1.4.11),
+  paired with the shadow the way the interactive card pairs them on
+  hover. The light theme gains the same thin grey ring. No new token.
 
 ## [1.25.3] — 2026-12-01
 

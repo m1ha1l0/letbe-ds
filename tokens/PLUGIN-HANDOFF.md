@@ -1948,3 +1948,10 @@ end. "Check" = confirm the library already matches, no change expected.
   idle times now sit in one table in lb.js, values unchanged. They are
   behaviour, not tokens: the plugin must not register them. Nothing to
   check in the library.
+- **Segmented (selected segment, MaloVocal 5).** Change: the selected
+  (checked or pressed) segment gets a 1 inside stroke bound to
+  `border/strong` (`border-width/thin`), on top of its surface fill and
+  `shadow/1`, in light and dark. Check: every selected variant of the
+  segmented component (each size, with and without icon, full width)
+  has the stroke, inside, following the pill radius; resting and hover
+  segments have none.
