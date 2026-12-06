@@ -180,6 +180,17 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   on a device in dark mode the brand accent fell back to the letbe-ds
   violet, dark switch or not (brain-map finding 3a). The example now
   sets its dark values in both blocks, and a short note explains why.
+- **Interaction values in one place.** The numbers that decide how
+  input is read (how far a press moves before it is a drag, how long a
+  press is held before it is a long press, the swipe distances, the hold
+  repeat of the number stepper, the scroll edges, the tooltip delay, the
+  media controls' idle time) were written separately in 7 scripts. They
+  now live in one frozen table in lb.js, read by every component and
+  exported as `LB.interaction` (read-only) for site scripts that want to
+  match them. Every value is unchanged. They are behaviour constants,
+  not design tokens: they are not in theme.css, the plugin does not
+  register them and Figma has nothing to bind. Animation timing stays in
+  the motion tokens.
 
 ## [1.25.3] — 2026-12-01
 

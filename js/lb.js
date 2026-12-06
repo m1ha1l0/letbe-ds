@@ -274,6 +274,45 @@ const LB = (() => {
     if (typeof el.hidePopover === 'function' && el.matches(':popover-open')) el.hidePopover();
   }
 
+  // ─── INTERACTION VALUES ────────────────────────────────────
+  // How input is read: when a press becomes a drag, a swipe or a long
+  // press, how close to an edge counts, how fast a held button repeats,
+  // when idle controls hide. These are behaviour, not design tokens: a
+  // theme changes how things look, not how a hand moves, so they are
+  // plain numbers, kept in this one table for every component. The
+  // component files read the same table as LB.interaction (read-only).
+  // Animation timing is not here: it lives in the motion tokens.
+  const INTERACTION = Object.freeze({
+    // Pointer and touch
+    dragStart: 5,            // px a press travels before it becomes a drag (Kanban)
+    swipeAxis: 10,           // px before a touch swipe picks its direction (Lightbox)
+    swipeEdge: 24,           // px at each screen edge left to the system back gesture
+    swipeTurn: 50,           // px of swipe that turns to the next item
+    flickTurn: 20,           // px a fast flick needs to turn
+    flickSpeed: 0.5,         // px per ms that counts as a fast flick
+    swipeVideoBar: 56,       // px above a video's bottom edge kept for its control bar
+    longPress: 500,          // ms of press that counts as a long press (Selection, Media hold-to-skip)
+    // Held buttons
+    holdRepeatDelay: 400,    // ms a stepper button is held before it repeats (Number Input)
+    holdRepeatStart: 250,    // ms between the first repeats
+    holdRepeatMin: 50,       // ms between repeats at full speed
+    holdRepeatAccel: 0.88,   // each repeat waits this share of the last wait
+    mediaSkipRepeat: 500,    // ms between skips while a video side is held
+    // Scrolling
+    autoScrollEdge: 36,      // px zone at a scroller's edge that scrolls during a drag
+    autoScrollSpeed: 6,      // px per frame, about 360 px per second
+    loadMoreEdge: 120,       // px from a list's end that loads its next rows (Dropdown chunkSize)
+    atBottom: 24,            // px from the bottom that still counts as "at the bottom" (Chat)
+    headerScroll: 8,         // px of page scroll before the header turns solid or shrinks
+    scrollSettle: 120,       // ms without scroll events that counts as stopped (Carousel)
+    // Keyboard
+    columnResizeStep: 8,     // px per arrow key on a table column edge
+    // Showing and hiding
+    tooltipDelay: 300,       // ms a mouse rests on a trigger before its tooltip shows
+    controlsIdle: 2500,      // ms before a playing video hides its controls (mouse)
+    controlsIdleTouch: 3000, // ms for the same after a touch
+  });
+
   // ─── POINTER DRAG ──────────────────────────────────────────
   // Shared lifecycle helper for pointer-event drags. Replaces the
   // hand-rolled pointerdown / setPointerCapture / pointermove / pointerup
@@ -298,7 +337,7 @@ const LB = (() => {
   //     onMove(e, ctx) { … },
   //     onEnd(e, ctx) { … },
   //     draggingClass: 'lb-timeline__handle--dragging', // optional
-  //     threshold: 5, // optional px of travel before the drag begins
+  //     threshold: INTERACTION.dragStart, // optional px of travel before the drag begins
   //   });
   //
   // With `threshold`, a press that travels less than that stays a plain
@@ -395,8 +434,8 @@ const LB = (() => {
      media playlist reorder when the board became its second consumer. */
   function edgeAutoScroll(opts) {
     const o = opts || {};
-    const edge = o.edge || 36;   // px activation zone
-    const speed = o.speed || 6;  // px/frame ≈ 360 px/s at 60fps
+    const edge = o.edge || INTERACTION.autoScrollEdge;
+    const speed = o.speed || INTERACTION.autoScrollSpeed;
     const axis = o.axis === 'x' ? 'x' : 'y';
     let scroller = o.scroller || null;
     let delta = 0;
@@ -1183,7 +1222,7 @@ const LB = (() => {
           const el = this._list;
           if (!el) return;
           if (this._renderedCount >= this._filtered.length) return;
-          if (el.scrollHeight - el.scrollTop - el.clientHeight > 120) return;
+          if (el.scrollHeight - el.scrollTop - el.clientHeight > INTERACTION.loadMoreEdge) return;
           this._appendRows(this._renderedCount + this.chunkSize);
         });
       }
@@ -1904,9 +1943,9 @@ const LB = (() => {
       this._triggerEl = el.firstElementChild;
       // Show delay (mouse only). Keyboard focus shows instantly so
       // keyboard users don't wait for visual feedback. data-lb-tooltip-delay
-      // overrides; default 300ms.
+      // overrides; default INTERACTION.tooltipDelay (300ms).
       const delayAttr = parseInt(el.dataset.lbTooltipDelay, 10);
-      this.delay = Number.isFinite(delayAttr) ? delayAttr : (options.delay ?? 300);
+      this.delay = Number.isFinite(delayAttr) ? delayAttr : (options.delay ?? INTERACTION.tooltipDelay);
       this._showTimer = null;
       this._init();
     }
@@ -6705,7 +6744,7 @@ const LB = (() => {
       });
       this.track.addEventListener('dragstart', (e) => e.preventDefault());
       let t;
-      this.vp.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => this._settle(), 120); }, { passive: true });
+      this.vp.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => this._settle(), INTERACTION.scrollSettle); }, { passive: true });
       if (typeof ResizeObserver !== 'undefined') {
         let w = 0;
         new ResizeObserver(() => {
@@ -8155,26 +8194,27 @@ const LB = (() => {
     /** Bind press-and-hold autorepeat to a stepper button.
         First step fires immediately on mousedown/touchstart; after a 400ms
         dwell, the value keeps stepping, accelerating from 250ms between
-        ticks down to 50ms. Stops on mouseup / touchend / pointerleave /
-        blur. Keyboard Enter/Space triggers a single step (no repeat). */
+        ticks down to 50ms (INTERACTION.holdRepeat*). Stops on mouseup /
+        touchend / pointerleave / blur. Keyboard Enter/Space triggers a
+        single step (no repeat). */
     _bindHoldStep(btn, delta) {
       let timer = null;
-      let speed = 250;
+      let speed = INTERACTION.holdRepeatStart;
 
       const stop = () => {
         if (timer) { clearTimeout(timer); timer = null; }
-        speed = 250;
+        speed = INTERACTION.holdRepeatStart;
       };
       const tick = () => {
         if (btn.disabled) { stop(); return; }
         this._stepBy(delta);
-        speed = Math.max(50, speed * 0.88);
+        speed = Math.max(INTERACTION.holdRepeatMin, speed * INTERACTION.holdRepeatAccel);
         timer = setTimeout(tick, speed);
       };
       const start = () => {
         if (btn.disabled) return;
         this._stepBy(delta);
-        timer = setTimeout(tick, 400);
+        timer = setTimeout(tick, INTERACTION.holdRepeatDelay);
       };
 
       btn.addEventListener('mousedown', (e) => { if (e.button === 0) start(); });
@@ -9633,7 +9673,7 @@ const LB = (() => {
   // non-drag alternative WCAG 2.5.7 requires (keyboard alone doesn't
   // satisfy it). Dispatches `lb-table-resize` {index, width} on the host.
   const TABLE_RESIZE_MIN = 48; // px — keeps a column grabbable
-  const TABLE_RESIZE_STEP = 8; // px per arrow-key press
+  const TABLE_RESIZE_STEP = INTERACTION.columnResizeStep; // px per arrow-key press
 
   function initTableResize(root = document) {
     root.querySelectorAll('[data-lb-table-resize]').forEach((host) => {
@@ -10125,6 +10165,7 @@ const LB = (() => {
     // Timeline — extracted to js/components/lb-timeline.js (self-registers)
     pointerDrag,
     edgeAutoScroll,
+    interaction: INTERACTION,
     fmtTime,
     Pagination,
     DatePicker,

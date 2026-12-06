@@ -50,7 +50,7 @@
   }
   const LB = window.LB;
 
-  const LONG_PRESS_MS = 500;
+  const LONG_PRESS_MS = LB.interaction.longPress;
 
   class Selection {
     constructor(el) {

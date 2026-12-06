@@ -183,9 +183,10 @@
       };
 
       LBg.pointerDrag(this.el, {
-        // A press that travels less than 5px stays a click on the card
-        // (no capture, no move event), so pages can open a card on click.
-        threshold: 5,
+        // A press that travels less than LB.interaction.dragStart (5px)
+        // stays a click on the card (no capture, no move event), so pages
+        // can open a card on click.
+        threshold: LBg.interaction.dragStart,
         onStart: (e, ctx) => {
           if (e.pointerType === 'touch') return false;
           // Controls and editable text on a card keep their own pointer

@@ -206,8 +206,9 @@
     // Swipe — pointer events on the stage. The browser keeps vertical
     // pans and pinch (touch-action: pan-y pinch-zoom in the CSS), so a
     // sideways move reaches us; we decide after ~10px which way it goes.
+    // Distances and speeds come from LB.interaction.
     _bindSwipe(stage) {
-      const EDGE = 24, MIN = 50, FLICK = 0.5; // px, px, px/ms
+      const I = window.LB.interaction;
       const zoomed = () => window.visualViewport && window.visualViewport.scale > 1.01;
       const reset = () => {
         this.el.classList.remove('lb-lightbox--dragging');
@@ -217,9 +218,9 @@
       stage.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'mouse' || this._items.length < 2) return;
         if (this._swipe) { reset(); return; } // a second finger: not a swipe
-        if (!e.isPrimary || zoomed() || e.clientX < EDGE || e.clientX > window.innerWidth - EDGE) return;
+        if (!e.isPrimary || zoomed() || e.clientX < I.swipeEdge || e.clientX > window.innerWidth - I.swipeEdge) return;
         // A video's control bar (seek, volume) keeps its own drags.
-        if (this._media === this._video && e.clientY > this._video.getBoundingClientRect().bottom - 56) return;
+        if (this._media === this._video && e.clientY > this._video.getBoundingClientRect().bottom - I.swipeVideoBar) return;
         this._swipe = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, dx: 0, axis: null };
       });
       stage.addEventListener('pointermove', (e) => {
@@ -227,7 +228,7 @@
         if (!sw || e.pointerId !== sw.id) return;
         sw.dx = e.clientX - sw.x;
         const dy = e.clientY - sw.y;
-        if (!sw.axis && (Math.abs(sw.dx) > 10 || Math.abs(dy) > 10)) {
+        if (!sw.axis && (Math.abs(sw.dx) > I.swipeAxis || Math.abs(dy) > I.swipeAxis)) {
           sw.axis = Math.abs(sw.dx) > Math.abs(dy) ? 'x' : 'y';
           if (sw.axis === 'y') { reset(); return; }
           if (!reduced(this.el)) this.el.classList.add('lb-lightbox--dragging');
@@ -238,7 +239,7 @@
         const sw = this._swipe;
         if (!sw || e.pointerId !== sw.id) return;
         const v = Math.abs(sw.dx) / Math.max(1, e.timeStamp - sw.t);
-        const step = e.type === 'pointerup' && sw.axis === 'x' && (Math.abs(sw.dx) >= MIN || (Math.abs(sw.dx) > 20 && v > FLICK));
+        const step = e.type === 'pointerup' && sw.axis === 'x' && (Math.abs(sw.dx) >= I.swipeTurn || (Math.abs(sw.dx) > I.flickTurn && v > I.flickSpeed));
         this.el.classList.remove('lb-lightbox--dragging'); // snap back animates
         if (step) this.show(this._index + (sw.dx < 0 ? 1 : -1));
         else this._media.style.translate = '';

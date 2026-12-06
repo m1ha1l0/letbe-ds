@@ -1943,3 +1943,8 @@ end. "Check" = confirm the library already matches, no change expected.
   Nothing to check in the library.
 - **Phone field (country list on first open, Vatroslav 11).** Code only.
   Nothing to check in the library.
+- **Interaction values (`LB.interaction`).** Code only: the drag
+  start, long press, swipe, hold repeat, scroll edge, tooltip delay and
+  idle times now sit in one table in lb.js, values unchanged. They are
+  behaviour, not tokens: the plugin must not register them. Nothing to
+  check in the library.

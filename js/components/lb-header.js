@@ -138,7 +138,7 @@
       this._reactsToScroll = el.classList.contains('lb-header--transparent') || el.classList.contains('lb-header--shrink');
       if (this._reactsToScroll) {
         this._threshold = parseInt(el.dataset.lbScrollThreshold, 10);
-        if (!Number.isFinite(this._threshold)) this._threshold = 8;
+        if (!Number.isFinite(this._threshold)) this._threshold = LB.interaction.headerScroll;
         this._raf = null;
         this._onScroll = () => {
           if (this._raf) return;

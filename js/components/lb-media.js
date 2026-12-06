@@ -390,8 +390,8 @@
                 if (timeEl) timeEl.textContent = accum + 's';
               };
               step();
-              intervalId = setInterval(step, 500);
-            }, 500);
+              intervalId = setInterval(step, LB.interaction.mediaSkipRepeat);
+            }, LB.interaction.longPress);
           };
           const end = () => {
             const wasHolding = holding;
@@ -399,7 +399,7 @@
             if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
             if (intervalId) { clearInterval(intervalId); intervalId = null; }
             this.el.classList.remove('lb-media--rewinding', 'lb-media--ffwding');
-            if (!wasHolding && downTime && elapsed < 500) {
+            if (!wasHolding && downTime && elapsed < LB.interaction.longPress) {
               if (tapTouch) this._tapFrame(tapWasIdle); else this.toggle();
             }
             downTime = 0; holding = false; accum = 0;
@@ -682,7 +682,7 @@
       clearTimeout(this._idleT);
       if (!this.media.paused) this._idleT = setTimeout(() => this._sleep(), this._idleDelay());
     }
-    _idleDelay() { return this._touch ? 3000 : 2500; }
+    _idleDelay() { return this._touch ? LB.interaction.controlsIdleTouch : LB.interaction.controlsIdle; }
     // Hides the controls unless something still needs them, then checks
     // again after the same delay.
     _sleep() {

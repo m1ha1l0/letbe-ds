@@ -366,7 +366,7 @@
       this.el.setAttribute('aria-label', el.getAttribute('aria-label') || 'Conversation');
       // Thread itself is the scroll container by default.
       this._scrollEl = el;
-      this._atBottomThreshold = 24; // px tolerance for "at bottom"
+      this._atBottomThreshold = LB.interaction.atBottom; // px tolerance for "at bottom"
       this._wasAtBottom = true;
       // Active branch path — '' = root. New bubbles inherit it as
       // their branch path so they appear in the currently-selected
