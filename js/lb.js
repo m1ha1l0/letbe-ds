@@ -8821,9 +8821,9 @@ const LB = (() => {
       // Remove button
       const remove = document.createElement('button');
       remove.type = 'button';
-      remove.className = 'lb-uploader__remove';
+      remove.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-uploader__remove';
       remove.setAttribute('aria-label', `Remove ${file.name}`);
-      remove.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+      remove.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_CLOSE + '</span>';
       remove.addEventListener('click', () => this.remove(id));
 
       row.append(icon, body, progressWrap, remove);

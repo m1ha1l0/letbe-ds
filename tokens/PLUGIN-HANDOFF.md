@@ -2057,6 +2057,23 @@ end. "Check" = confirm the library already matches, no change expected.
   Keep the 94% fill opacity and the 12 background blur. Check light and
   dark: light is a lighter fill with a darker stroke, dark is the page
   colour with the stroke. Status toasts do not change.
+- **Banner close (slice 4).** Change: the close becomes a ghost S icon
+  button instance (32 box, 16 glyph, `action/fg-ghost-default`; was a
+  24 glyph at 70% opacity). Small banner: the xs icon button (24 box,
+  16 glyph). The box sits 4 outside the banner's top, bottom and right
+  padding edges (2 top and bottom on the small banner), so the banner
+  keeps its height and the glyph's centre stays where it was. Check
+  every variant (info, success, warning, danger) and size (S, M, L).
+- **Sheet close (slice 4).** Change: the close becomes a ghost M icon
+  button instance, as the modal close (40 round box, 24 glyph,
+  `action/fg-ghost-default`; was a 32 square box with radius
+  `radius/interactive` and `fg/muted` at rest). The box sits 4 outside
+  the header's top, bottom and right padding edges, so the header keeps
+  its height. Check all 4 sides and the peek sheet header.
+- **File uploader remove (slice 4).** Change: the custom 28 remove frame
+  becomes a ghost S icon button instance (32 box, 16 glyph,
+  `action/fg-ghost-default`; was `fg/muted` at rest). The file row keeps
+  its height.
 - **Toast action row under the message (slice 3 follow-up 2, owner
   review).** Change: when the action drops under the message it takes
   the full width of the toast's content, so its right edge lines up

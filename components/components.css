@@ -1568,12 +1568,20 @@ button.lb-link { background: none; border: 0; padding: 0; text-align: start; }
 
 /* Close button — auto-right when it's the only trailing element.
    When .lb-banner__actions is present, actions take the right slot
-   and close sits just after them. */
-.lb-banner__close { background: none; border: none; cursor: pointer; padding: 0; color: inherit; display: flex; align-items: center; margin-left: auto; flex-shrink: 0; opacity: 0.7; }
+   and close sits just after them. It is a small ghost icon button
+   (32px box, 16px glyph), the xs size (24px box) on a small banner.
+   The negative margin lets the box sit in the first text row, so the
+   banner keeps its height and the glyph's centre stays where the old
+   glyph's was. .lb-banner__close stays the hook lb.js wires; a bare
+   .lb-banner__close from older markup keeps its own look. */
+.lb-banner__close { margin-left: auto; flex-shrink: 0; }
 .lb-banner__actions + .lb-banner__close { margin-left: 0; }
 .lb-banner__body + .lb-banner__actions { margin-left: auto; }
-.lb-banner__close:hover { opacity: 1; }
-.lb-banner__close:focus-visible { outline: var(--lb-border-width-medium) solid currentColor; outline-offset: var(--lb-size-0-5x); border-radius: var(--lb-radius-2); }
+.lb-banner__close.lb-icon-btn { margin-block: calc(-1 * var(--lb-size-1x)); margin-inline-end: calc(-1 * var(--lb-size-1x)); }
+.lb-banner--s .lb-banner__close.lb-icon-btn { margin-block: calc(-1 * var(--lb-size-0-5x)); }
+.lb-banner__close:not(.lb-icon-btn) { background: none; border: none; cursor: pointer; padding: 0; color: inherit; display: flex; align-items: center; opacity: 0.7; }
+.lb-banner__close:not(.lb-icon-btn):hover { opacity: 1; }
+.lb-banner__close:not(.lb-icon-btn):focus-visible { outline: var(--lb-border-width-medium) solid currentColor; outline-offset: var(--lb-size-0-5x); border-radius: var(--lb-radius-2); }
 
 /* Small banner: tighten the button size and gaps */
 .lb-banner--s .lb-banner__actions { gap: var(--lb-size-1x); }
@@ -2230,8 +2238,10 @@ button.lb-link { background: none; border: 0; padding: 0; text-align: start; }
 .lb-uploader__progress { width: 8rem; /* design-intent: uploader progress column width */ }
 .lb-uploader__file--done .lb-uploader__progress { display: none; }
 
-/* Remove button — icon-only, tucked right */
-.lb-uploader__remove {
+/* Remove button — a small ghost icon button (32px box, 16px glyph),
+   tucked right. lb.js writes the icon button classes; the hook class
+   stays, and a bare .lb-uploader__remove keeps its own look. */
+.lb-uploader__remove:not(.lb-icon-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2245,9 +2255,9 @@ button.lb-link { background: none; border: 0; padding: 0; text-align: start; }
   cursor: pointer;
   transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui);
 }
-.lb-uploader__remove:hover { background: var(--lb-action-bg-ghost-hover); color: var(--lb-fg-default); }
-.lb-uploader__remove:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
-.lb-uploader__remove svg { width: 1rem; height: 1rem; }
+.lb-uploader__remove:not(.lb-icon-btn):hover { background: var(--lb-action-bg-ghost-hover); color: var(--lb-fg-default); }
+.lb-uploader__remove:not(.lb-icon-btn):focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
+.lb-uploader__remove:not(.lb-icon-btn) svg { width: 1rem; height: 1rem; }
 
 /* ═══════════════════════════════════════════════════════════
    COMMAND PALETTE
@@ -3113,9 +3123,16 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 }
 .lb-sheet__header { display: flex; align-items: center; justify-content: space-between; padding: var(--lb-size-4x) var(--lb-size-4x) var(--lb-size-3x); border-bottom: var(--lb-border-width-thin) solid var(--lb-surface-border-overlay); flex-shrink: 0; }
 .lb-sheet__title { margin: 0; min-width: 0; overflow-wrap: anywhere; font-family: var(--lb-t-heading-s-font-family); font-size: var(--lb-t-heading-s-font-size); font-weight: var(--lb-t-heading-s-font-weight); line-height: var(--lb-t-heading-s-line-height); letter-spacing: var(--lb-t-heading-s-letter-spacing); color: var(--lb-fg-default); }
-.lb-sheet__close { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: var(--lb-size-8x); height: var(--lb-size-8x); padding: 0; background: none; border: none; border-radius: var(--lb-radius-interactive); color: var(--lb-fg-muted); cursor: pointer; transition: background var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); margin-left: auto; }
-.lb-sheet__close:hover { background: var(--lb-action-bg-ghost-hover); color: var(--lb-fg-default); }
-.lb-sheet__close:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
+/* Close: a medium ghost icon button, as the modal close (40px box,
+   24px glyph). The negative margin keeps the header's height and the
+   glyph where it was. .lb-sheet__close stays the hook LB.Sheet focuses
+   and wires; a bare .lb-sheet__close from older markup keeps its own
+   look. */
+.lb-sheet__close { flex-shrink: 0; margin-left: auto; }
+.lb-sheet__close.lb-icon-btn { margin-block: calc(-1 * var(--lb-size-1x)); margin-inline-end: calc(-1 * var(--lb-size-1x)); }
+.lb-sheet__close:not(.lb-icon-btn) { display: flex; align-items: center; justify-content: center; width: var(--lb-size-8x); height: var(--lb-size-8x); padding: 0; background: none; border: none; border-radius: var(--lb-radius-interactive); color: var(--lb-fg-muted); cursor: pointer; transition: background var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
+.lb-sheet__close:not(.lb-icon-btn):hover { background: var(--lb-action-bg-ghost-hover); color: var(--lb-fg-default); }
+.lb-sheet__close:not(.lb-icon-btn):focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
 /* The body is the sheet's content: default ink (muted is for meta). */
 .lb-sheet__body { flex: 1; overflow-y: auto; padding: var(--lb-size-4x); color: var(--lb-fg-default); font-family: var(--lb-t-body-m-font-family); font-size: var(--lb-t-body-m-font-size); line-height: var(--lb-t-body-m-line-height); }
 

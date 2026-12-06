@@ -20,7 +20,7 @@
     <h1 class="gallery-section__title" style="font-size: var(--lb-t-heading-l-font-size); line-height: var(--lb-t-heading-l-line-height);">Banner</h1>
     <p class="gallery-section__desc">Contextual message spanning the top of a section or page. Four status variants (info, success, warning, danger), three sizes (small, medium, large). CTA actions and the dismiss button are both optional. Use for page-level announcements, system status, or contextual help.</p>
     <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>a11y (built in):</strong> the announcement role is part of the markup contract — <code class="lb-code">role="status"</code> for info/success, <code class="lb-code">role="alert"</code> for warning/danger — and the controller never sets it for you, so a banner injected into a live page announces itself only if you wrote the role. Dismiss is a real <code class="lb-code">&lt;button&gt;</code> with an <code class="lb-code">aria-label</code> and a <code class="lb-code">:focus-visible</code> outline; it hides the banner and fires <code class="lb-code">lb-banner-dismiss</code> so you can persist the choice. CTAs are ordinary buttons sitting after the message in DOM order.</p>
-    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> Mark with <code class="lb-code">role="status"</code> for info/success, <code class="lb-code">role="alert"</code> for warning/danger. Actions go in <code class="lb-code">.lb-banner__actions</code>; the close button is optional.</p>
+    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> Mark with <code class="lb-code">role="status"</code> for info/success, <code class="lb-code">role="alert"</code> for warning/danger. Actions go in <code class="lb-code">.lb-banner__actions</code>; the close button is optional: a small ghost icon button, <code class="lb-code">&lt;button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-banner__close" aria-label="Dismiss"&gt;</code>, with <code class="lb-code">lb-icon-btn--xs</code> instead of <code class="lb-code">--small</code> on a small banner.</p>
 <hr class="gallery-desc-divider">
 
 <h2 class="gallery-section__title">Banner Demo</h2>
@@ -30,7 +30,7 @@
       <div class="lb-banner lb-banner--info lb-banner--m" role="status">
         <span class="lb-banner__icon" data-lb-icon="info-filled" aria-hidden="true" style="width: 1.5rem; height: 1.5rem;"></span>
         <div class="lb-banner__body"><span class="lb-banner__title">Information</span> This is an informational banner.</div>
-        <button class="lb-banner__close" aria-label="Dismiss"><span data-lb-icon="x" style="width: 1.5rem; height: 1.5rem;"></span></button>
+        <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-banner__close" aria-label="Dismiss"><span data-lb-icon="x" aria-hidden="true"></span></button>
       </div>
 
       <div class="gallery-label">With single CTA (no close)</div>
@@ -49,7 +49,7 @@
         <div class="lb-banner__actions">
           <button class="lb-btn lb-btn--secondary lb-btn--small">Update now</button>
         </div>
-        <button class="lb-banner__close" aria-label="Dismiss"><span data-lb-icon="x" style="width: 1.5rem; height: 1.5rem;"></span></button>
+        <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-banner__close" aria-label="Dismiss"><span data-lb-icon="x" aria-hidden="true"></span></button>
       </div>
 
       <div class="gallery-label">With two CTAs</div>
@@ -73,13 +73,14 @@
             <button class="lb-btn lb-btn--secondary lb-btn--small">Contact support</button>
           </div>
         </div>
-        <button class="lb-banner__close" aria-label="Dismiss"><span data-lb-icon="x" style="width: 1.5rem; height: 1.5rem;"></span></button>
+        <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-banner__close" aria-label="Dismiss"><span data-lb-icon="x" aria-hidden="true"></span></button>
       </div>
 
       <div class="gallery-label">Small — close only</div>
       <div class="lb-banner lb-banner--warning lb-banner--s" role="alert">
         <span class="lb-banner__icon" data-lb-icon="alert-triangle-filled" aria-hidden="true" style="width: 1.5rem; height: 1.5rem;"></span>
         <div class="lb-banner__body"><span class="lb-banner__title">Inline warning</span></div>
+        <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-banner__close" aria-label="Dismiss"><span data-lb-icon="x" aria-hidden="true"></span></button>
       </div>
 
     </div>

@@ -98,6 +98,16 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   so the edge is crisp and the shadow reads as depth (owner review).
   Dark theme: the fill is the page colour, separated by its border, like
   the menus. No new tokens.
+- **Banner close, sheet close and uploader remove are icon buttons
+  (slice 4).** The banner close is a small ghost icon button (32px box,
+  16px glyph; was a 24px glyph at 70% opacity), the xs size on a small
+  banner. The sheet close is a medium ghost icon button like the modal
+  close (40px round, 24px glyph; was a 32px square, muted at rest). The
+  uploader remove is a small ghost icon button (32px; was 28px, muted
+  at rest). Each keeps its hook class, so lb.js and older bare markup
+  keep working, and a negative margin keeps the banner, sheet header and
+  file row heights and the glyph centres where they were. The "Small —
+  close only" banner demo now has its close.
 - **`.lb-link` works on a `<button>`.** The browser's button box
   (background, border, padding) goes, so a control that changes the page
   in place ("Show more") can look like a link.
