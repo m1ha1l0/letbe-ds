@@ -1987,3 +1987,29 @@ end. "Check" = confirm the library already matches, no change expected.
 - **Toast close and action, code block Save (slice 1).** Code only:
   the action label is escaped, the close has `type="button"`, Save is
   announced "Save as file". Nothing to check in the library.
+- **Icon button: pressed state (slice 2).** Change: every icon button
+  variant gets a pressed state, bound like the text button's pressed
+  state: primary `action/bg-primary-pressed`, `action/border-primary-pressed`,
+  `action/fg-primary-pressed`; secondary `action/*-secondary-pressed`;
+  danger `action/*-danger-pressed`; ghost `action/bg-ghost-pressed`,
+  `action/fg-ghost-pressed`, no border. Each size (S, M, L, and XS
+  below).
+- **Button and icon button: secondary hover and pressed border (slice
+  2).** Change: the secondary hover state's stroke binds
+  `action/border-secondary-hover` (was left on the default border), the
+  pressed state's `action/border-secondary-pressed`. In the default
+  theme only dark mode looks different.
+- **Icon button: on state for toggles (slice 2).** Change: add an "on"
+  (selected) state for icon buttons used as toggles: fill
+  `action/bg-selected`, icon `action/fg-selected`; ghost has no stroke,
+  secondary's stroke binds `action/border-selected`. Hover and pressed
+  on an "on" button keep the same colours. Check: the media player's
+  and playbar's shuffle and repeat "on" variants use these bindings
+  (they already look this way: accent tint, accent icon).
+- **Icon button: XS size (slice 2).** Change: new size XS, 24 x 24 box
+  (`size/6x`), 16 icon (`size/4x`), pill radius, every variant and
+  state. Used from slice 10 for the chip remove, composer chip remove,
+  field clear and password eye, dropdown clear.
+- **Icon button: large glyph (slice 2).** Change: a boolean or variant
+  "large glyph" on S (icon 24, `size/6x`) and M (icon 32, `size/8x`),
+  same box size.

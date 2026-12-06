@@ -33,6 +33,31 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
 - **Code block Save says "Save".** Screen readers announced the Save
   button as "Download as file", a name without the visible word (WCAG
   2.5.3). It is now "Save as file".
+- **Icon buttons get pressed colours.** `.lb-icon-btn` had only the
+  press scale. Each variant now takes its `action-*-pressed` colours
+  under the pointer, the same as `.lb-btn` (ghost: the stronger
+  see-through wash; primary, secondary, danger: the darker step). Rest
+  and hover are unchanged.
+- **Secondary buttons darken their border on hover and press.**
+  `.lb-btn--secondary` and `.lb-icon-btn--secondary` never used
+  `action-border-secondary-hover` / `-pressed`. They do now. In the
+  default theme this shows in dark mode (the border lightens one step);
+  in light mode both tokens resolve to the same grey.
+- **New: toggle icon buttons with `aria-pressed`.** An icon button with
+  `aria-pressed="true"` takes the `action-*-selected` colours (accent
+  tint, accent icon) and keeps them on hover and press, like a selected
+  chip. Ghost stays borderless, outlined variants show the selected
+  border. The media player's and playbar's own on-state rule is gone:
+  shuffle, repeat, like, captions and picture-in-picture use the base
+  rule and look the same at rest. Fixes: hovering an "on" shuffle or
+  repeat in the audio player made it look off.
+- **New: `.lb-icon-btn--xs`.** A 24px box with a 16px icon (`size-6x`,
+  `size-4x`), for a remove or clear control inside a chip or a field.
+  24px is the WCAG 2.2 minimum target size.
+- **New: `.lb-icon-btn--glyph-large`.** The next icon size up in the
+  same box: a small button shows the 24px icon, a medium one the 32px
+  icon. For an icon that must read at a glance without a bigger target
+  (Heartshuffle finding icon-btn-big-glyph).
 
 ## [1.26.0] — 2026-12-06
 

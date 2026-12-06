@@ -504,8 +504,8 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 
 /* Secondary — outlined action */
 .lb-btn--secondary { background-color: var(--lb-action-bg-secondary-default); border-color: var(--lb-action-border-secondary-default); color: var(--lb-action-fg-secondary-default); }
-.lb-btn--secondary:hover:not(:disabled):not([aria-disabled="true"])   { background-color: var(--lb-action-bg-secondary-hover);   color: var(--lb-action-fg-secondary-hover); }
-.lb-btn--secondary:active:not(:disabled):not([aria-disabled="true"])  { background-color: var(--lb-action-bg-secondary-pressed); color: var(--lb-action-fg-secondary-pressed); }
+.lb-btn--secondary:hover:not(:disabled):not([aria-disabled="true"])   { background-color: var(--lb-action-bg-secondary-hover);   border-color: var(--lb-action-border-secondary-hover);   color: var(--lb-action-fg-secondary-hover); }
+.lb-btn--secondary:active:not(:disabled):not([aria-disabled="true"])  { background-color: var(--lb-action-bg-secondary-pressed); border-color: var(--lb-action-border-secondary-pressed); color: var(--lb-action-fg-secondary-pressed); }
 
 /* Accent-2 / Accent-3 — second/third-signal filled actions. Pre-provisioned
    slots: DORMANT by default (their L2 families mirror accent), so these
@@ -566,6 +566,9 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 .lb-icon-btn--large  { width: var(--lb-size-12x); height: var(--lb-size-12x); }
 .lb-icon-btn--medium { width: 2.5rem; height: 2.5rem; }
 .lb-icon-btn--small  { width: 2rem;   height: 2rem; }
+/* Extra small — 24px box, 16px icon, for a remove or clear control
+   inside a chip or a field. 24px is the WCAG 2.2 minimum target. */
+.lb-icon-btn--xs     { width: var(--lb-size-6x); height: var(--lb-size-6x); }
 /* Icon sizing — applies whether the consumer uses the .lb-icon-btn__icon
    wrapper or puts [data-lb-icon] directly inside .lb-icon-btn. Medium
    icons are 24px (1.5rem), small icons 16px (1rem), large 32px. */
@@ -578,6 +581,8 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
    carries the weight of the text beside it. */
 .lb-icon-btn--large .lb-icon-btn__icon,
 .lb-icon-btn--large > [data-lb-icon] { width: var(--lb-size-8x); height: var(--lb-size-8x); }
+.lb-icon-btn--xs .lb-icon-btn__icon,
+.lb-icon-btn--xs > [data-lb-icon] { width: var(--lb-size-4x); height: var(--lb-size-4x); }
 /* The same sizes when [data-lb-icon] sits on the button itself and the
    SVG lands straight inside it. Without these the global
    "[data-lb-icon] svg { 100% }" rule stretched the glyph to the button's
@@ -586,18 +591,31 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 .lb-icon-btn[data-lb-icon] > svg { flex: none; width: 1.5rem; height: 1.5rem; }
 .lb-icon-btn--small[data-lb-icon] > svg { width: 1rem; height: 1rem; }
 .lb-icon-btn--large[data-lb-icon] > svg { width: var(--lb-size-8x); height: var(--lb-size-8x); }
+.lb-icon-btn--xs[data-lb-icon] > svg { width: var(--lb-size-4x); height: var(--lb-size-4x); }
+/* Large glyph — the next icon size up in the same box, for a button
+   whose icon must read at a glance without a bigger target (a + on a
+   card). Small shows the 24px icon, medium the 32px icon. */
+.lb-icon-btn--small.lb-icon-btn--glyph-large .lb-icon-btn__icon,
+.lb-icon-btn--small.lb-icon-btn--glyph-large > [data-lb-icon],
+.lb-icon-btn--small.lb-icon-btn--glyph-large[data-lb-icon] > svg { width: var(--lb-size-6x); height: var(--lb-size-6x); }
+.lb-icon-btn--medium.lb-icon-btn--glyph-large .lb-icon-btn__icon,
+.lb-icon-btn--medium.lb-icon-btn--glyph-large > [data-lb-icon],
+.lb-icon-btn--medium.lb-icon-btn--glyph-large[data-lb-icon] > svg { width: var(--lb-size-8x); height: var(--lb-size-8x); }
 
 /* Primary */
 .lb-icon-btn--primary { background-color: var(--lb-action-bg-primary-default); border-color: var(--lb-action-border-primary-default); color: var(--lb-action-fg-primary-default); }
 .lb-icon-btn--primary:hover:not(:disabled):not([aria-disabled="true"])   { background-color: var(--lb-action-bg-primary-hover); border-color: var(--lb-action-border-primary-hover); color: var(--lb-action-fg-primary-hover); }
+.lb-icon-btn--primary:active:not(:disabled):not([aria-disabled="true"])  { background-color: var(--lb-action-bg-primary-pressed); border-color: var(--lb-action-border-primary-pressed); color: var(--lb-action-fg-primary-pressed); }
 
 /* Danger */
 .lb-icon-btn--danger { background-color: var(--lb-action-bg-danger-default); border-color: var(--lb-action-border-danger-default); color: var(--lb-action-fg-danger-default); }
 .lb-icon-btn--danger:hover:not(:disabled):not([aria-disabled="true"]) { background-color: var(--lb-action-bg-danger-hover); border-color: var(--lb-action-border-danger-hover); color: var(--lb-action-fg-danger-hover); }
+.lb-icon-btn--danger:active:not(:disabled):not([aria-disabled="true"]) { background-color: var(--lb-action-bg-danger-pressed); border-color: var(--lb-action-border-danger-pressed); color: var(--lb-action-fg-danger-pressed); }
 
 /* Secondary */
 .lb-icon-btn--secondary { background-color: var(--lb-action-bg-secondary-default); border-color: var(--lb-action-border-secondary-default); color: var(--lb-action-fg-secondary-default); }
-.lb-icon-btn--secondary:hover:not(:disabled):not([aria-disabled="true"]) { background-color: var(--lb-action-bg-secondary-hover); color: var(--lb-action-fg-secondary-hover); }
+.lb-icon-btn--secondary:hover:not(:disabled):not([aria-disabled="true"]) { background-color: var(--lb-action-bg-secondary-hover); border-color: var(--lb-action-border-secondary-hover); color: var(--lb-action-fg-secondary-hover); }
+.lb-icon-btn--secondary:active:not(:disabled):not([aria-disabled="true"]) { background-color: var(--lb-action-bg-secondary-pressed); border-color: var(--lb-action-border-secondary-pressed); color: var(--lb-action-fg-secondary-pressed); }
 
 /* Ghost — replaces neutral and subtle */
 .lb-icon-btn--neutral,
@@ -606,9 +624,22 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 .lb-icon-btn--neutral:hover:not(:disabled):not([aria-disabled="true"]),
 .lb-icon-btn--subtle:hover:not(:disabled):not([aria-disabled="true"]),
 .lb-icon-btn--ghost:hover:not(:disabled):not([aria-disabled="true"]) { background-color: var(--lb-action-bg-ghost-hover); color: var(--lb-action-fg-ghost-hover); }
+.lb-icon-btn--neutral:active:not(:disabled):not([aria-disabled="true"]),
+.lb-icon-btn--subtle:active:not(:disabled):not([aria-disabled="true"]),
+.lb-icon-btn--ghost:active:not(:disabled):not([aria-disabled="true"]) { background-color: var(--lb-action-bg-ghost-pressed); color: var(--lb-action-fg-ghost-pressed); }
 .lb-icon-btn--neutral:disabled, .lb-icon-btn--neutral[aria-disabled="true"],
 .lb-icon-btn--subtle:disabled, .lb-icon-btn--subtle[aria-disabled="true"],
 .lb-icon-btn--ghost:disabled, .lb-icon-btn--ghost[aria-disabled="true"] { background-color: var(--lb-action-bg-ghost-disabled); border-color: transparent; color: var(--lb-action-fg-ghost-disabled); }
+
+/* On / off — a toggle icon button carries aria-pressed. "On" takes the
+   action-*-selected colours and keeps them on hover and press (the
+   press scale is the feedback), like a selected chip. Ghost stays
+   borderless; the outlined variants show the selected border. Comes
+   after the variant hovers: same specificity, so source order wins. */
+.lb-icon-btn[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]) { background-color: var(--lb-action-bg-selected); border-color: var(--lb-action-border-selected); color: var(--lb-action-fg-selected); }
+.lb-icon-btn--neutral[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]),
+.lb-icon-btn--subtle[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]),
+.lb-icon-btn--ghost[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]) { border-color: transparent; }
 
 /* ═══════════════════════════════════════════════════════════
    BUTTON GROUP
@@ -10768,13 +10799,8 @@ button[aria-expanded="true"] [data-lb-icon="chevron-down"] { transform: rotate(1
   min-width: 0;
 }
 .lb-playbar__buttons { display: flex; align-items: center; gap: var(--lb-size-1x); }
-/* Toggle buttons (shuffle/repeat): pressed = accent. Shared with the
-   media player's [data-lb-media-shuffle] / [data-lb-media-loop-toggle]. */
-.lb-playbar .lb-icon-btn[aria-pressed="true"],
-.lb-media .lb-icon-btn[aria-pressed="true"] {
-  color: var(--lb-fg-accent);
-  background: var(--lb-bg-accent-muted);
-}
+/* Toggle buttons (shuffle, repeat, like): the on state comes from the
+   icon button's own aria-pressed rule. */
 .lb-playbar__scrub {
   display: flex;
   align-items: center;

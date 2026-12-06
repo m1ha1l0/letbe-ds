@@ -201,7 +201,7 @@
 
     <!-- ─────────────────────────── Icon-only — lb-icon-btn ─────────────────────────── -->
     <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Icon-only — <code class="lb-code">.lb-icon-btn</code></h2>
-    <p class="gallery-section__desc">Separate component for icon-only buttons. Square shape, fixed box dimensions (48px large, 40px medium, 32px small) with the icon glyph centered (32px large, 24px medium, 16px small). Large is for a social row in a menu or footer that has to carry the weight of the text beside it. <strong>Always require an <code class="lb-code">aria-label</code></strong> — there's no visible text, so assistive tech needs the verb.</p>
+    <p class="gallery-section__desc">Separate component for icon-only buttons. Square shape, fixed box dimensions (48px large, 40px medium, 32px small, 24px extra small) with the icon glyph centered (32px large, 24px medium, 16px small and extra small). Large is for a social row in a menu or footer that has to carry the weight of the text beside it. Extra small is for a remove or clear control inside a chip or a field: 24px is the WCAG 2.2 minimum target, so use it only where a bigger button does not fit. <code class="lb-code">--glyph-large</code> shows the next icon size up in the same box (small 24px, medium 32px). A toggle carries <code class="lb-code">aria-pressed</code>: on, it takes the selected colours and keeps them on hover and press. <strong>Always require an <code class="lb-code">aria-label</code></strong> — there's no visible text, so assistive tech needs the verb.</p>
     <div class="gallery-label">Medium — all variants</div>
     <div class="gallery-row">
       <button class="lb-icon-btn lb-icon-btn--primary lb-icon-btn--medium" aria-label="Add">
@@ -241,6 +241,48 @@
         <span data-lb-icon="trash-2" aria-hidden="true"></span>
       </button>
     </div>
+    <div class="gallery-label" style="margin-top: var(--lb-size-3x);">Extra small — inside a chip or a field</div>
+    <div class="gallery-row">
+      <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs" aria-label="Remove">
+        <span data-lb-icon="x" aria-hidden="true"></span>
+      </button>
+      <button class="lb-icon-btn lb-icon-btn--secondary lb-icon-btn--xs" aria-label="Clear">
+        <span data-lb-icon="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="gallery-label" style="margin-top: var(--lb-size-3x);">Large glyph — small and medium, without and with <code class="lb-code">--glyph-large</code></div>
+    <div class="gallery-row">
+      <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" aria-label="Add">
+        <span data-lb-icon="plus" aria-hidden="true"></span>
+      </button>
+      <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-icon-btn--glyph-large" aria-label="Add">
+        <span data-lb-icon="plus" aria-hidden="true"></span>
+      </button>
+      <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium" aria-label="Add">
+        <span data-lb-icon="plus" aria-hidden="true"></span>
+      </button>
+      <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium lb-icon-btn--glyph-large" aria-label="Add">
+        <span data-lb-icon="plus" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="gallery-label" style="margin-top: var(--lb-size-3x);">Toggle — <code class="lb-code">aria-pressed</code>, click to switch</div>
+    <div class="gallery-row" data-demo-toggles>
+      <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium" aria-label="Shuffle" aria-pressed="false">
+        <span data-lb-icon="shuffle" aria-hidden="true"></span>
+      </button>
+      <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium" aria-label="Repeat" aria-pressed="true">
+        <span data-lb-icon="repeat" aria-hidden="true"></span>
+      </button>
+      <button class="lb-icon-btn lb-icon-btn--secondary lb-icon-btn--medium" aria-label="Bookmark" aria-pressed="false">
+        <span data-lb-icon="bookmark" aria-hidden="true"></span>
+      </button>
+      <button class="lb-icon-btn lb-icon-btn--secondary lb-icon-btn--medium" aria-label="Pin" aria-pressed="true">
+        <span data-lb-icon="pin" aria-hidden="true"></span>
+      </button>
+      <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" aria-label="Notifications" aria-pressed="true">
+        <span data-lb-icon="bell" aria-hidden="true"></span>
+      </button>
+    </div>
 
     <!-- ─────────────────────────── Button group ─────────────────────────── -->
     <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Button group — <code class="lb-code">.lb-btn-group</code></h2>
@@ -266,5 +308,11 @@
 <script src="../js/theme-editor.js"></script>
 <script src="../js/token-exporter.js"></script>
 <script src="../js/gallery-layout.js"></script>
+<script>
+  // Demo only: the page flips aria-pressed; the CSS draws on and off.
+  document.querySelectorAll('[data-demo-toggles] [aria-pressed]').forEach((b) => {
+    b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')));
+  });
+</script>
 </body>
 </html>
