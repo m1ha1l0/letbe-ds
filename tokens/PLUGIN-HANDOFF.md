@@ -2046,3 +2046,11 @@ end. "Check" = confirm the library already matches, no change expected.
   the message, aligned right, when it does not. Show both: "Low disk
   space" with Review in the row, and "3 rows deleted" plus its message
   with Undo under the text, aligned right.
+- **Toast action row under the message (slice 3 follow-up 2, owner
+  review).** Change: when the action drops under the message it takes
+  the full width of the toast's content, so its right edge lines up
+  with the close's right edge (no gap under the ✕). Spacing: 12
+  (`size/3x`) between the message and the action, and the toast's
+  normal bottom padding under the action (no negative margin on the
+  action in this case). Check "3 rows deleted" and "Moved “Q3 roadmap”
+  to Archive": Undo bottom right, right edge under the ✕.

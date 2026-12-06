@@ -7262,6 +7262,22 @@ const LB = (() => {
 
       this._region.appendChild(toast);
 
+      // Stacked layout: when the action wrapped under the message, mark
+      // the toast so the action takes its own row, right-aligned under
+      // the close. Measured once in place (no flash: reading offsetTop
+      // lays out synchronously) and again when web fonts finish, since
+      // they change how much text fits beside the action.
+      if (action) {
+        const bodyEl = toast.querySelector('.lb-toast__body');
+        const actEl = toast.querySelector('.lb-toast__action');
+        const stack = () => {
+          toast.classList.remove('lb-toast--stacked');
+          toast.classList.toggle('lb-toast--stacked', actEl.offsetTop > bodyEl.offsetTop);
+        };
+        stack();
+        if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(stack);
+      }
+
       // TIMING — a toast carrying an action holds a path to that action, so
       // it gets DOUBLE the standard reading time (10s vs 5s) and its timer
       // pauses on hover/focus below. It does not persist by default: an

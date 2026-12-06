@@ -97,6 +97,13 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   aligned right, when the message needs the width (the Spectrum toast
   pattern). A long path now wraps across the full width instead of a
   narrow column. Toasts with an action and a longer message are taller.
+- **Toast action under the message lines up with the close.** When the
+  action moved under the message it stopped at the text column, 36px
+  short of the ✕, and sat 8px under the text with 9px below it (owner
+  review). Now lb.js marks that toast `.lb-toast--stacked` once it is
+  shown (and again when web fonts load): the action gets its own row,
+  its right edge on the toast's content edge under the ✕, 12px above it
+  and the toast's full padding below.
 
 ## [1.26.0] — 2026-12-06
 

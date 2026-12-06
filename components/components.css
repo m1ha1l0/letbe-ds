@@ -4720,6 +4720,14 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-toast__content { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--lb-size-3x); }
 .lb-toast__content > .lb-toast__body { flex: 1 1 auto; }
 .lb-toast__content > .lb-toast__action { margin-inline-start: auto; }
+/* Stacked: lb.js sets .lb-toast--stacked when the action wrapped under
+   the message. The action then takes its own row: the full row-gap
+   above it and the toast's full padding below (no negative margin), and
+   its right edge on the toast's content edge, under the close (it
+   reaches across the close's 24px column and the 12px gap). The body
+   keeps the whole first row, so the action never wraps back up. */
+.lb-toast--stacked .lb-toast__content > .lb-toast__body { flex-basis: 100%; }
+.lb-toast--stacked .lb-toast__content > .lb-toast__action { margin-block: 0; margin-inline-end: calc(-1 * (var(--lb-size-6x) + var(--lb-size-3x))); }
 .lb-toast__body { padding-block-start: max(0px, calc((var(--lb-size-6x) - 1lh) / 2)); }
 .lb-toast__title  { font-weight: var(--lb-font-weight-semibold); display: block; margin-bottom: 0.1em; }
 /* Line limit (LB.ToastManager lines option): the message ends with "…"
