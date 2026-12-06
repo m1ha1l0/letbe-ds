@@ -84,6 +84,19 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   the whole message; a second tap closes it again. Off by default, so
   existing toasts do not change. Screen readers always hear the whole
   message (finding 83). The message now sits in `.lb-toast__message`.
+- **Toast close sits top right in every variant; the action moves under
+  a longer message.** The neutral toast centred its close and action
+  vertically while the status toasts kept the close at the top, so a
+  wrapping message put the ✕ in two different places (owner review).
+  Now the icon, the first text line, the action and the close share one
+  24px top row in every variant, and the close stays in the top right
+  corner however long the message is (as in Carbon, Atlassian, Spectrum,
+  Ant Design, Fluent and Primer). The message and the action sit in a
+  new `.lb-toast__content` wrapping row: the action stays beside a
+  message that fits on one line next to it and moves under the message,
+  aligned right, when the message needs the width (the Spectrum toast
+  pattern). A long path now wraps across the full width instead of a
+  narrow column. Toasts with an action and a longer message are taller.
 
 ## [1.26.0] — 2026-12-06
 

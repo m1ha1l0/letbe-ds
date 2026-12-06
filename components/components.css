@@ -4708,6 +4708,19 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    a hash), so a long message wraps inside the toast instead of pushing
    the close and the action out of it. */
 .lb-toast__body   { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--lb-fg-default); }
+/* Layout: the icon, the first line of text, the action and the close
+   share one 24px top row in every variant, and the close stays top
+   right however long the message is. The message and the action sit in
+   .lb-toast__content, a wrapping row: the action stays beside a message
+   that fits on one line next to it and moves under it, aligned right,
+   when the message needs the width (the Spectrum toast pattern). The
+   body takes its one-line width as its flex basis, so a longer message
+   forces the wrap. Its top padding centres the first text line on the
+   24px row. */
+.lb-toast__content { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--lb-size-3x); }
+.lb-toast__content > .lb-toast__body { flex: 1 1 auto; }
+.lb-toast__content > .lb-toast__action { margin-inline-start: auto; }
+.lb-toast__body { padding-block-start: max(0px, calc((var(--lb-size-6x) - 1lh) / 2)); }
 .lb-toast__title  { font-weight: var(--lb-font-weight-semibold); display: block; margin-bottom: 0.1em; }
 /* Line limit (LB.ToastManager lines option): the message ends with "…"
    after --_lb-toast-lines lines and opens in full on hover, while focus
@@ -4743,7 +4756,6 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
   -webkit-backdrop-filter: blur(12px);
   border-color: var(--lb-surface-border-elevated);
   border-radius: var(--lb-radius-overlay);
-  align-items: center;
 }
 
 /* ── Toast action — exactly one, a small secondary button ────
@@ -4752,7 +4764,7 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    contrast holds on every toast tint in both themes. The negative block
    margin lets the 32px button sit in the toast's 24px row, like the
    close. */
-.lb-toast__action { flex-shrink: 0; align-self: center; }
+.lb-toast__action { flex-shrink: 0; }
 .lb-toast__action.lb-btn { margin-block: calc(-1 * var(--lb-size-1x)); }
 /* Bare .lb-toast__action from older markup keeps its own quiet chip,
    styled from currentColor so it works on every variant. */

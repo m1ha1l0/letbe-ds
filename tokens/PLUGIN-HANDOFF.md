@@ -2035,3 +2035,14 @@ end. "Check" = confirm the library already matches, no change expected.
   the 24 icon slot, in the variant's `fg/*` colour. Check: the icon slot
   is a 24 instance swap that accepts any `icons/*` component. No change
   expected unless the slot only takes the 4 status glyphs.
+- **Toast layout: close top right, action under a longer message
+  (slice 3 follow-up, owner review).** Change: in every variant
+  (neutral included, which centred its content before), the icon, the
+  first text line, the action and the close share the top row, and the
+  close stays top right (auto layout: top alignment, the close pinned
+  to the top). The message and the action go in one wrapping
+  horizontal auto layout (wrap on, gap 12 = `size/3x`): the action stays
+  beside a message that fits on one line next to it, and drops under
+  the message, aligned right, when it does not. Show both: "Low disk
+  space" with Review in the row, and "3 rows deleted" plus its message
+  with Undo under the text, aligned right.

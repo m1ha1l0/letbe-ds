@@ -7221,14 +7221,18 @@ const LB = (() => {
       }
       // The close and the action are the DS buttons: a small ghost icon
       // button and a small secondary button. Their own classes stay as
-      // hooks (and style bare markup from older pages).
+      // hooks (and style bare markup from older pages). The close sits
+      // top right; the message and the action share .lb-toast__content,
+      // which wraps the action under a message that needs the width.
       toast.innerHTML = `
         ${iconHtml}
-        <div class="lb-toast__body">
-          ${title ? `<strong class="lb-toast__title">${title}</strong>` : ''}
-          ${message ? `<div class="lb-toast__message">${message}</div>` : ''}
+        <div class="lb-toast__content">
+          <div class="lb-toast__body">
+            ${title ? `<strong class="lb-toast__title">${title}</strong>` : ''}
+            ${message ? `<div class="lb-toast__message">${message}</div>` : ''}
+          </div>
+          ${action ? `<button type="button" class="lb-btn lb-btn--secondary lb-btn--small lb-toast__action">${_escapeHtml(String(action.label ?? ''))}</button>` : ''}
         </div>
-        ${action ? `<button type="button" class="lb-btn lb-btn--secondary lb-btn--small lb-toast__action">${_escapeHtml(String(action.label ?? ''))}</button>` : ''}
         <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-toast__close" aria-label="Dismiss"><span class="lb-icon-btn__icon" aria-hidden="true">${SVG_CLOSE}</span></button>
       `;
       if (iconName) initIcons(toast);
