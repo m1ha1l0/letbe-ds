@@ -7533,6 +7533,10 @@ const LB = (() => {
 
   function initBanners() {
     document.querySelectorAll('.lb-banner .lb-banner__close').forEach((btn) => {
+      // Wired once: LB.init() may run again (docs pages, LB.observe),
+      // and a second listener would fire lb-banner-dismiss twice.
+      if (btn._lbBannerInit) return;
+      btn._lbBannerInit = true;
       btn.addEventListener('click', () => {
         const banner = btn.closest('.lb-banner');
         if (banner) {

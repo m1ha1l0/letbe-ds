@@ -108,6 +108,10 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   keep working, and a negative margin keeps the banner, sheet header and
   file row heights and the glyph centres where they were. The "Small —
   close only" banner demo now has its close.
+- **Banner close fires `lb-banner-dismiss` once.** The close got a new
+  click listener every time `LB.init()` ran (the docs pages run it
+  twice, and `LB.observe` re-runs it), so the event fired twice. It is
+  now wired once, like chips.
 - **`.lb-link` works on a `<button>`.** The browser's button box
   (background, border, padding) goes, so a control that changes the page
   in place ("Show more") can look like a link.
