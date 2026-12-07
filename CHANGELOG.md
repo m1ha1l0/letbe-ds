@@ -221,6 +221,13 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   has a panel but no toggle, and never calls `openPanel()`, no longer
   shows the panel under 64rem. Add a `data-lb-shell-panel-toggle`
   button to keep it reachable.
+- **Opening the panel or a right-side drawer no longer jumps the
+  content.** Both move focus into themselves while they are still off
+  the right edge, so the browser scrolled sideways to show the focused
+  button: the content jumped 288px left and slid back as the panel
+  arrived (owner review). A right-side shell's phone drawer scrolled the
+  whole page 288px. Focus now moves in with `preventScroll`. Focus still
+  lands on the first control.
 - **Panel demos.** AI Chat, App Shell and Data Table put an Inspector
   head with a close button in their panels. AI Chat and App Shell have
   a toggle at the right of the top bar (icons `layers` and `info`, as

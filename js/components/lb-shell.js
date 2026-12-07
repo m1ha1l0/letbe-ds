@@ -254,8 +254,11 @@
       this._toggles.forEach((b) => b.setAttribute('aria-expanded', 'true'));
       this._drawerOpen = true;
       this._releaseTrap = trapFocus(this._sidebar);
+      // preventScroll: the drawer is still off-canvas when focus moves in.
+      // On a right-side shell the browser would otherwise scroll the page
+      // sideways to show it, and the content would jump.
       const target = this._sidebar.querySelector(FOCUSABLE);
-      if (target) target.focus();
+      if (target) target.focus({ preventScroll: true });
       this.el.dispatchEvent(new CustomEvent('lb-shell-drawer-open', { bubbles: true }));
     }
     closeDrawer() {
@@ -292,8 +295,11 @@
         this._panelShown = true;
       }
       this._applyPanelState();
+      // preventScroll: the overlay is still off the right edge when focus
+      // moves in, and the browser would scroll the shell sideways to show
+      // it (the content jumps left, then slides back as the panel arrives).
       const target = this._panel.querySelector(FOCUSABLE);
-      if (target) target.focus();
+      if (target) target.focus({ preventScroll: true });
       this.el.dispatchEvent(new CustomEvent('lb-shell-panel-open', { bubbles: true, detail: { overlay: !!this._panelOverlay } }));
     }
     closePanel() {
