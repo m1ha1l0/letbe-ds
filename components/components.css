@@ -8152,7 +8152,8 @@ img.lb-list__icon--round { object-fit: cover; }
   flex-wrap: wrap;
 }
 /* align-items: center so a tool chip keeps its own height beside the
-   32px attach and mic buttons. */
+   32px attach and mic buttons. In the full composer the group draws no
+   box and the footer does this (see below). */
 .lb-composer__tools {
   display: flex;
   flex-wrap: wrap;
@@ -8160,14 +8161,29 @@ img.lb-list__icon--round { object-fit: cover; }
   gap: var(--lb-size-1x);
 }
 .lb-composer__model { flex: none; position: relative; }
-/* Narrow footer: the right cluster never shrinks, so with a context
-   budget bar in it the attach and mic buttons were left too little
-   room and wrapped onto 2 rows. Under 340px the budget bar's token
-   count steps aside and its bar stays (screen readers get the value
-   from the progressbar either way). The popover composer has no budget
-   bar, so its footer keeps sizing to its content. */
+/* Full composer footer: the tools group draws no box of its own, so
+   its buttons and chips wrap in one line with the model and send
+   cluster. On a narrow composer the tools fill the first row and the
+   model and send stay last, at the right of the bottom row, instead of
+   floating between 2 or 3 rows of tools (owner call 2026-12-07). Each
+   row centres its own items. The end cluster's 4px left padding keeps
+   it 8px from a tool on the same row. The popover composer keeps the
+   2-cluster row above.
+   Narrow footer: with a context budget bar the right cluster is wide,
+   so under 340px the bar's token count steps aside and its bar stays
+   (screen readers get the value from the progressbar either way). The
+   popover composer has no budget bar, so its footer keeps sizing to its
+   content. */
 .lb-composer:not(.lb-composer--popover) .lb-composer__footer {
   container: lb-composer-footer / inline-size;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--lb-size-1x);
+}
+.lb-composer:not(.lb-composer--popover) .lb-composer__tools { display: contents; }
+.lb-composer:not(.lb-composer--popover) .lb-composer__end {
+  margin-left: auto;
+  padding-left: var(--lb-size-1x);
 }
 @container lb-composer-footer (max-width: 340px) {
   .lb-context-budget-bar--compact .lb-context-budget-bar__label { display: none; }

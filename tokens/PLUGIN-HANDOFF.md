@@ -2158,3 +2158,12 @@ end. "Check" = confirm the library already matches, no change expected.
   row bottom padding 8 (so attachments keep 12 above the text box).
   Check the library's Composer: its vertical auto layout spacing and
   the footer's top padding. The popover composer frame does not change.
+- **Chat composer footer on phones (owner review).** Change: the footer
+  is 1 wrapping row: attach, mic, the tool chips, then the model and
+  send group last, pushed to the right (4 between items, the group has
+  4 left padding). On a narrow frame the tools fill row 1 and the model
+  and send sit at the right of row 2. Check the library's Composer: if
+  it has a phone frame, its footer is a wrap auto layout with the tools
+  as direct children (no nested tools frame), not 2 side-by-side groups
+  with the model and send centred between rows. Desktop frames and the
+  popover composer do not change.

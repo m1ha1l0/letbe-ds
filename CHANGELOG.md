@@ -293,15 +293,24 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   only to a bare trigger. Text-button triggers get 16px (medium) or 12px
   (small) back: the Menu page demos, the chat model picker and the video
   quality trigger. Icon-button triggers and bare triggers do not change.
-  The model picker is 27px wider, so on a 375px phone the chat demo's 3
-  tool chips take 3 rows instead of 2 (footer 67 to 97px). At 320 and
-  414px nothing changes.
+  The model picker is 27px wider (for the phone footer see "Chat
+  composer footer wraps in 2 rows" below).
 - **Chat composer: 4px above the footer.** The space between the text
   box and the footer buttons is 4px (was 12px: an 8px gap plus 4px
   footer padding). The composer gap is `size-1x` and the footer has no
   top padding. The attachment row gets 8px bottom padding, so it keeps
   its 12px above the text box. Every composer with a footer is 8px
   shorter. The popover composer keeps its own spacing.
+- **Chat composer footer wraps in 2 rows.** On a narrow composer the
+  tools (attach, mic, tool chips) fill the first row and the model
+  picker and send stay last, at the right of the bottom row. Before, the
+  tools wrapped in their own column and the model and send floated
+  between the rows. The chat demo footer is 2 rows from 320 to 430px
+  (it was 3 rows at 320 and 375px). The tools group no longer draws a
+  box of its own (`display: contents`), so its items and the end
+  cluster wrap as one line with 4px between items. A footer with only
+  the end cluster now sits on the right. Desktop, the Dock page and the
+  popover composer do not change.
 
 ## [1.26.0] — 2026-12-06
 
