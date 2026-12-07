@@ -263,6 +263,13 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   offcanvas rules apply from 769px up, so the drawer shows labels, the
   conversation list and nested groups. The collapsed state is kept and
   comes back when the window is wide again.
+- **The inset shell's phone drawer is solid.** In the inset style the
+  sidebar has no background of its own and shows the shell's
+  `bg/strong`. As the phone drawer it lies over the content, so the
+  content showed through it (owner review, there since v1.0.0). Under
+  769px the inset drawer now takes `bg/strong` itself, the same colour
+  the inset sidebar shows on a wide screen. Standard and floating
+  drawers already had a background.
 - **Panel demos.** AI Chat, App Shell and Data Table put an Inspector
   head with a close button in their panels. AI Chat and App Shell have
   a toggle at the right of the top bar (icons `layers` and `info`, as

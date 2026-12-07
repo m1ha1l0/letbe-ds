@@ -10350,6 +10350,10 @@ img.lb-list__icon--round { object-fit: cover; }
   }
   .lb-shell:not(.lb-shell--mobile-bar) .lb-shell__resize { display: none; }
   .lb-shell--inset .lb-shell__main { margin: 0; border: none; border-radius: 0; box-shadow: none; }
+  /* The inset sidebar has no background of its own (it shows the
+     shell's bg-strong). As the drawer it lies over the content, so it
+     takes that colour itself, or the content shows through. */
+  .lb-shell--inset:not(.lb-shell--mobile-bar) .lb-shell__sidebar { background: var(--lb-bg-strong); }
 
   /* Bottom-bar mode: sidebar hidden entirely; bar shows. */
   .lb-shell--mobile-bar .lb-shell__sidebar, 

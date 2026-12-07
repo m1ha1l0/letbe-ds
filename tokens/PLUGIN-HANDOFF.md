@@ -2134,3 +2134,7 @@ end. "Check" = confirm the library already matches, no change expected.
   the rail: with centred auto layout the icons slide to the middle and
   back. Left alignment with those paddings makes them glide 12→8 and
   16→14 instead.
+- **App Shell inset style, phone drawer (owner review).** Change: the
+  inset drawer fills with `bg/strong` (it was transparent and the
+  content showed through). Check only if the library has an inset
+  mobile drawer frame: its sidebar fill is `bg/strong`, not empty.
