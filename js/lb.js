@@ -4654,7 +4654,7 @@ const LB = (() => {
         ? `<div class="lb-color-picker__alpha" role="slider" tabindex="0" aria-label="Alpha" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(this._a * 100)}"><div class="lb-color-picker__alpha-thumb"></div></div>`
         : '';
       const eyedropperBtn = (typeof window !== 'undefined' && window.EyeDropper)
-        ? `<button type="button" class="lb-color-picker__eyedropper" aria-label="Pick a color from the screen"><span data-lb-icon="pipette"></span></button>`
+        ? `<button type="button" class="lb-icon-btn lb-icon-btn--secondary lb-icon-btn--small lb-color-picker__eyedropper" aria-label="Pick a color from the screen"><span data-lb-icon="pipette" aria-hidden="true"></span></button>`
         : '';
       const presets = this.presets.length
         ? `<div class="lb-color-picker__presets" role="listbox" aria-label="Preset colors">
@@ -4677,10 +4677,10 @@ const LB = (() => {
           ${eyedropperBtn}
         </div>
         <div class="lb-color-picker__output">
-          <div class="lb-color-picker__format" role="radiogroup" aria-label="Color format">
-            <button type="button" class="lb-color-picker__format-btn" data-fmt="hex">HEX</button>
-            <button type="button" class="lb-color-picker__format-btn" data-fmt="rgb">RGB</button>
-            <button type="button" class="lb-color-picker__format-btn" data-fmt="hsl">HSL</button>
+          <div class="lb-segmented lb-segmented--sm lb-color-picker__format" data-lb-segmented role="radiogroup" aria-label="Color format">
+            <button type="button" class="lb-segmented__item lb-color-picker__format-btn" data-lb-value="hex" data-fmt="hex" aria-checked="true">HEX</button>
+            <button type="button" class="lb-segmented__item lb-color-picker__format-btn" data-lb-value="rgb" data-fmt="rgb" aria-checked="false">RGB</button>
+            <button type="button" class="lb-segmented__item lb-color-picker__format-btn" data-lb-value="hsl" data-fmt="hsl" aria-checked="false">HSL</button>
           </div>
           <div class="lb-color-picker__inputs"></div>
         </div>
@@ -4704,6 +4704,18 @@ const LB = (() => {
 
       // Default format: HEX. Persists per-instance only.
       this._format = 'hex';
+      // The format switch is a small Segmented Control (radio mode): it
+      // owns aria-checked, the roving tabindex and the arrow keys. The
+      // popover body is built off-page, so the page-level auto-init never
+      // reaches it (same guard as the calendar's view switch).
+      if (!this._formatEl._lbSegmented) this._formatEl._lbSegmented = new Segmented(this._formatEl);
+      this._formatEl.addEventListener('lb-segmented-change', (e) => {
+        const fmt = e.detail && e.detail.value;
+        if (!fmt || fmt === this._format) return;
+        this._format = fmt;
+        this._renderInputs();
+        this._sync();
+      });
       this._renderInputs();
 
       this._wire();
@@ -4751,24 +4763,10 @@ const LB = (() => {
       this._hex = this._inputsEl.querySelector('.lb-color-picker__hex');
       this._numInputs = Array.from(this._inputsEl.querySelectorAll('.lb-color-picker__num'));
 
-      // Format buttons reflect current selection
-      this._formatEl.querySelectorAll('.lb-color-picker__format-btn').forEach(b => {
-        const active = b.dataset.fmt === this._format;
-        b.classList.toggle('lb-color-picker__format-btn--active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
       this._wireInputs();
     }
 
     _wireInputs() {
-      // Format toggle
-      this._formatEl.querySelectorAll('.lb-color-picker__format-btn').forEach(b => {
-        b.onclick = () => {
-          this._format = b.dataset.fmt;
-          this._renderInputs();
-          this._sync();
-        };
-      });
       // Single hex field — same flow as before.
       if (this._hex) {
         this._hex.addEventListener('change', () => this._setFromString(this._hex.value));

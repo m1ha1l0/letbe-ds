@@ -2167,3 +2167,16 @@ end. "Check" = confirm the library already matches, no change expected.
   as direct children (no nested tools frame), not 2 side-by-side groups
   with the model and send centred between rows. Desktop frames and the
   popover composer do not change.
+- **Color Picker format switch (slice 7).** Change: HEX / RGB / HSL is
+  a small Segmented Control instance (S: 24 high items, 8 side padding,
+  pill track `bg/strong` with 2 padding, selected item `surface/bg-default`
+  with the thin `border/strong` ring and shadow 1). It was a custom
+  frame with the field radius and a 25 high track. Check the library's
+  Color Picker: swap the format row for a Segmented Control S instance
+  (3 items) and keep it hug width, left aligned. The picker grows 3.
+- **Color Picker eyedropper (slice 7).** Change: the eyedropper is a
+  secondary S Icon Button instance (32, pill radius, secondary fill and
+  border, 16 pipette icon). It was a 32 square with the field radius,
+  no fill, `surface/border-default` border and a muted icon. Check the
+  library's Color Picker frames (inline, alpha, popover): the button
+  beside the hue rail is an Icon Button instance, not a custom box.

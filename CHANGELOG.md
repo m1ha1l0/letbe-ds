@@ -311,6 +311,24 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   cluster wrap as one line with 4px between items. A footer with only
   the end cluster now sits on the right. Desktop, the Dock page and the
   popover composer do not change.
+- **Color Picker format switch is a small Segmented Control.** HEX, RGB
+  and HSL are now `lb-segmented lb-segmented--sm` with
+  `lb-segmented__item` buttons in radio mode: a pill track with a pill
+  thumb and the selected ring, 28px high (was a 25px box with the field
+  radius). The switch is 1 Tab stop and the arrow keys change the
+  format, Home and End jump to HEX and HSL (before, each format was its
+  own Tab stop and arrows did nothing). Each format is a `radio` with
+  `aria-checked`. Before, the group said `radiogroup` but the buttons
+  carried `aria-pressed`. The picker is 3px taller.
+  `.lb-color-picker__format`, `.lb-color-picker__format-btn` and
+  `data-fmt` stay as hooks. The `--active` modifier is gone: the
+  selected format is the one with `aria-checked="true"`.
+- **Color Picker eyedropper is a secondary small icon button.** It is
+  now `lb-icon-btn lb-icon-btn--secondary lb-icon-btn--small`: round,
+  32px, with the secondary fill, border, hover, pressed and focus ring
+  (was a square box with the field radius and a muted icon). The 16px
+  pipette icon is unchanged. `.lb-color-picker__eyedropper` stays as a
+  hook with no styling of its own.
 
 ## [1.26.0] — 2026-12-06
 
