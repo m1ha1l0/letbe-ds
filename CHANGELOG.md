@@ -248,6 +248,13 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   order and the accessibility tree. The switch waits for the slide or
   the width, so closing still animates, and opening shows them at once.
   The icon rail stays reachable.
+- **A right-side shell no longer scrolls sideways on phones.** With the
+  sidebar on the right (`lb-shell--right`), the closed phone drawer sat
+  past the right edge of the page and made it 288px wider, so a phone
+  user could swipe sideways onto it (375px screen, 653px page).
+  `.lb-shell` is now `position: relative`, so it contains its drawer,
+  panel and scrim and clips what is parked off its edge. Nothing moves
+  on a full-page shell.
 - **Panel demos.** AI Chat, App Shell and Data Table put an Inspector
   head with a close button in their panels. AI Chat and App Shell have
   a toggle at the right of the top bar (icons `layers` and `info`, as

@@ -9937,6 +9937,10 @@ img.lb-list__icon--round { object-fit: cover; }
   --lb-shell-rail-w: 3rem;          /* design-intent: verified 48px rail */
   --lb-shell-drawer-w: 18rem;       /* design-intent: verified 288px mobile drawer */
   --lb-shell-panel-w: 18rem;        /* design-intent: right inspector rail */
+  /* Contains the phone drawer, the panel overlay and the scrim, so a
+     closed drawer or panel parked off the right edge is clipped by the
+     shell instead of making the page scroll sideways. */
+  position: relative;
   display: flex;
   height: 100dvh;
   overflow: hidden;
@@ -10272,9 +10276,7 @@ img.lb-list__icon--round { object-fit: cover; }
 /* Shell under 64rem (lb-shell.js sets the class from the shell's own
    width): the panel no longer squeezes the content. It slides over it
    from the right like the mobile drawer, closed until opened, with the
-   scrim behind it. The shell contains it, so the closed panel off the
-   right edge adds no horizontal scroll. */
-.lb-shell--panel-overlay { position: relative; }
+   scrim behind it. */
 .lb-shell--panel-overlay .lb-shell__panel {
   position: absolute;
   top: 0; right: 0; bottom: 0;
