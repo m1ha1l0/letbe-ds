@@ -228,6 +228,18 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   arrived (owner review). A right-side shell's phone drawer scrolled the
   whole page 288px. Focus now moves in with `preventScroll`. Focus still
   lands on the first control.
+- **Sidebar icons no longer bounce when the rail closes.** The icon
+  rail centred its logo and icons straight away, while the sidebar was
+  still 256px wide, so they jumped to the middle (logo 12 to 112px,
+  icons 16 to 118px) and slid back as it narrowed (owner review). Rail
+  items and the head now stay left-aligned, and their left padding puts
+  the icon, the user row's avatar and the logo on the rail's centre
+  line, easing with the sidebar width (`--lb-animation-dur-normal`). They
+  glide 12 to 8px and 16 to 14px when closing and back when opening,
+  where opening used to snap 2 to 4px. The finished rail is the same
+  within 1px. The hover peek opens them after its short delay, with the
+  width. Offcanvas collapse is unchanged. Every icon-rail shell gets it:
+  App Shell, AI Chat and Data Table.
 - **Panel demos.** AI Chat, App Shell and Data Table put an Inspector
   head with a close button in their panels. AI Chat and App Shell have
   a toggle at the right of the top bar (icons `layers` and `info`, as

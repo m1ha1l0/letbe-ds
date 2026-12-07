@@ -9992,6 +9992,7 @@ img.lb-list__icon--round { object-fit: cover; }
   gap: var(--lb-size-2x);
   padding: var(--lb-size-3x);
   min-height: var(--lb-size-12x);
+  transition: padding var(--lb-animation-dur-normal) var(--lb-animation-ease-ui);
 }
 .lb-shell__brand {
   display: flex;
@@ -10039,6 +10040,8 @@ img.lb-list__icon--round { object-fit: cover; }
   text-align: left;
   cursor: pointer;
   white-space: nowrap;
+  /* Eases with the sidebar width, so the icon glides into its rail spot. */
+  transition: padding var(--lb-animation-dur-normal) var(--lb-animation-ease-ui);
 }
 .lb-shell__item:hover { background: var(--lb-action-bg-ghost-hover); }
 .lb-shell__item:focus-visible { outline: var(--lb-border-width-action) solid var(--lb-border-focus); outline-offset: calc(-1 * var(--lb-size-0-5x)); }
@@ -10081,12 +10084,28 @@ img.lb-list__icon--round { object-fit: cover; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item { justify-content: center; padding-left: 0; padding-right: 0; }
+/* Rail items stay left-aligned. The left padding puts the 20px icon
+   (the user row: its 32px avatar) on the rail's centre line, and it
+   eases with the sidebar width, so nothing moves sideways while the
+   rail closes or opens. Centring them instead sent the icons to the
+   middle of the still-wide sidebar first, then back (owner review).
+   Assumes the default size-2x inset of the nav, groups and foot. */
+.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item {
+  padding-left: calc((var(--lb-shell-rail-w) - 2 * var(--lb-size-2x) - var(--lb-size-5x)) / 2);
+  padding-right: 0;
+}
+.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item--user {
+  padding-left: calc((var(--lb-shell-rail-w) - 2 * var(--lb-size-2x) - var(--lb-size-8x)) / 2);
+}
 .lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sub { display: none; }
 /* A trailing .lb-counter (count per item) has no room on the rail;
    hidden like Navigation's collapsed badge, back while peeking. */
 .lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item > .lb-counter { display: none; }
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sidebar-head { justify-content: center; padding-left: 0; padding-right: 0; }
+/* Head: the 32px logo on the rail's centre line, same easing. */
+.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sidebar-head {
+  padding-left: calc((var(--lb-shell-rail-w) - var(--lb-size-8x)) / 2);
+  padding-right: 0;
+}
 
 /* Rail-content hooks: mark sidebar content [data-lb-shell-expanded-only]
    to remove it on the icon rail (e.g. a conversation list), and provide a
@@ -10139,15 +10158,15 @@ img.lb-list__icon--round { object-fit: cover; }
     padding: var(--lb-size-1x) var(--lb-size-2x);
   }
   .lb-shell--peek.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sidebar:where(:hover, :focus-within) .lb-shell__item {
-    justify-content: flex-start;
     padding: var(--lb-size-1-5x) var(--lb-size-2x);
+    transition-delay: var(--lb-animation-dur-fast); /* opens with the width */
   }
   .lb-shell--peek.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sidebar:where(:hover, :focus-within) .lb-shell__sub:not([hidden]) {
     display: flex;
   }
   .lb-shell--peek.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sidebar:where(:hover, :focus-within) .lb-shell__sidebar-head {
-    justify-content: flex-start;
     padding: var(--lb-size-3x);
+    transition-delay: var(--lb-animation-dur-fast);
   }
   .lb-shell--peek.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sidebar:where(:hover, :focus-within) [data-lb-shell-expanded-only] { display: revert; }
   .lb-shell--peek.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sidebar:where(:hover, :focus-within) [data-lb-shell-rail-only] { display: none; }
@@ -10345,6 +10364,7 @@ img.lb-list__icon--round { object-fit: cover; }
 /* Reduced motion: no width/slide animation. */
 @media (prefers-reduced-motion: reduce) {
   .lb-shell__sidebar, .lb-shell__item-chevron,
+  .lb-shell__item, .lb-shell__sidebar-head,
   .lb-shell--panel-overlay .lb-shell__panel,
   .lb-shell--panel-overlay.lb-shell--panel-open .lb-shell__panel { transition: none; }
 }

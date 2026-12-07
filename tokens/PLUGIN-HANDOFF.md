@@ -2125,3 +2125,12 @@ end. "Check" = confirm the library already matches, no change expected.
   icon button that toggles the panel, icons `layers` (AI Chat) and
   `info` (App Shell). No new icon: the set has no right-panel icon.
   Data Table has no toggle, a row opens the panel.
+- **App Shell icon rail (between slices 5 and 6, owner review).** No
+  change to how the rail looks: logo 8 from the rail's left edge, icons
+  14, user avatar 8 (centred in the 48 rail). What changed is how code
+  gets there: items and the head are left-aligned with left padding
+  (items 6, user row 0, head 8) instead of centred. Check only if the
+  library has a Smart Animate prototype between the open sidebar and
+  the rail: with centred auto layout the icons slide to the middle and
+  back. Left alignment with those paddings makes them glide 12→8 and
+  16→14 instead.
