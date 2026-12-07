@@ -296,6 +296,12 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   The model picker is 27px wider, so on a 375px phone the chat demo's 3
   tool chips take 3 rows instead of 2 (footer 67 to 97px). At 320 and
   414px nothing changes.
+- **Chat composer: 4px above the footer.** The space between the text
+  box and the footer buttons is 4px (was 12px: an 8px gap plus 4px
+  footer padding). The composer gap is `size-1x` and the footer has no
+  top padding. The attachment row gets 8px bottom padding, so it keeps
+  its 12px above the text box. Every composer with a footer is 8px
+  shorter. The popover composer keeps its own spacing.
 
 ## [1.26.0] — 2026-12-06
 

@@ -2152,3 +2152,9 @@ end. "Check" = confirm the library already matches, no change expected.
   touched the label. Check the Menu component's text trigger examples
   ("Actions", the user menu) and the chat composer model picker (S, 12
   each side). Icon-button triggers do not change.
+- **Chat composer spacing (owner review).** Change: the space between
+  the text box and the footer row is 4 (was 8 gap plus 4 footer top
+  padding). Composer item spacing 4, footer top padding 0, attachment
+  row bottom padding 8 (so attachments keep 12 above the text box).
+  Check the library's Composer: its vertical auto layout spacing and
+  the footer's top padding. The popover composer frame does not change.

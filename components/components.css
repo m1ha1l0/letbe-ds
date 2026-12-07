@@ -7842,7 +7842,9 @@ img.lb-list__icon--round { object-fit: cover; }
 .lb-composer {
   display: flex;
   flex-direction: column;
-  gap: var(--lb-size-2x);
+  /* 4px between the text box and the footer buttons. The attachment
+     row keeps its own 8px under it (see .lb-composer__chips). */
+  gap: var(--lb-size-1x);
   padding: var(--lb-size-2x) var(--lb-size-3x);
   background: var(--lb-surface-bg-elevated);
   border: var(--lb-border-width-thin) solid var(--lb-surface-border-default);
@@ -8024,12 +8026,13 @@ img.lb-list__icon--round { object-fit: cover; }
   background: var(--lb-bg-accent-muted);
 }
 
-/* Chips row (above the textarea) */
+/* Chips row (above the textarea). 8px bottom padding plus the 4px
+   composer gap keeps 12px between the attachments and the text box. */
 .lb-composer__chips {
   display: flex;
   flex-wrap: wrap;
   gap: var(--lb-size-1x);
-  padding-bottom: var(--lb-size-1x);
+  padding-bottom: var(--lb-size-2x);
 }
 .lb-composer__chips--empty { display: none; }
 
@@ -8129,16 +8132,14 @@ img.lb-list__icon--round { object-fit: cover; }
 [data-lb-composer-mic]:not(.lb-icon-btn) [data-lb-icon],
 [data-lb-composer-mic]:not(.lb-icon-btn) svg { width: var(--lb-size-5x); height: var(--lb-size-5x); }
 
-/* Footer row: tools left, model picker right. The 4px top padding
-   sits on the row (it was on the right cluster only, which put the
-   right side 2px below the left), so both clusters share one centre
-   line. */
+/* Footer row: tools left, model picker right. Neither cluster has top
+   padding of its own, so both share one centre line. The space above
+   the footer is the composer's 4px gap only. */
 .lb-composer__footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--lb-size-2x);
-  padding-top: var(--lb-size-1x);
 }
 /* Right cluster of the footer: model selector + send/stop. The input
    row above holds ONLY the textarea (full width) — all actions live in
@@ -9011,6 +9012,10 @@ img.lb-list__icon--round { object-fit: cover; }
   border-radius: 0;
   padding: 0;
   gap: var(--lb-size-1x);
+}
+/* The popover keeps its tighter 8px between attachments and text. */
+.lb-composer-popover-surface .lb-composer--popover .lb-composer__chips {
+  padding-bottom: var(--lb-size-1x);
 }
 .lb-composer-popover-surface .lb-composer--popover:focus-within {
   box-shadow: none;
