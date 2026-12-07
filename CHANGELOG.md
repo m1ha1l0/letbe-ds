@@ -255,6 +255,14 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   `.lb-shell` is now `position: relative`, so it contains its drawer,
   panel and scrim and clips what is parked off its edge. Nothing moves
   on a full-page shell.
+- **The phone drawer always shows the full sidebar.** A sidebar
+  collapsed to the icon rail on a wide screen stayed collapsed when the
+  window got narrow (a tablet turning to portrait), so the 288px drawer
+  opened with icons only and no labels, and AI Chat's drawer had no
+  conversation list. Collapse is now a desktop state: the rail and
+  offcanvas rules apply from 769px up, so the drawer shows labels, the
+  conversation list and nested groups. The collapsed state is kept and
+  comes back when the window is wide again.
 - **Panel demos.** AI Chat, App Shell and Data Table put an Inspector
   head with a close button in their panels. AI Chat and App Shell have
   a toggle at the right of the top bar (icons `layers` and `info`, as

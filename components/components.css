@@ -10074,57 +10074,62 @@ img.lb-list__icon--round { object-fit: cover; }
 .lb-shell__item--user { padding-top: var(--lb-size-1x); padding-bottom: var(--lb-size-1x); }
 .lb-shell__item--user .lb-avatar { flex-shrink: 0; }
 
-/* ── Collapse: icon-rail mode (labels stay in DOM, clipped). ── */
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sidebar { width: var(--lb-shell-rail-w); }
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__group-label,
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item-label,
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item-chevron,
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__brand-name {
-  position: absolute;
-  width: 1px; height: 1px;
-  padding: 0; margin: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-/* Rail items stay left-aligned. The left padding puts the 20px icon
-   (the user row: its 32px avatar) on the rail's centre line, and it
-   eases with the sidebar width, so nothing moves sideways while the
-   rail closes or opens. Centring them instead sent the icons to the
-   middle of the still-wide sidebar first, then back (owner review).
-   Assumes the default size-2x inset of the nav, groups and foot. */
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item {
-  padding-left: calc((var(--lb-shell-rail-w) - 2 * var(--lb-size-2x) - var(--lb-size-5x)) / 2);
-  padding-right: 0;
-}
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item--user {
-  padding-left: calc((var(--lb-shell-rail-w) - 2 * var(--lb-size-2x) - var(--lb-size-8x)) / 2);
-}
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sub { display: none; }
-/* A trailing .lb-counter (count per item) has no room on the rail;
-   hidden like Navigation's collapsed badge, back while peeking. */
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item > .lb-counter { display: none; }
-/* Head: the 32px logo on the rail's centre line, same easing. */
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sidebar-head {
-  padding-left: calc((var(--lb-shell-rail-w) - var(--lb-size-8x)) / 2);
-  padding-right: 0;
-}
-
 /* Rail-content hooks: mark sidebar content [data-lb-shell-expanded-only]
    to remove it on the icon rail (e.g. a conversation list), and provide a
    [data-lb-shell-rail-only] group of icon shortcuts shown ONLY on the
    rail. */
 .lb-shell [data-lb-shell-rail-only] { display: none; }
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] [data-lb-shell-rail-only] { display: flex; }
-.lb-shell--collapsed[data-lb-shell-collapse="icon"] [data-lb-shell-expanded-only] { display: none; }
 
-/* ── Collapse: offcanvas mode (fully hidden). ── */
-.lb-shell--collapsed[data-lb-shell-collapse="offcanvas"] .lb-shell__sidebar { width: 0; border-right-width: 0; }
-/* Once closed, the hidden sidebar leaves the tab order and the
-   accessibility tree (its links kept taking focus at 0px wide).
-   Visibility switches after the width, so the close still animates. */
+/* Collapse is a desktop state (769px and up). Below that the sidebar is
+   the phone drawer, which always shows the full sidebar: a sidebar left
+   collapsed on a wide screen used to open as an icon rail with no
+   labels inside the 288px drawer. */
 @media (min-width: 769px) {
+  /* ── Collapse: icon-rail mode (labels stay in DOM, clipped). ── */
+  .lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sidebar { width: var(--lb-shell-rail-w); }
+  .lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__group-label,
+  .lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item-label,
+  .lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item-chevron,
+  .lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__brand-name {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* Rail items stay left-aligned. The left padding puts the 20px icon
+     (the user row: its 32px avatar) on the rail's centre line, and it
+     eases with the sidebar width, so nothing moves sideways while the
+     rail closes or opens. Centring them instead sent the icons to the
+     middle of the still-wide sidebar first, then back (owner review).
+     Assumes the default size-2x inset of the nav, groups and foot. */
+  .lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item {
+    padding-left: calc((var(--lb-shell-rail-w) - 2 * var(--lb-size-2x) - var(--lb-size-5x)) / 2);
+    padding-right: 0;
+  }
+  .lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item--user {
+    padding-left: calc((var(--lb-shell-rail-w) - 2 * var(--lb-size-2x) - var(--lb-size-8x)) / 2);
+  }
+  .lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sub { display: none; }
+  /* A trailing .lb-counter (count per item) has no room on the rail;
+     hidden like Navigation's collapsed badge, back while peeking. */
+  .lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__item > .lb-counter { display: none; }
+  /* Head: the 32px logo on the rail's centre line, same easing. */
+  .lb-shell--collapsed[data-lb-shell-collapse="icon"] .lb-shell__sidebar-head {
+    padding-left: calc((var(--lb-shell-rail-w) - var(--lb-size-8x)) / 2);
+    padding-right: 0;
+  }
+
+  .lb-shell--collapsed[data-lb-shell-collapse="icon"] [data-lb-shell-rail-only] { display: flex; }
+  .lb-shell--collapsed[data-lb-shell-collapse="icon"] [data-lb-shell-expanded-only] { display: none; }
+
+  /* ── Collapse: offcanvas mode (fully hidden). ── */
+  .lb-shell--collapsed[data-lb-shell-collapse="offcanvas"] .lb-shell__sidebar { width: 0; border-right-width: 0; }
+  /* Once closed, the hidden sidebar leaves the tab order and the
+     accessibility tree (its links kept taking focus at 0px wide).
+     Visibility switches after the width, so the close still animates. */
   .lb-shell--collapsed[data-lb-shell-collapse="offcanvas"] .lb-shell__sidebar {
     visibility: hidden;
     transition: width var(--lb-animation-dur-normal) var(--lb-animation-ease-ui),
