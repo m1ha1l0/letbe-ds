@@ -10117,6 +10117,17 @@ img.lb-list__icon--round { object-fit: cover; }
 
 /* ── Collapse: offcanvas mode (fully hidden). ── */
 .lb-shell--collapsed[data-lb-shell-collapse="offcanvas"] .lb-shell__sidebar { width: 0; border-right-width: 0; }
+/* Once closed, the hidden sidebar leaves the tab order and the
+   accessibility tree (its links kept taking focus at 0px wide).
+   Visibility switches after the width, so the close still animates. */
+@media (min-width: 769px) {
+  .lb-shell--collapsed[data-lb-shell-collapse="offcanvas"] .lb-shell__sidebar {
+    visibility: hidden;
+    transition: width var(--lb-animation-dur-normal) var(--lb-animation-ease-ui),
+                margin var(--lb-animation-dur-normal) var(--lb-animation-ease-ui),
+                visibility 0s linear var(--lb-animation-dur-normal);
+  }
+}
 
 /* ── Hover-peek rail (opt-in --peek):
    a collapsed icon rail expands as a temporary OVERLAY on
@@ -10318,10 +10329,18 @@ img.lb-list__icon--round { object-fit: cover; }
     border-radius: 0;
     box-shadow: var(--lb-shadow-modal);
     transform: translateX(-100%);
-    transition: transform var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui);
+    /* Closed drawer: out of the tab order and the accessibility tree
+       (its links took focus off-screen). Hidden after the slide out. */
+    visibility: hidden;
+    transition: transform var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui),
+                visibility 0s linear var(--lb-animation-dur-gentle);
   }
   .lb-shell--right:not(.lb-shell--mobile-bar) .lb-shell__sidebar { left: auto; right: 0; transform: translateX(100%); }
   .lb-shell--drawer-open .lb-shell__sidebar { transform: translateX(0) !important; }
+  .lb-shell--drawer-open:not(.lb-shell--mobile-bar) .lb-shell__sidebar {
+    visibility: visible;
+    transition: transform var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui);
+  }
   .lb-shell:not(.lb-shell--mobile-bar) .lb-shell__resize { display: none; }
   .lb-shell--inset .lb-shell__main { margin: 0; border: none; border-radius: 0; box-shadow: none; }
 

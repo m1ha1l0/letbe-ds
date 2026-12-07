@@ -240,6 +240,14 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   within 1px. The hover peek opens them after its short delay, with the
   width. Offcanvas collapse is unchanged. Every icon-rail shell gets it:
   App Shell, AI Chat and Data Table.
+- **A hidden sidebar can't be reached with Tab.** The closed phone
+  drawer sat off-screen but its links still took keyboard focus, so
+  focus landed on links nobody could see. The same happened with a
+  desktop sidebar collapsed with `offcanvas` (0px wide). Both now take
+  `visibility: hidden` once they have closed, so they leave the tab
+  order and the accessibility tree. The switch waits for the slide or
+  the width, so closing still animates, and opening shows them at once.
+  The icon rail stays reachable.
 - **Panel demos.** AI Chat, App Shell and Data Table put an Inspector
   head with a close button in their panels. AI Chat and App Shell have
   a toggle at the right of the top bar (icons `layers` and `info`, as
