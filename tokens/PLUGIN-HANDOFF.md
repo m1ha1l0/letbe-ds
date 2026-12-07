@@ -2138,3 +2138,17 @@ end. "Check" = confirm the library already matches, no change expected.
   inset drawer fills with `bg/strong` (it was transparent and the
   content showed through). Check only if the library has an inset
   mobile drawer frame: its sidebar fill is `bg/strong`, not empty.
+- **Media Player speed and quality (slice 6).** Change: the speed
+  label ("1×") and the video quality trigger ("720p") become ghost S
+  Button instances: 32 high, pill radius, 12 label (action/S, was 14
+  body/S), 12 side padding, min width 48. On the video frame both take
+  the light icon colour (`fg/inverse-strong`) with no fill at rest (the
+  16% light fill goes) and a 20% light hover, like the round icon
+  buttons beside them. Check the library's Media Player audio and video
+  frames and the phone video top bar (there the speed min width is 32).
+- **Menu trigger padding (slice 6).** Change if the library copied the
+  code: a Menu trigger built from a text Button keeps the Button's side
+  padding (M 16, S 12). Code removed it since v1.0.0, so the hover chip
+  touched the label. Check the Menu component's text trigger examples
+  ("Actions", the user menu) and the chat composer model picker (S, 12
+  each side). Icon-button triggers do not change.

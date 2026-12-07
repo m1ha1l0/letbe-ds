@@ -54,7 +54,7 @@
     </div>
 
     <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Speed &amp; skip</h2>
-    <p class="gallery-section__desc">Optional transport controls. <strong>Skip</strong> buttons use <code class="lb-code">data-lb-media-skip="-10"</code> / <code class="lb-code">"10"</code> (seconds, relative). The <strong>speed</strong> control (<code class="lb-code">data-lb-media-speed</code>) cycles the playback rate 0.5×–2× and shows the current value. Drop either anywhere in the controls row.</p>
+    <p class="gallery-section__desc">Optional transport controls. <strong>Skip</strong> buttons use <code class="lb-code">data-lb-media-skip="-10"</code> / <code class="lb-code">"10"</code> (seconds, relative). The <strong>speed</strong> control (<code class="lb-code">data-lb-media-speed</code>) cycles the playback rate 0.5×–2× and shows the current value. It is a ghost small button, <code class="lb-code">lb-btn lb-btn--ghost lb-btn--small lb-media__speed</code>: the last class keeps a 48px minimum and equal-width digits so the label holds still. Drop either anywhere in the controls row.</p>
 
     <div style="max-width: 560px;">
       <div class="lb-media" data-lb-media>
@@ -72,7 +72,7 @@
             <input type="range" class="lb-media__range" min="0" max="100" step="0.1" value="0" aria-label="Seek">
           </div>
           <span class="lb-media__time" data-lb-media-duration>0:00</span>
-          <button type="button" class="lb-media__speed" data-lb-media-speed aria-label="Playback speed">1×</button>
+          <button type="button" class="lb-btn lb-btn--ghost lb-btn--small lb-media__speed" data-lb-media-speed aria-label="Playback speed">1×</button>
         </div>
       </div>
     </div>
@@ -314,9 +314,9 @@
             <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium" data-lb-media-dislike data-lb-icon="thumbs-down" aria-label="Dislike" aria-pressed="false"></button>
           </div>
           <div class="lb-media__top-right">
-            <button type="button" class="lb-media__speed" data-lb-media-speed aria-label="Playback speed">1×</button>
+            <button type="button" class="lb-btn lb-btn--ghost lb-btn--small lb-media__speed" data-lb-media-speed aria-label="Playback speed">1×</button>
             <div class="lb-menu-wrapper" data-lb-media-quality data-lb-menu>
-              <button type="button" class="lb-menu__trigger lb-media__speed" aria-label="Video quality">720p</button>
+              <button type="button" class="lb-menu__trigger lb-btn lb-btn--ghost lb-btn--small lb-media__speed" aria-label="Video quality">720p</button>
               <ul class="lb-menu lb-list" data-lb-media-quality-list></ul>
             </div>
             <div class="lb-menu-wrapper" data-lb-media-captions data-lb-menu>

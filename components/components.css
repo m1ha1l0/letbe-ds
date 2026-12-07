@@ -3236,7 +3236,11 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 }
 
 .lb-menu-wrapper { position: relative; display: inline-flex; }
-.lb-menu__trigger { background: none; border: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; font-family: var(--lb-t-action-m-font-family); }
+.lb-menu__trigger { cursor: pointer; display: inline-flex; align-items: center; font-family: var(--lb-t-action-m-font-family); }
+/* The reset is for a bare trigger only. On a text button it came later
+   than .lb-btn--small / --medium and took their padding, so the hover
+   fill touched the label. */
+.lb-menu__trigger:not(.lb-btn) { background: none; border: none; padding: 0; }
 .lb-menu__trigger:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); border-radius: var(--lb-radius-4); }
 
 /* Menu triggers ARE buttons (consumers use .lb-btn / .lb-icon-btn for
@@ -3570,12 +3574,16 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 
 .lb-media__time { font-family: var(--lb-t-body-s-font-family); font-size: var(--lb-t-body-s-font-size); color: var(--lb-fg-muted); font-variant-numeric: tabular-nums; min-width: var(--lb-size-12x); text-align: center; flex: none; }
 
-/* Speed control — a small ghost pill showing the current rate ("1×"); the
-   controller cycles the rate on click. Text, not an icon, so it sizes to
-   fit "1.75×". */
-.lb-media__speed { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: var(--lb-size-12x); height: var(--lb-size-8x); padding: 0 var(--lb-size-2x); border: none; border-radius: var(--lb-radius-interactive); background: var(--lb-action-bg-ghost-default); color: var(--lb-action-fg-ghost-default); font-family: var(--lb-t-body-s-font-family); font-size: var(--lb-t-body-s-font-size); font-weight: var(--lb-t-label-m-font-weight); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
-.lb-media__speed:hover { background: var(--lb-action-bg-ghost-hover); }
-.lb-media__speed:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
+/* Speed control: shows the current rate ("1×") and the controller
+   cycles it on click. It is a ghost small button, `lb-btn lb-btn--ghost
+   lb-btn--small lb-media__speed` (the video quality trigger takes the
+   same classes). The hook keeps a 48px minimum and equal-width digits so
+   the label holds still as the rate cycles. Bare markup without the
+   button classes keeps the old pill (:not(.lb-btn)). */
+.lb-media__speed { flex: none; min-width: var(--lb-size-12x); font-variant-numeric: tabular-nums; }
+.lb-media__speed:not(.lb-btn) { display: inline-flex; align-items: center; justify-content: center; height: var(--lb-size-8x); padding: 0 var(--lb-size-2x); border: none; border-radius: var(--lb-radius-interactive); background: var(--lb-action-bg-ghost-default); color: var(--lb-action-fg-ghost-default); font-family: var(--lb-t-body-s-font-family); font-size: var(--lb-t-body-s-font-size); font-weight: var(--lb-t-label-m-font-weight); cursor: pointer; transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
+.lb-media__speed:not(.lb-btn):hover { background: var(--lb-action-bg-ghost-hover); }
+.lb-media__speed:not(.lb-btn):focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
 
 
 /* Scrubber + volume share the same rail/fill structure. The native
@@ -3802,8 +3810,15 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-media--video .lb-menu__trigger.lb-icon-btn { border-radius: var(--lb-radius-full); color: var(--lb-fg-inverse-strong); }
 .lb-media--video .lb-menu__trigger.lb-icon-btn:hover:not(:disabled) { background-color: color-mix(in srgb, var(--lb-fg-inverse-strong) 20%, transparent); color: var(--lb-fg-inverse-strong); }
 .lb-media--video .lb-media__time { color: var(--lb-fg-inverse-strong); }
-.lb-media--video .lb-media__speed { color: var(--lb-fg-inverse-strong); background: color-mix(in srgb, var(--lb-fg-inverse-strong) 16%, transparent); }
-.lb-media--video .lb-media__speed:hover { background: color-mix(in srgb, var(--lb-fg-inverse-strong) 28%, transparent); }
+.lb-media--video .lb-media__speed:not(.lb-btn) { color: var(--lb-fg-inverse-strong); background: color-mix(in srgb, var(--lb-fg-inverse-strong) 16%, transparent); }
+.lb-media--video .lb-media__speed:not(.lb-btn):hover { background: color-mix(in srgb, var(--lb-fg-inverse-strong) 28%, transparent); }
+/* Ghost text buttons on the picture (speed, quality) match the icon
+   buttons beside them: light text, no fill at rest, the 20% light hover
+   and a round shape (outranks the menu trigger's 4px chip and dark
+   text). Scoped to the 2 bars so a playlist under the picture keeps the
+   page colours. */
+.lb-media--video :is(.lb-media__top, .lb-media__controls) .lb-btn--ghost { color: var(--lb-fg-inverse-strong); background: transparent; border-color: transparent; border-radius: var(--lb-radius-full); }
+.lb-media--video :is(.lb-media__top, .lb-media__controls) .lb-btn--ghost:hover:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--lb-fg-inverse-strong) 20%, transparent); color: var(--lb-fg-inverse-strong); }
 .lb-media--video .lb-media__rail { height: var(--lb-size-1x); background: color-mix(in srgb, var(--lb-fg-inverse-strong) 30%, transparent); }
 .lb-media--video .lb-media__buffered { background: color-mix(in srgb, var(--lb-fg-inverse-strong) 45%, transparent); }
 /* Thumb over footage: a plain light dot, 12px at rest and 16px while it

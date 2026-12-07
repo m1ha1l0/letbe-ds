@@ -275,6 +275,27 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   a toggle at the right of the top bar (icons `layers` and `info`, as
   the set has no right-panel icon). In Data Table a row click opens the
   peek.
+- **Media player speed is a ghost small button.** Write it as
+  `lb-btn lb-btn--ghost lb-btn--small lb-media__speed`. It takes the
+  button's hover, pressed and focus ring and a round shape (corners were
+  4px). The label is 12px (was 14px), and the height stays 32px.
+  `.lb-media__speed` keeps a 48px minimum and equal-width digits. The
+  video quality trigger ("720p") takes the same classes. On a video both
+  match the icon buttons beside them: light text, no fill at rest (was a
+  16% light fill) and the 20% light hover. Bare markup with only
+  `.lb-media__speed` keeps the old look. In the phone layout the top bar
+  is about 16px wider, so like and dislike leave the picture on a page
+  narrower than 320px (before: 304px).
+- **Text buttons that open a menu keep their padding.** The
+  `.lb-menu__trigger` reset (no padding, no border, no background) came
+  after `.lb-btn--small` and `--medium` in the stylesheet and removed
+  their side padding, so the hover fill touched the label. It now applies
+  only to a bare trigger. Text-button triggers get 16px (medium) or 12px
+  (small) back: the Menu page demos, the chat model picker and the video
+  quality trigger. Icon-button triggers and bare triggers do not change.
+  The model picker is 27px wider, so on a 375px phone the chat demo's 3
+  tool chips take 3 rows instead of 2 (footer 67 to 97px). At 320 and
+  414px nothing changes.
 
 ## [1.26.0] — 2026-12-06
 
