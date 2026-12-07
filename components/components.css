@@ -10237,6 +10237,30 @@ img.lb-list__icon--round { object-fit: cover; }
   background: var(--lb-surface-bg-default);
   border-left: var(--lb-border-width-thin) solid var(--lb-surface-border-default);
 }
+/* Closed on a wide shell (lb-shell.js): the content takes the room. */
+.lb-shell--panel-closed .lb-shell__panel { display: none; }
+/* Shell under 64rem (lb-shell.js sets the class from the shell's own
+   width): the panel no longer squeezes the content. It slides over it
+   from the right like the mobile drawer, closed until opened, with the
+   scrim behind it. The shell contains it, so the closed panel off the
+   right edge adds no horizontal scroll. */
+.lb-shell--panel-overlay { position: relative; }
+.lb-shell--panel-overlay .lb-shell__panel {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  z-index: 21;
+  max-width: 100%;
+  box-shadow: var(--lb-shadow-modal);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui),
+              visibility 0s linear var(--lb-animation-dur-gentle);
+}
+.lb-shell--panel-overlay.lb-shell--panel-open .lb-shell__panel {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui);
+}
 
 /* ── Drag-resize handle (opt-in) — consumes the .lb-resizable__handle
    skin; lb-shell.js adds separator semantics + clamped drag. ── */
@@ -10284,7 +10308,7 @@ img.lb-list__icon--round { object-fit: cover; }
 
   /* Bottom-bar mode: sidebar hidden entirely; bar shows. */
   .lb-shell--mobile-bar .lb-shell__sidebar, 
-  .lb-shell--mobile-bar .lb-shell__scrim { display: none; }
+  .lb-shell--mobile-bar:not(.lb-shell--panel-open) .lb-shell__scrim { display: none; }
   .lb-shell--mobile-bar { flex-direction: column; }
   .lb-shell--mobile-bar .lb-shell__bottombar {
     display: flex;
@@ -10315,12 +10339,14 @@ img.lb-list__icon--round { object-fit: cover; }
   .lb-shell__bottombar-item [data-lb-icon] { width: var(--lb-size-5x); height: var(--lb-size-5x); display: inline-flex; }
 }
 @media (min-width: 769px) {
-  .lb-shell__scrim { display: none !important; }
+  .lb-shell:not(.lb-shell--panel-open) .lb-shell__scrim { display: none !important; }
 }
 
 /* Reduced motion: no width/slide animation. */
 @media (prefers-reduced-motion: reduce) {
-  .lb-shell__sidebar, .lb-shell__item-chevron { transition: none; }
+  .lb-shell__sidebar, .lb-shell__item-chevron,
+  .lb-shell--panel-overlay .lb-shell__panel,
+  .lb-shell--panel-overlay.lb-shell--panel-open .lb-shell__panel { transition: none; }
 }
 
 /* ═══════════════════════════════════════════════════════════

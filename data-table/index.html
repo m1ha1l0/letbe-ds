@@ -18,7 +18,7 @@
 <main class="gallery-main">
   <section class="gallery-section" id="data-table">
     <h1 class="gallery-section__title" style="font-size: var(--lb-t-heading-l-font-size); line-height: var(--lb-t-heading-l-line-height);">Data Table</h1>
-    <p class="gallery-section__desc">The composed <strong>data-table view</strong> — an admin screen, not a component: App Shell frame, toolbar (search · filters · columns · density · pagination) with the bulk flip, applied-filter chips, a sticky split table with resizable columns and selection, and the App Shell's in-flow right rail (<code class="lb-code">.lb-shell__panel</code>) as the row's <em>side peek</em> — the table stays interactive while the record opens. Client-side here; swap the filter/slice step for a server query and the chrome stays identical. Windowed virtualization for 100k-row sets is deliberately <strong>not bundled</strong> — bring TanStack Virtual or Clusterize per the pluggable-engines rule, same as the media player's engine note.</p>
+    <p class="gallery-section__desc">The composed <strong>data-table view</strong> — an admin screen, not a component: App Shell frame, toolbar (search · filters · columns · density · pagination) with the bulk flip, applied-filter chips, a sticky split table with resizable columns and selection, and the App Shell's in-flow right rail (<code class="lb-code">.lb-shell__panel</code>) as the row's <em>side peek</em> — the table stays interactive while the record opens. Under 1024px the peek opens over the table instead (the row click calls <code class="lb-code">openPanel()</code>), and ✕, <kbd>Esc</kbd> or the dim layer close it. Client-side here; swap the filter/slice step for a server query and the chrome stays identical. Windowed virtualization for 100k-row sets is deliberately <strong>not bundled</strong> — bring TanStack Virtual or Clusterize per the pluggable-engines rule, same as the media player's engine note.</p>
     <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>a11y (built in):</strong> the result counter is a polite live region (<code class="lb-code">aria-live="polite"</code>), so search, filter and page changes are announced, and the table reports the whole filtered set through <code class="lb-code">aria-rowcount</code> plus per-row <code class="lb-code">aria-rowindex</code> even though only one page is in the DOM. Column resize handles are focusable <code class="lb-code">role="separator"</code> widgets &mdash; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> step the width, <code class="lb-code">aria-valuenow</code> updates as they move, and double-click resets to auto width as the single-pointer alternative. Every region is a named landmark (<code class="lb-code">nav aria-label</code> on sidebar, breadcrumb and pagination; <code class="lb-code">aside aria-label</code> on the side peek), the shell's <code class="lb-code">&lt;main&gt;</code> carries <code class="lb-code">tabindex="-1"</code> so it can take focus programmatically, the density switch is a roving-tabindex <code class="lb-code">role="radiogroup"</code>, and select-all goes <code class="lb-code">indeterminate</code> on a partial selection.</p>
     <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> Two scripts: <code class="lb-code">js/lb.js</code> (Table, Pagination, Segmented and Popover are core) plus <code class="lb-code">js/components/lb-shell.js</code> for the frame — the table auto-inits from <code class="lb-code">data-lb-table</code>, column resize from <code class="lb-code">data-lb-table-resize</code> on the sticky wrap, the pager from <code class="lb-code">data-lb-pagination</code>. The render loop is yours: filter/slice your data, write rows into the <code class="lb-code">&lt;tbody&gt;</code>, then call <code class="lb-code">LB.initIcons(tbody)</code> and <code class="lb-code">table._lbTable.refresh()</code> — refresh is the documented post-swap hook that re-runs the icon/checkbox passes, selection classes and select-all state. Wire <code class="lb-code">lb-table-select</code> (<code class="lb-code">{selectedCount}</code>) to the toolbar's bulk flip, <code class="lb-code">lb-page-change</code> (<code class="lb-code">{page}</code>) back into the loop, and push totals to <code class="lb-code">nav._lbPagination</code> (<code class="lb-code">totalPages</code> / <code class="lb-code">currentPage</code> + <code class="lb-code">render()</code>). One split-table gotcha: the select-all checkbox lives in the header table, outside the <code class="lb-code">&lt;tbody&gt;</code> the Table instance scans, so relay <code class="lb-code">change</code> events both ways — this page's source carries the canonical ~15-line bridge.</p>
     <p class="gallery-section__desc"><strong>Consumed here:</strong> <a class="lb-link" href="../app-shell/">App Shell</a> (frame + right rail) · <a class="lb-link" href="../table/">Table</a> (sticky split, resize, selection) · <a class="lb-link" href="../input/">Input</a> (toolbar search) · <a class="lb-link" href="../popover/">Popover</a> (filters/columns) · <a class="lb-link" href="../segmented/">Segmented</a> (density) · <a class="lb-link" href="../pagination/">Pagination</a> · <a class="lb-link" href="../chip/">Chip</a> (filter pills) · <a class="lb-link" href="../badge/">Badge</a> · <a class="lb-link" href="../avatar/">Avatar</a> · <a class="lb-link" href="../empty-state/">Empty State</a>.</p>
@@ -114,17 +114,23 @@
           </div>
         </div>
         <aside class="lb-shell__panel" aria-label="Member details" id="dt-panel">
-          <div style="display: flex; flex-direction: column; gap: var(--lb-size-5x);">
-            <div style="display: flex; align-items: center; gap: var(--lb-size-2x);">
-              <span class="lb-avatar lb-avatar--medium" role="img" id="dt-panel-avatar" aria-label="Member" data-lb-initials="—"></span>
-              <div>
-                <strong id="dt-panel-name" style="display: block;">Select a row</strong>
+          <div class="lb-inspector">
+            <div class="lb-inspector__head">
+              <div class="lb-inspector__titles">
+                <p class="lb-inspector__label">Member</p>
+                <h3 class="lb-inspector__title" id="dt-panel-name">Select a row</h3>
+              </div>
+              <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" type="button" data-lb-shell-panel-close aria-label="Close member details"><span data-lb-icon="x"></span></button>
+            </div>
+            <div class="lb-inspector__body">
+              <div style="display: flex; align-items: center; gap: var(--lb-size-2x);">
+                <span class="lb-avatar lb-avatar--medium" role="img" id="dt-panel-avatar" aria-label="Member" data-lb-initials="—"></span>
                 <span id="dt-panel-role" style="font-size: var(--lb-t-body-s-font-size); color: var(--lb-fg-muted);">Click a member to peek</span>
               </div>
+              <div class="lb-stat"><span class="lb-stat__label">Status</span><div class="lb-stat__sub" id="dt-panel-status">—</div></div>
+              <div class="lb-stat"><span class="lb-stat__label">Amount</span><div class="lb-stat__sub" id="dt-panel-amount">—</div></div>
+              <div class="lb-stat"><span class="lb-stat__label">Location</span><div class="lb-stat__sub" id="dt-panel-loc">—</div></div>
             </div>
-            <div class="lb-stat"><span class="lb-stat__label">Status</span><div class="lb-stat__sub" id="dt-panel-status">—</div></div>
-            <div class="lb-stat"><span class="lb-stat__label">Amount</span><div class="lb-stat__sub" id="dt-panel-amount">—</div></div>
-            <div class="lb-stat"><span class="lb-stat__label">Location</span><div class="lb-stat__sub" id="dt-panel-loc">—</div></div>
           </div>
         </aside>
       </div>
@@ -320,6 +326,10 @@
       document.getElementById('dt-panel-amount').textContent = '$' + r.amount.toLocaleString('en-US');
       document.getElementById('dt-panel-loc').textContent = r.loc;
       if (window.LB && LB.initIcons) LB.initIcons(document.getElementById('dt-panel'));
+      // Under 1024px the peek opens over the table; on a wide shell it is
+      // already open unless the member closed it.
+      const shellEl = tr.closest('.lb-shell');
+      if (shellEl && shellEl._lbShell) shellEl._lbShell.openPanel();
     });
 
     let debounce;

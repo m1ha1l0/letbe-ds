@@ -2111,3 +2111,17 @@ end. "Check" = confirm the library already matches, no change expected.
   The footer has 4 (`size/1x`) top padding, in the composer popover
   too (under its divider). The popover's footer row grows from 22 to
   32 (the model picker is a 32 S button), so the popover is 10 taller.
+- **App Shell right panel (between slices 5 and 6, owner review).**
+  Change: on a shell under 1024 wide the right panel no longer sits
+  beside the content. It is an overlay on the right edge: 288 wide
+  (`--lb-shell-panel-w`), full shell height, `shadow/modal`, over the
+  same scrim as the mobile drawer, closed until opened. At 1024 and
+  wider it stays beside the content as before. Check whether the
+  library's App Shell, AI Chat or Data Table frames show the panel; if
+  a frame is under 1024 wide, it needs the overlay version (panel over
+  the content and scrim) or the panel closed. New in those panels: an
+  Inspector head (label overline, title heading S, ghost S close icon
+  button `x`). New in the AI Chat and App Shell top bars: a ghost M
+  icon button that toggles the panel, icons `layers` (AI Chat) and
+  `info` (App Shell). No new icon: the set has no right-panel icon.
+  Data Table has no toggle, a row opens the panel.

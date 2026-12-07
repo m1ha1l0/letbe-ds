@@ -189,6 +189,43 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   bar hides its token count ("38k / 200k") and keeps its bar. Screen
   readers get the value from the progressbar either way. The popover
   composer is not a container and does not change.
+- **Shell right panel no longer squeezes the content.**
+  `.lb-shell__panel` stayed 288px wide at every size, so on a narrow
+  shell the content column shrank to almost nothing: 87px on a 375px
+  phone, 225px at 769px with the sidebar open, and 0 to 41px in the
+  docs demos between 769px and 900px (owner review). With lb-shell.js,
+  a shell under 64rem (1024px at the default text size) now opens the
+  panel over the content from the right. It starts closed, and when
+  open it has the drawer's scrim and `shadow/modal`, the rest of the
+  shell is `inert`, focus is trapped in it, the page scroll is locked,
+  and Esc, its close button or the scrim close it and return focus to
+  the opener. At 64rem and wider it sits next to the content as before,
+  and with the sidebar open the content column never drops below
+  480px. The check reads the shell's own width, so a shell inside a
+  narrower page behaves like an app of that width. The docs demos are
+  under 1024px, so their panels start closed. Crossing the width does
+  not animate. Without lb-shell.js nothing changes. This also ends the
+  squeezed column's text printing over the panel, which started with
+  the `isolation` fix above.
+- **New: panel toggle, close button and API.** Buttons with
+  `data-lb-shell-panel-toggle` open and close the panel (with
+  `aria-expanded` and `aria-controls`). A `data-lb-shell-panel-close`
+  button inside the panel closes it at any width. `el._lbShell` gains
+  `openPanel()`, `closePanel()`, `togglePanel()`, `isPanelOpen()` and
+  `isPanelOverlay()`, and the shell fires `lb-shell-panel-open` and
+  `lb-shell-panel-close` with `{overlay}`. Opening moves focus into the
+  panel and closing returns it to the opener. On a wide shell, closing
+  hides the panel and the content takes the room. A panel with `hidden`
+  in the markup starts closed.
+- **Changed: under 1024px a shell panel starts closed.** A shell that
+  has a panel but no toggle, and never calls `openPanel()`, no longer
+  shows the panel under 64rem. Add a `data-lb-shell-panel-toggle`
+  button to keep it reachable.
+- **Panel demos.** AI Chat, App Shell and Data Table put an Inspector
+  head with a close button in their panels. AI Chat and App Shell have
+  a toggle at the right of the top bar (icons `layers` and `info`, as
+  the set has no right-panel icon). In Data Table a row click opens the
+  peek.
 
 ## [1.26.0] — 2026-12-06
 

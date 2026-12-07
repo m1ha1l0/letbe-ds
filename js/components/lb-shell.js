@@ -27,6 +27,16 @@
  *     not its engine.)
  *   - Nested nav groups: [data-lb-shell-sub] disclosure buttons toggle
  *     their sibling .lb-shell__sub (one level, chevron rotates via CSS).
+ *   - Right panel (optional aside.lb-shell__panel): while the shell is
+ *     64rem (1024px) wide or more it sits next to the content; under
+ *     that it slides over the content from the right, closed until
+ *     opened, with the scrim, a focus trap, scroll-lock, Esc and return
+ *     focus, and the rest of the shell inert. Buttons carrying
+ *     [data-lb-shell-panel-toggle] open and close it (aria-expanded +
+ *     aria-controls); a [data-lb-shell-panel-close] button inside the
+ *     panel closes it at any width. The width check reads the shell's
+ *     own box, so a shell inside a narrower page behaves like an app
+ *     of that width.
  *
  * a11y notes baked into the DEMO markup (not JS): sidebar nav is
  * <nav aria-label>, content column is <main tabindex="-1"> (skip-link
@@ -49,6 +59,10 @@
   const MIN_W = 14; // rem — verified resize clamp convention
   const MAX_W = 22; // rem
   const EDGE_COLLAPSE_W = 9; // rem — drag below this collapses (drag-to-edge)
+  // rem — under this shell width the right panel overlays the content
+  // (1024px at the default root size: with the sidebar open the content
+  // column then never drops below 30rem / 480px beside the panel).
+  const PANEL_OVERLAY_BELOW = 64;
 
   // Self-contained focus trap (same deliberate duplication as lb-header —
   // component modules stay dependency-light on lb.js internals).
@@ -111,6 +125,8 @@
           e.preventDefault();
           if (this._isMobile() && !this._mobileBar) this.toggleDrawer();
           else this.toggle();
+        } else if (e.key === 'Escape' && this._panelOpen) {
+          this.closePanel();
         } else if (e.key === 'Escape' && this._drawerOpen) {
           this.closeDrawer();
         }
@@ -139,20 +155,38 @@
       this._releaseTrap = null;
       this._prevFocus = null;
       if (this._sidebar && !this._mobileBar) {
-        this._scrim = el.querySelector('[data-lb-shell-scrim]');
-        if (!this._scrim) {
-          this._scrim = document.createElement('div');
-          this._scrim.className = 'lb-shell__scrim';
-          this._scrim.setAttribute('data-lb-shell-scrim', '');
-          this._scrim.hidden = true;
-          el.appendChild(this._scrim);
-        }
-        this._scrim.addEventListener('click', () => this.closeDrawer());
+        this._ensureScrim();
         this._sidebar.addEventListener('click', (e) => {
           if (this._drawerOpen && e.target.closest('a[href]')) this.closeDrawer();
         });
         this._onResize = () => { if (this._drawerOpen && !this._isMobile()) this.closeDrawer(); };
         window.addEventListener('resize', this._onResize);
+      }
+
+      // ── Right panel: in flow on a wide shell, an overlay under 64rem ──
+      this._panel = el.querySelector(':scope > .lb-shell__panel');
+      this._panelOpen = false;     // overlay state (narrow shell): closed until opened
+      this._panelShown = true;     // in-flow state (wide shell): shown unless closed
+      this._panelOverlay = null;   // null until the first width check
+      this._panelLock = {};        // scroll-lock owner, separate from the drawer's
+      this._inerted = [];
+      if (this._panel) {
+        if (this._panel.hidden) { this._panelShown = false; this._panel.hidden = false; }
+        this._panel.id = this._panel.id || this._uid('shell-panel');
+        this._ensureScrim();
+        // Delegated, so toggles and close buttons rendered later still work.
+        this._onPanelClick = (e) => {
+          const t = e.target.closest('[data-lb-shell-panel-toggle], [data-lb-shell-panel-close]');
+          if (!t || !this.el.contains(t)) return;
+          if (t.hasAttribute('data-lb-shell-panel-close')) this.closePanel();
+          else this.togglePanel();
+        };
+        el.addEventListener('click', this._onPanelClick);
+        this._syncPanelMode();
+        if (window.ResizeObserver) {
+          this._panelRO = new ResizeObserver(() => this._syncPanelMode());
+          this._panelRO.observe(el);
+        }
       }
 
       // ── Opt-in drag-resize ──
@@ -164,6 +198,21 @@
     }
 
     _uid(prefix) { return prefix + '-' + Math.random().toString(36).slice(2, 8); }
+    _ensureScrim() {
+      if (this._scrim) return;
+      this._scrim = this.el.querySelector('[data-lb-shell-scrim]');
+      if (!this._scrim) {
+        this._scrim = document.createElement('div');
+        this._scrim.className = 'lb-shell__scrim';
+        this._scrim.setAttribute('data-lb-shell-scrim', '');
+        this._scrim.hidden = true;
+        this.el.appendChild(this._scrim);
+      }
+      this._scrim.addEventListener('click', () => {
+        if (this._panelOpen) this.closePanel();
+        else this.closeDrawer();
+      });
+    }
     _isMobile() { return window.matchMedia && window.matchMedia('(max-width: 768px)').matches; }
     _remPx() { return parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; }
 
@@ -194,6 +243,7 @@
     // ── Mobile drawer (modal — same spec as the header drawer) ──
     openDrawer() {
       if (this._drawerOpen || !this._sidebar || this._mobileBar) return;
+      if (this._panelOpen) this.closePanel();
       this._prevFocus = document.activeElement;
       this.el.classList.add('lb-shell--drawer-open');
       this._scrim.hidden = false;
@@ -222,6 +272,94 @@
       this.el.dispatchEvent(new CustomEvent('lb-shell-drawer-close', { bubbles: true }));
     }
     toggleDrawer() { this._drawerOpen ? this.closeDrawer() : this.openDrawer(); }
+
+    // ── Right panel ──
+    isPanelOpen() { return !!this._panel && (this._panelOverlay ? this._panelOpen : this._panelShown); }
+    isPanelOverlay() { return !!this._panelOverlay; }
+    openPanel() {
+      if (!this._panel || this.isPanelOpen()) return;
+      if (this._panelOverlay) {
+        if (this._drawerOpen) this.closeDrawer();
+        this._prevPanelFocus = document.activeElement;
+        this._panelOpen = true;
+        this._scrim.hidden = false;
+        this._inerted = Array.from(this.el.children).filter((c) => c !== this._panel && c !== this._scrim && !c.inert);
+        this._inerted.forEach((c) => { c.inert = true; });
+        LB.lockScroll(this._panelLock);
+        this._releasePanelTrap = trapFocus(this._panel);
+      } else {
+        this._prevPanelFocus = document.activeElement;
+        this._panelShown = true;
+      }
+      this._applyPanelState();
+      const target = this._panel.querySelector(FOCUSABLE);
+      if (target) target.focus();
+      this.el.dispatchEvent(new CustomEvent('lb-shell-panel-open', { bubbles: true, detail: { overlay: !!this._panelOverlay } }));
+    }
+    closePanel() {
+      if (!this._panel || !this.isPanelOpen()) return;
+      const focusInside = this._panel.contains(document.activeElement);
+      if (this._panelOverlay) {
+        this._endPanelModal();
+        this._panelOpen = false;
+      } else {
+        this._panelShown = false;
+      }
+      this._applyPanelState();
+      // Focus goes back to the opener; when the panel was opened another
+      // way (a row click, the API), to the first toggle or the content.
+      if (focusInside) this._focusOutOfPanel();
+      this.el.dispatchEvent(new CustomEvent('lb-shell-panel-close', { bubbles: true, detail: { overlay: !!this._panelOverlay } }));
+    }
+    togglePanel() { this.isPanelOpen() ? this.closePanel() : this.openPanel(); }
+
+    _endPanelModal() {
+      this._scrim.hidden = true;
+      this._inerted.forEach((c) => { c.inert = false; });
+      this._inerted = [];
+      LB.unlockScroll(this._panelLock);
+      if (this._releasePanelTrap) { this._releasePanelTrap(); this._releasePanelTrap = null; }
+    }
+    _focusOutOfPanel() {
+      const prev = this._prevPanelFocus;
+      const usable = (n) => n && n.isConnected && n.focus && !this._panel.contains(n) && n.getClientRects().length;
+      const toggle = this.el.querySelector('[data-lb-shell-panel-toggle]');
+      const content = this.el.querySelector('.lb-shell__content');
+      const target = usable(prev) ? prev : usable(toggle) ? toggle : content;
+      if (target && target.focus) target.focus();
+    }
+    _applyPanelState() {
+      const c = this.el.classList;
+      c.toggle('lb-shell--panel-overlay', !!this._panelOverlay);
+      c.toggle('lb-shell--panel-open', !!this._panelOverlay && this._panelOpen);
+      c.toggle('lb-shell--panel-closed', !this._panelOverlay && !this._panelShown);
+      const open = String(this.isPanelOpen());
+      this.el.querySelectorAll('[data-lb-shell-panel-toggle]').forEach((b) => {
+        b.setAttribute('aria-expanded', open);
+        b.setAttribute('aria-controls', this._panel.id);
+      });
+    }
+    // Width check: crossing 64rem switches modes without animating.
+    _syncPanelMode() {
+      const overlay = this.el.getBoundingClientRect().width < PANEL_OVERLAY_BELOW * this._remPx();
+      if (overlay === this._panelOverlay) return;
+      const first = this._panelOverlay === null;
+      const focusInside = this._panel.contains(document.activeElement);
+      if (!overlay && this._panelOpen) {
+        // Open overlay becomes the in-flow panel: keep it shown.
+        this._endPanelModal();
+        this._panelOpen = false;
+        this._panelShown = true;
+      }
+      this._panelOverlay = overlay;
+      const prevTransition = this._panel.style.transition;
+      this._panel.style.transition = 'none';
+      this._applyPanelState();
+      void this._panel.offsetWidth; // commit the new mode before transitions return
+      this._panel.style.transition = prevTransition;
+      // A wide panel that turns into a closed overlay takes focus with it.
+      if (!first && overlay && focusInside) this._focusOutOfPanel();
+    }
 
     // ── Drag-resize (consumes LB.Resizable's separator semantics) ──
     _buildResizeHandle() {
@@ -290,6 +428,9 @@
       if (this._onResize) window.removeEventListener('resize', this._onResize);
       if (this._releaseTrap) this._releaseTrap();
       LB.unlockScroll(this);
+      if (this._panelRO) this._panelRO.disconnect();
+      if (this._onPanelClick) this.el.removeEventListener('click', this._onPanelClick);
+      if (this._panelOpen) this._endPanelModal();
     }
   }
 

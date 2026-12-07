@@ -27,7 +27,7 @@
 
     <!-- ────────────────── The template ────────────────── -->
     <h2 class="gallery-section__title">The workspace</h2>
-    <p class="gallery-section__desc">Everything wired: collapse the sidebar (<kbd>Ctrl/Cmd+B</kbd>, drag-resize enabled), pick conversations, open the model tray in the dock, watch the context bar. The artifacts rail is the shell's <code class="lb-code">aside</code> slot — transient by convention, shown here open.</p>
+    <p class="gallery-section__desc">Everything wired: collapse the sidebar (<kbd>Ctrl/Cmd+B</kbd>, drag-resize enabled), pick conversations, open the model tray in the dock, watch the context bar. The artifacts panel is the shell's <code class="lb-code">aside</code> slot. On a shell 1024px wide or more it sits next to the chat. On a narrower one it opens over the chat and starts closed. This demo is narrower than 1024px, so the artifacts button at the right of the top bar opens it, and ✕, <kbd>Esc</kbd> or a click on the dim layer closes it.</p>
     <div style="border: var(--lb-border-width-thin) solid var(--lb-border-muted); border-radius: var(--lb-radius-overlay); overflow: hidden; position: relative;">
       <div class="lb-shell" data-lb-shell data-lb-shell-collapse="icon" data-lb-shell-resizable data-lb-shell-key="lb-aichat-demo" style="height: 560px;">
         <a class="lb-shell__skip" href="#aichat-main">Skip to conversation</a>
@@ -52,6 +52,7 @@
             <strong style="font-size: var(--lb-t-body-s-font-size);">Why is the sky blue?</strong>
             <div class="lb-shell__topbar-actions">
               <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium" aria-label="New chat"><span data-lb-icon="plus"></span></button>
+              <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium" type="button" data-lb-shell-panel-toggle aria-label="Toggle artifacts"><span data-lb-icon="layers"></span></button>
             </div>
           </div>
           <div class="lb-shell__content" id="aichat-main" tabindex="-1" style="padding: 0; display: flex; flex-direction: column;">
@@ -134,13 +135,18 @@
           </div>
         </div>
         <aside class="lb-shell__panel" aria-label="Artifacts">
-          <div style="display: flex; flex-direction: column; gap: var(--lb-size-3x);">
-            <div class="lb-stat">
-              <span class="lb-stat__label">Artifact</span>
-              <div class="lb-stat__sub"><span style="font-size: var(--lb-t-body-s-font-size);">sky-scattering.svg</span></div>
+          <div class="lb-inspector">
+            <div class="lb-inspector__head">
+              <div class="lb-inspector__titles">
+                <p class="lb-inspector__label">Artifact</p>
+                <h3 class="lb-inspector__title">sky-scattering.svg</h3>
+              </div>
+              <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" type="button" data-lb-shell-panel-close aria-label="Close artifacts"><span data-lb-icon="x"></span></button>
             </div>
-            <div class="lb-card lb-card--padded" style="aspect-ratio: 4/3; display: grid; place-items: center; color: var(--lb-fg-muted); font-size: var(--lb-t-body-xs-font-size);">preview</div>
-            <button class="lb-btn lb-btn--secondary lb-btn--small"><span class="lb-btn__icon" aria-hidden="true" data-lb-icon="download"></span> Download</button>
+            <div class="lb-inspector__body">
+              <div class="lb-card lb-card--padded" style="aspect-ratio: 4/3; display: grid; place-items: center; color: var(--lb-fg-muted); font-size: var(--lb-t-body-xs-font-size);">preview</div>
+              <button class="lb-btn lb-btn--secondary lb-btn--small"><span class="lb-btn__icon" aria-hidden="true" data-lb-icon="download"></span> Download</button>
+            </div>
           </div>
         </aside>
       </div>
