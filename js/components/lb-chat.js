@@ -957,7 +957,7 @@
       else if (kind === 'image') html += '<span class="lb-composer-chip__icon" data-lb-icon="image"></span>';
       else html += '<span class="lb-composer-chip__icon" data-lb-icon="tag"></span>';
       html += '<span class="lb-composer-chip__label">' + escapeHtml(label) + '</span>';
-      if (removable) html += '<button type="button" class="lb-composer-chip__remove" data-lb-composer-chip-remove aria-label="Remove ' + escapeHtml(label) + '"><span data-lb-icon="x" aria-hidden="true"></span></button>';
+      if (removable) html += '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-composer-chip__remove" data-lb-composer-chip-remove aria-label="Remove ' + escapeHtml(label) + '"><span data-lb-icon="x" aria-hidden="true"></span></button>';
       chipEl.innerHTML = html;
       this._chipsEl.appendChild(chipEl);
       if (window.LB && window.LB.initIcons) window.LB.initIcons(chipEl);

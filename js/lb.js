@@ -1084,10 +1084,11 @@ const LB = (() => {
       if (!btn) {
         btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'lb-dropdown-wrap__clear';
+        // xs ghost icon button with the x icon (was a typed "×").
+        btn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-dropdown-wrap__clear';
         btn.setAttribute('aria-label', 'Clear');
         btn.tabIndex = -1;
-        btn.textContent = '×';
+        btn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_CLEAR + '</span>';
         const chev = this.wrap.querySelector('.lb-dropdown-wrap__chevron');
         if (chev) chev.parentNode.insertBefore(btn, chev);
         else this.wrap.appendChild(btn);
@@ -7468,10 +7469,10 @@ const LB = (() => {
     _init() {
       this.btn = document.createElement('button');
       this.btn.type = 'button';
-      this.btn.className = 'lb-input-wrap__action lb-input-wrap__action--hidden';
+      this.btn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-input-wrap__action lb-input-wrap__action--hidden';
       this.btn.setAttribute('aria-label', 'Clear input');
       this.btn.tabIndex = -1;
-      this.btn.innerHTML = SVG_CLEAR;
+      this.btn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_CLEAR + '</span>';
       this.wrap.appendChild(this.btn);
 
       this.input.addEventListener('input', () => this._toggle());
@@ -7524,10 +7525,11 @@ const LB = (() => {
 
       this.btn = document.createElement('button');
       this.btn.type = 'button';
-      this.btn.className = 'lb-input-wrap__action';
+      // xs ghost icon button. Unlike the clear X it stays in the Tab
+      // order, so keyboard users can check what they typed.
+      this.btn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-input-wrap__action';
       this.btn.setAttribute('aria-label', 'Show password');
-      this.btn.tabIndex = -1;
-      this.btn.innerHTML = SVG_EYE;
+      this.btn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_EYE + '</span>';
       this.wrap.appendChild(this.btn);
 
       this.btn.addEventListener('click', () => this.toggle());
@@ -7536,7 +7538,7 @@ const LB = (() => {
     toggle() {
       this._visible = !this._visible;
       this.input.type = this._visible ? 'text' : 'password';
-      this.btn.innerHTML = this._visible ? SVG_EYE_OFF : SVG_EYE;
+      this.btn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + (this._visible ? SVG_EYE_OFF : SVG_EYE) + '</span>';
       this.btn.setAttribute('aria-label', this._visible ? 'Hide password' : 'Show password');
       this.input.dispatchEvent(new CustomEvent('lb-password-toggle', { bubbles: true, detail: { visible: this._visible } }));
     }
@@ -8586,9 +8588,9 @@ const LB = (() => {
 
         const remove = document.createElement('button');
         remove.type = 'button';
-        remove.className = 'lb-chip__remove';
+        remove.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-chip__remove';
         remove.setAttribute('aria-label', `Remove ${opt.label}`);
-        remove.innerHTML = SVG_PILL_X;
+        remove.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_PILL_X + '</span>';
         remove.addEventListener('click', (e) => {
           e.stopPropagation();
           this._removeValue(opt.value);

@@ -53,7 +53,9 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   repeat in the audio player made it look off.
 - **New: `.lb-icon-btn--xs`.** A 24px box with a 16px icon (`size-6x`,
   `size-4x`), for a remove or clear control inside a chip or a field.
-  24px is the WCAG 2.2 minimum target size.
+  24px is the WCAG 2.2 minimum target size. The icon keeps 16px whether
+  it sits in `.lb-icon-btn__icon` or `[data-lb-icon]`: the wrapper now
+  has `flex: none`, so the browser's button padding can't squeeze it.
 - **New: `.lb-icon-btn--glyph-large`.** The next icon size up in the
   same box: a small button shows the 24px icon, a medium one the 32px
   icon. For an icon that must read at a glance without a bigger target
@@ -363,6 +365,40 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   Monday was squeezed into it and an empty column sat on the right. The
   CSS keyed on `.lb-calendar--no-weeknum` since v1.0.0 but lb.js never
   set it. It does now.
+- **Chip remove ✕ is an xs ghost icon button.** Multi-Select pills
+  write it as `lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs
+  lb-chip__remove`: the same 16px ✕ in a 24px target (was the bare
+  glyph with no hover), with the icon button's hover wash and focus
+  ring. The ✕ keeps the chip's own colour at rest, on hover and on
+  press. A negative `size-1x` margin keeps pills 26px high, and each
+  pill is 4px wider. The Data Table and Table filter chip demos use the
+  same markup (their ✕ grows from 13 to 16px, so those chips are 7px
+  wider). Bare `.lb-chip__remove` without `.lb-icon-btn` keeps its
+  old look.
+- **Composer chip remove ✕ is an xs ghost icon button.** `LB.Composer`
+  writes `lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs
+  lb-composer-chip__remove`: a 16px ✕ in a 24px target (was a 12px ✕),
+  the default text colour (was muted), the icon button's hover and its
+  focus ring (it had none). Chips stay 23px high and are 6px wider. Bare
+  markup keeps the old look.
+- **Input clear and password eye are xs ghost icon buttons.**
+  `ClearableInput` and `PasswordInput` write `lb-icon-btn
+  lb-icon-btn--ghost lb-icon-btn--xs lb-input-wrap__action`. The box
+  stays 24px. The icon is 16px (was 24px) in the default text colour
+  (was muted), with the icon button's hover and focus ring.
+  `.lb-input-wrap__action` keeps only the position.
+- **Changed: the password eye is a tab stop.** It had `tabindex="-1"`,
+  so a keyboard user could not show the password (WCAG 2.1.1). Tab from
+  the field now lands on "Show password". The clear button stays out of
+  the tab order.
+- **Dropdown clear is an xs ghost icon button with the `x` icon.**
+  `data-lb-clearable` wrote a 20px button holding a text "×" with a raw
+  `999px` radius. It is now `lb-icon-btn lb-icon-btn--ghost
+  lb-icon-btn--xs lb-dropdown-wrap__clear` with the DS `x` icon at 16px,
+  the default text colour (was muted) and the icon button's hover and
+  pressed colours. `aria-label="Clear"` and `tabindex="-1"` are
+  unchanged. The field's right padding grows from 56 to 60px so the
+  text never runs under the ✕. Bare markup keeps the old look.
 
 ## [1.26.0] — 2026-12-06
 

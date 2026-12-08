@@ -572,8 +572,11 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 /* Icon sizing — applies whether the consumer uses the .lb-icon-btn__icon
    wrapper or puts [data-lb-icon] directly inside .lb-icon-btn. Medium
    icons are 24px (1.5rem), small icons 16px (1rem), large 32px. */
+/* flex: none keeps the icon at its size when the box is tighter than
+   icon + the browser's button padding (xs: 24px box, 16px icon). It
+   matches [data-lb-icon] and the bare svg rule below. */
 .lb-icon-btn__icon,
-.lb-icon-btn > [data-lb-icon] { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; }
+.lb-icon-btn > [data-lb-icon] { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; }
 .lb-icon-btn__icon svg { width: 100%; height: 100%; }
 .lb-icon-btn--small .lb-icon-btn__icon,
 .lb-icon-btn--small > [data-lb-icon] { width: 1rem; height: 1rem; }
@@ -973,10 +976,18 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 .lb-chip__icon { display: inline-flex; flex-shrink: 0; width: var(--lb-size-4x); height: var(--lb-size-4x); }
 .lb-chip__icon svg { width: 100%; height: 100%; }
 .lb-chip--disabled { background-color: var(--lb-bg-disabled); border-color: var(--lb-border-disabled); color: var(--lb-fg-muted); cursor: default; pointer-events: none; }
-.lb-chip__remove { flex-shrink: 0; background: none; border: none; padding: 0; cursor: pointer; color: inherit; display: inline-flex; align-items: center; line-height: 1; }
-.lb-chip__remove:hover { opacity: 1; }
-.lb-chip__remove:focus-visible { outline: var(--lb-border-width-medium) solid currentColor; outline-offset: var(--lb-size-0-5x); border-radius: var(--lb-radius-2); }
-.lb-chip__remove svg { width: 1rem; height: 1rem; color: inherit; }
+.lb-chip__remove { flex-shrink: 0; }
+/* Remove ✕: an xs ghost icon button (lb.js, Multi-Select pills). It keeps
+   the chip's own colour (purple on a selected chip) at rest, hover and
+   press, and its 24px box tucks 4px into the chip's padding, so the chip
+   stays its height and the 16px ✕ stays where it was. */
+.lb-chip__remove.lb-icon-btn,
+.lb-chip > .lb-chip__remove.lb-icon-btn:is(:hover, :active) { color: inherit; }
+.lb-chip__remove.lb-icon-btn { margin-block: calc(-1 * var(--lb-size-1x)); margin-inline-end: calc(-1 * var(--lb-size-1x)); }
+/* Bare .lb-chip__remove (no .lb-icon-btn) from older markup keeps its look. */
+.lb-chip__remove:not(.lb-icon-btn) { background: none; border: none; padding: 0; cursor: pointer; color: inherit; display: inline-flex; align-items: center; line-height: 1; }
+.lb-chip__remove:not(.lb-icon-btn):focus-visible { outline: var(--lb-border-width-medium) solid currentColor; outline-offset: var(--lb-size-0-5x); border-radius: var(--lb-radius-2); }
+.lb-chip__remove:not(.lb-icon-btn) svg { width: 1rem; height: 1rem; color: inherit; }
 
 /* ═══════════════════════════════════════════════════════════
    DIVIDER
@@ -1847,12 +1858,16 @@ button.lb-link { background: none; border: 0; padding: 0; text-align: start; }
 .lb-input-wrap__icon--start { left: var(--lb-size-3x); }
 .lb-input-wrap__icon--end   { right: var(--lb-size-3x); }
 
-/* Interactive action button inside input (clearable X, password toggle) */
-.lb-input-wrap__action { position: absolute; right: var(--lb-size-2x); display: flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; padding: 0; background: none; border: none; border-radius: var(--lb-radius-interactive); color: var(--lb-fg-muted); cursor: pointer; transition: color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); z-index: 1; }
-.lb-input-wrap__action:hover { color: var(--lb-fg-default); background-color: var(--lb-bg-strong); }
-.lb-input-wrap__action:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
+/* Action button inside the input (clearable X, password toggle): an xs
+   ghost icon button (lb.js), 24px round with a 16px icon. The hook only
+   places it. Bare .lb-input-wrap__action (no .lb-icon-btn) from older
+   markup keeps its look. */
+.lb-input-wrap__action { position: absolute; right: var(--lb-size-2x); display: flex; align-items: center; justify-content: center; z-index: 1; }
+.lb-input-wrap__action:not(.lb-icon-btn) { width: 1.5rem; height: 1.5rem; padding: 0; background: none; border: none; border-radius: var(--lb-radius-interactive); color: var(--lb-fg-muted); cursor: pointer; transition: color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
+.lb-input-wrap__action:not(.lb-icon-btn):hover { color: var(--lb-fg-default); background-color: var(--lb-bg-strong); }
+.lb-input-wrap__action:not(.lb-icon-btn):focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
 .lb-input-wrap__action--hidden { display: none; }
-.lb-input-wrap__action svg { width: 100%; height: 100%; }
+.lb-input-wrap__action:not(.lb-icon-btn) svg { width: 100%; height: 100%; }
 
 .lb-field__hint    { font-family: var(--lb-t-body-xs-font-family); font-size: var(--lb-t-body-xs-font-size); line-height: var(--lb-t-body-xs-line-height); color: var(--lb-field-fg-hint); }
 /* Validation hints: flex layout with a leading icon slot. The icon
@@ -3196,11 +3211,15 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-dropdown:disabled { background: var(--lb-field-bg-disabled); border-color: var(--lb-field-border-disabled); color: var(--lb-field-fg-disabled); cursor: default; }
 .lb-dropdown-wrap__chevron { position: absolute; right: var(--lb-size-3x); color: var(--lb-fg-muted); pointer-events: none; display: flex; align-items: center; transition: transform var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui); }
 .lb-dropdown-wrap__chevron--open { transform: rotate(180deg); }
-/* × clear button — injected by LB.Dropdown when `clearable: true`.
-   Sits between the input text and the chevron; hidden when input empty. */
-.lb-dropdown-wrap__clear { position: absolute; right: calc(var(--lb-size-3x) + 1.25rem); display: flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; padding: 0; border: none; background: transparent; border-radius: 999px; color: var(--lb-fg-muted); cursor: pointer; font-size: 1rem; line-height: 1; transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
-.lb-dropdown-wrap__clear:hover { background: var(--lb-action-bg-ghost-hover); color: var(--lb-fg-default); }
-.lb-dropdown--clearable { padding-right: calc(var(--lb-size-3x) + 2.75rem); }
+/* × clear button — injected by LB.Dropdown when `clearable: true`: an
+   xs ghost icon button with the x icon (24px, 16px icon). Sits between
+   the input text and the chevron; hidden when input empty. The text
+   stops 4px before it. Bare .lb-dropdown-wrap__clear (no .lb-icon-btn)
+   from older markup keeps its look. */
+.lb-dropdown-wrap__clear { position: absolute; right: calc(var(--lb-size-3x) + 1.25rem); display: flex; align-items: center; justify-content: center; }
+.lb-dropdown-wrap__clear:not(.lb-icon-btn) { width: 1.25rem; height: 1.25rem; padding: 0; border: none; background: transparent; border-radius: var(--lb-radius-full); color: var(--lb-fg-muted); cursor: pointer; font-size: 1rem; line-height: 1; transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
+.lb-dropdown-wrap__clear:not(.lb-icon-btn):hover { background: var(--lb-action-bg-ghost-hover); color: var(--lb-fg-default); }
+.lb-dropdown--clearable { padding-right: calc(var(--lb-size-3x) + var(--lb-size-12x)); }
 .lb-dropdown-list { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 100; list-style: none; margin: 0; padding: var(--lb-size-1x) 0; background: var(--lb-surface-bg-overlay); border: var(--lb-border-width-thin) solid var(--lb-surface-border-overlay); border-radius: var(--lb-radius-overlay); box-shadow: var(--lb-shadow-dropdown); max-height: 220px; overflow-y: auto; animation: var(--_lb-overlay-motion, lb-dropdown-list-in) var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
 @keyframes lb-dropdown-list-in { from { opacity: 0; transform: translateY(-4px); /* design-intent: dropdown drop-in offset */ } to { opacity: 1; transform: translateY(0); } }
 /* Exit — Select / Multi-Select / Phone close their list through
@@ -8023,7 +8042,12 @@ img.lb-list__icon--round { object-fit: cover; }
   text-overflow: ellipsis;
   max-width: 200px;
 }
-.lb-composer-chip__remove {
+/* Remove ✕: an xs ghost icon button (lb-chat.js), 24px round with a
+   16px icon. Its box tucks 4px into the chip's padding so the chip keeps
+   its height. Bare .lb-composer-chip__remove (no .lb-icon-btn) from
+   older markup keeps the look below. */
+.lb-composer-chip__remove.lb-icon-btn { margin-block: calc(-1 * var(--lb-size-1x)); margin-inline-end: calc(-1 * var(--lb-size-1x)); }
+.lb-composer-chip__remove:not(.lb-icon-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -8038,12 +8062,12 @@ img.lb-list__icon--round { object-fit: cover; }
   transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
               color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui);
 }
-.lb-composer-chip__remove:hover {
+.lb-composer-chip__remove:not(.lb-icon-btn):hover {
   background: var(--lb-bg-bolder);
   color: var(--lb-fg-default);
 }
-.lb-composer-chip__remove [data-lb-icon],
-.lb-composer-chip__remove svg { width: var(--lb-size-3x); height: var(--lb-size-3x); }
+.lb-composer-chip__remove:not(.lb-icon-btn) [data-lb-icon],
+.lb-composer-chip__remove:not(.lb-icon-btn) svg { width: var(--lb-size-3x); height: var(--lb-size-3x); }
 
 /* Attach (leading +) and mic: small ghost icon buttons in the markup
    (lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small). Bare markup from

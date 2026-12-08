@@ -257,9 +257,9 @@
           chip.className = 'lb-chip lb-chip--selected';
           chip.append(g.label + ': ' + v);
           const rm = document.createElement('button');
-          rm.type = 'button'; rm.className = 'lb-chip__remove';
+          rm.type = 'button'; rm.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-chip__remove';
           rm.setAttribute('aria-label', 'Remove filter ' + v);
-          rm.innerHTML = '<span data-lb-icon="x"></span>';
+          rm.innerHTML = '<span data-lb-icon="x" aria-hidden="true"></span>';
           rm.addEventListener('click', () => {
             g.set.delete(v);
             const cb = g.host.querySelector('input[value="' + v + '"]');

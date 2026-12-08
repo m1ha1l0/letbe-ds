@@ -2200,3 +2200,20 @@ end. "Check" = confirm the library already matches, no change expected.
   64, phones) show only "+N". Check the library's Calendar month frames:
   the overflow line is a Link instance, not a text layer, and a phone
   frame shows "+N" only.
+- **Remove and clear buttons (slice 10).** Change: every small ✕ or eye
+  inside a chip or field is an xs ghost Icon Button instance (24 round
+  box, 16 icon, ghost hover fill). Check these in the library:
+  - Chip (removable, the Multi-Select pill): the ✕ is an xs ghost Icon
+    Button with the 16 `x` icon whose colour follows the chip's text
+    (accent on a selected pill), not the button's default text colour.
+    It sits 4 past the chip's right padding and 4 into its top and
+    bottom, so the pill stays 26 high and grows 4 wide.
+  - Composer chip: the ✕ is an xs ghost Icon Button, 16 `x` icon in
+    `fg/default` (was a 12 muted glyph). The chip stays 23 high and
+    grows 6 wide.
+  - Input clearable and password: the clear ✕ and the eye are xs ghost
+    Icon Buttons, 16 icon in `fg/default` (was a 24 muted glyph in a
+    24 box), 8 from the field's right edge.
+  - Dropdown clearable: the clear is an xs ghost Icon Button with the 16
+    `x` icon in `fg/default` (was a 20 box with a text "×"), left of the
+    chevron. The field's right padding is 60 (was 56).
