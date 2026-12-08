@@ -120,7 +120,7 @@
     },
     "calendar": {
       "name": "Calendar",
-      "description": "Event & booking calendar with three views (Month / Week / List) and two intents (browse / book). Sits in the data-viz family alongside Bar Chart and Stat — different from Datepicker (input control). ISO 8601 week numbers in the left column, today-marked with an underline accent, past days dimmed for clear what-has-vs-hasn't-happened cue. Events colour via the L2 categorical palette (`data.1..8`). All values route through DS tokens; no hardcoded colours.",
+      "description": "Event & booking calendar with three views (Month / Week / List) and two intents (browse / book). Sits in the data-viz family alongside Bar Chart and Stat — different from Datepicker (input control). ISO 8601 week numbers in the left column, today-marked with an underline accent, past days dimmed for clear what-has-vs-hasn't-happened cue. Month cells show up to 3 events, then a \"+N more\" subtle small Link (a button with aria-haspopup and aria-expanded) that opens the day's list in a popover. Cells narrower than 64px show only \"+N\", and the accessible name stays \"+N more\". Events colour via the L2 categorical palette (`data.1..8`). All values route through DS tokens; no hardcoded colours.",
       "usage": "`<div data-lb-calendar></div>` — auto-init on page load. Mutate via `el._lbCalendar.setEvents([{ id, start, end, title, category }])`, `setView('week')`, `setDate(d)`, `next()`, `prev()`, `today()`. Listens to `lb-calendar-event-click`, `lb-calendar-date-click`, `lb-calendar-view-change`. Toggle week numbers off with `data-lb-no-week-numbers`."
     },
     "breadcrumb": {

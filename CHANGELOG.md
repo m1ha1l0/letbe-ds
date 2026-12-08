@@ -345,6 +345,19 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   `.lb-code-block__action`, `__copy`, `__save`, `__open`, `__apply` and
   `--primary` are kept with no look of their own. A bare
   `.lb-code-block__copy` without `.lb-btn` keeps its old look.
+- **Calendar "+N more" is a subtle small link.** The button is now
+  `lb-link lb-link--subtle lb-link--small`: same 12px muted text, medium
+  weight, a permanent underline, the default text colour on hover (was
+  accent) and the DS focus ring (was the browser's own). It hugs its text
+  (was the full cell width). Month cells narrower than 64px, as on
+  phones, show only "+N" on 1 line (was "+N" and "more" on 2 lines,
+  with "more" running past the cell at 320px), so those rows are 14px
+  shorter. " more" stays in the button for screen readers.
+  `.lb-calendar__more` keeps only the spacing.
+- **Calendar "+N more" says when its popover is open.** It carries
+  `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`, the
+  popover is a dialog named by its date, and pressing "+N more" again
+  closes it (it used to reopen). Every close path resets the state.
 
 ## [1.26.0] — 2026-12-06
 

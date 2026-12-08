@@ -2193,3 +2193,10 @@ end. "Check" = confirm the library already matches, no change expected.
   top and right. The filename truncates with an ellipsis. Check the
   library's Code Block: every action is a Button or Icon Button
   instance, not a custom frame, and a phone frame shows the round form.
+- **Calendar "+N more" (slice 9).** Change: a subtle S Link instance
+  (12 medium, `fg/muted`, underline), hugging its text, 4 in from the
+  cell's left so it lines up with the event dots, 2 above. It was plain
+  12 regular muted text as wide as the cell. Narrow month cells (under
+  64, phones) show only "+N". Check the library's Calendar month frames:
+  the overflow line is a Link instance, not a text layer, and a phone
+  frame shows "+N" only.

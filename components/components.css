@@ -7019,21 +7019,37 @@ img.lb-list__icon--round { object-fit: cover; }
   min-width: 0;
 }
 
-/* "+N more" overflow indicator — links to a Popover (Commit 3) but
-   for now fires the date-click event so consumers can wire it. */
+/* "+N more" overflow: lb.js writes a subtle small DS link on a button
+   (lb-link lb-link--subtle lb-link--small) that opens the day's popover.
+   The hook keeps only the spacing: 2px above, 4px in so the text lines
+   up with the event dots, hugging its text so the focus ring does too. */
 .lb-calendar__more {
-  appearance: none;
-  background: none;
-  border: none;
-  padding: 0 var(--lb-size-1x);
+  align-self: flex-start;
   margin-top: var(--lb-size-0-5x);
-  font-family: var(--lb-t-caption-m-font-family);
-  font-size: var(--lb-t-caption-m-font-size);
-  color: var(--lb-fg-muted);
-  cursor: pointer;
-  text-align: left;
+  margin-inline-start: var(--lb-size-1x);
+  /* Block, not the link's inline-flex: there is no icon, and as one line
+     box the space before "more" stays and the underline runs unbroken. */
+  display: block;
 }
-.lb-calendar__more:hover { color: var(--lb-fg-accent); }
+/* Small cells (phones): only "+4". " more" stays in the button for
+   screen readers (the name is still "+4 more"), hidden the way
+   .lb-visually-hidden hides. 64px is about "+12 more" at the small link
+   size plus the 4px inset. */
+.lb-calendar__cell-events { container: lb-calendar-cell / inline-size; }
+@container lb-calendar-cell (max-width: 64px) {
+  .lb-calendar__more { white-space: nowrap; }
+  .lb-calendar__more-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
 
 /* ── Calendar — Week view ────────────────────────────────────
    Post-feedback rewrite. Sticky header + all-day strip; everything

@@ -3841,7 +3841,7 @@ const LB = (() => {
       }).join('');
 
       const overflowEl = overflow > 0
-        ? `<button type="button" class="lb-calendar__more" data-lb-cal-more="${date.toISOString()}">+${overflow} more</button>`
+        ? `<button type="button" class="lb-link lb-link--subtle lb-link--small lb-calendar__more" data-lb-cal-more="${date.toISOString()}" aria-haspopup="dialog" aria-expanded="false">+${overflow}<span class="lb-calendar__more-word"> more</span></button>`
         : '';
 
       const aria = isToday ? ' aria-current="date"' : '';
@@ -4423,6 +4423,7 @@ const LB = (() => {
       this.el.querySelectorAll('[data-lb-cal-more]').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (this._morePopover && this._moreAnchor === btn) { this._closeMorePopover(); return; }
           const date = new Date(btn.dataset.lbCalMore);
           this._openMorePopover(btn, date);
         });
@@ -4459,12 +4460,16 @@ const LB = (() => {
     // Anchored to the "+N more" button; lists the full set of the day's
     // events. Click an event row → fire lb-calendar-event-click and
     // close. Click outside → close.
+    // One close path, so the trigger's aria-expanded always matches.
+    _closeMorePopover() {
+      if (this._moreOutside) { document.removeEventListener('mousedown', this._moreOutside, true); this._moreOutside = null; }
+      if (this._morePopover) { this._morePopover.remove(); this._morePopover = null; }
+      if (this._moreAnchor) { this._moreAnchor.setAttribute('aria-expanded', 'false'); this._moreAnchor = null; }
+    }
+
     _openMorePopover(anchor, date) {
       // Close any prior instance
-      if (this._morePopover) {
-        this._morePopover.remove();
-        this._morePopover = null;
-      }
+      this._closeMorePopover();
       const dayKey = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
       const dayEvents = this.events.filter(ev => {
         const evStart = this._atDay(new Date(ev.start));
@@ -4480,9 +4485,11 @@ const LB = (() => {
 
       const pop = document.createElement('div');
       pop.className = 'lb-calendar__more-pop';
+      pop.id = uid('cal-more');
       pop.setAttribute('role', 'dialog');
+      pop.setAttribute('aria-labelledby', pop.id + '-head');
       pop.innerHTML = `
-        <div class="lb-calendar__more-pop-head">${dateFmt.format(date)}</div>
+        <div class="lb-calendar__more-pop-head" id="${pop.id}-head">${dateFmt.format(date)}</div>
         <div class="lb-calendar__more-pop-list">
           ${dayEvents.map(ev => {
             const cat = (ev.category != null) ? `--lb-data-${ev.category}` : '--lb-data-1';
@@ -4507,15 +4514,13 @@ const LB = (() => {
       pop.style.left = `${window.scrollX + rect.left}px`;
       pop.style.top  = `${window.scrollY + rect.bottom + 4}px`;
 
-      // Outside-click closes
+      // Outside-click closes. The trigger is not "outside": its own click
+      // toggles the popover shut.
       const onOutside = (e) => {
-        if (!pop.contains(e.target)) {
-          pop.remove();
-          this._morePopover = null;
-          document.removeEventListener('mousedown', onOutside, true);
-        }
+        if (!pop.contains(e.target) && !anchor.contains(e.target)) this._closeMorePopover();
       };
-      setTimeout(() => document.addEventListener('mousedown', onOutside, true), 0);
+      this._moreOutside = onOutside;
+      setTimeout(() => { if (this._moreOutside === onOutside) document.addEventListener('mousedown', onOutside, true); }, 0);
 
       // Event row → dispatch + close
       pop.querySelectorAll('[data-lb-cal-event-id]').forEach(row => {
@@ -4523,14 +4528,16 @@ const LB = (() => {
           const id = row.dataset.lbCalEventId;
           const ev = this.events.find(x => x.id === id);
           if (ev) this._dispatch('lb-calendar-event-click', { event: ev });
-          pop.remove();
-          this._morePopover = null;
+          this._closeMorePopover();
         });
       });
 
       inheritMotion(pop, anchor);
       document.body.appendChild(pop);
       this._morePopover = pop;
+      this._moreAnchor = anchor;
+      anchor.setAttribute('aria-controls', pop.id);
+      anchor.setAttribute('aria-expanded', 'true');
     }
   }
 
