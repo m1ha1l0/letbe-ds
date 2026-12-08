@@ -3648,6 +3648,9 @@ const LB = (() => {
     // ── Rendering ──
     _render() {
       this.el.classList.add('lb-calendar', `lb-calendar--${this.view}`, `lb-calendar--${this.intent}`);
+      // The month grid drops its W## column only with this class (the
+      // CSS has keyed on it since v1.0.0, the JS never set it).
+      this.el.classList.toggle('lb-calendar--no-weeknum', !this.weekNumbers);
       this.el.innerHTML = this._renderHeader() + this._renderBody();
       this._wire();
       // Tell the gallery icon initialiser to hydrate any data-lb-icon

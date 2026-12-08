@@ -358,6 +358,11 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`, the
   popover is a dialog named by its date, and pressing "+N more" again
   closes it (it used to reopen). Every close path resets the state.
+- **Calendar without week numbers lays out 7 columns.** With
+  `data-lb-no-week-numbers` the month grid kept the 32px week column, so
+  Monday was squeezed into it and an empty column sat on the right. The
+  CSS keyed on `.lb-calendar--no-weeknum` since v1.0.0 but lb.js never
+  set it. It does now.
 
 ## [1.26.0] — 2026-12-06
 
