@@ -329,6 +329,22 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   (was a square box with the field radius and a muted icon). The 16px
   pipette icon is unchanged. `.lb-color-picker__eyedropper` stays as a
   hook with no styling of its own.
+- **Code Block actions are small DS buttons.** Copy, Save and Open are
+  `lb-btn lb-btn--ghost lb-btn--small`, Apply `lb-btn lb-btn--primary
+  lb-btn--small`, with the icon in `.lb-btn__icon`: 32px pills with the
+  button hover, pressed and focus (were 19px boxes with the field radius,
+  a 14px icon and muted 12px text). The label is now medium weight in
+  the default text colour and the icon 20px. The header strip grows from
+  33 to 41px (4px around the buttons). Headers narrower than 480px, as on
+  phones, show round 32px icon buttons with the label hidden (the
+  `aria-label` still names them). This fixes Apply being cut off at
+  375px and Open and Apply at 320px. The floating bar (no header) always
+  shows round icon buttons in a pill, 4px from the top and right.
+  "Copied" stays green under the pointer too. A long filename now ends
+  with "…" so the buttons never leave the strip. Hooks
+  `.lb-code-block__action`, `__copy`, `__save`, `__open`, `__apply` and
+  `--primary` are kept with no look of their own. A bare
+  `.lb-code-block__copy` without `.lb-btn` keeps its old look.
 
 ## [1.26.0] — 2026-12-06
 

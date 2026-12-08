@@ -6582,6 +6582,13 @@ img.lb-list__icon--round { object-fit: cover; }
   font-family: var(--lb-t-body-s-font-family);
   font-size: var(--lb-t-body-xs-font-size);
   color: var(--lb-fg-muted);
+  container: lb-code-block-header / inline-size;
+}
+/* With buttons (32px small DS buttons) the strip keeps 4px around them:
+   41px high instead of 45, and the last pill sits 4px from the edge. */
+.lb-code-block__header:has(.lb-code-block__actions) {
+  padding-block: var(--lb-size-1x);
+  padding-right: var(--lb-size-1x);
 }
 /* Right side of the header strip — groups the language pill and the
    action row. Inline-flex so they sit side-by-side with a gap. */
@@ -6591,10 +6598,16 @@ img.lb-list__icon--round { object-fit: cover; }
   gap: var(--lb-size-2x);
 }
 
+/* A long filename shortens with an ellipsis so the buttons never leave
+   the strip. */
 .lb-code-block__title {
   font-weight: var(--lb-font-weight-medium);
   color: var(--lb-fg-default);
   font-family: var(--lb-typography-family-code);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .lb-code-block__lang {
   text-transform: uppercase;
@@ -6603,60 +6616,35 @@ img.lb-list__icon--round { object-fit: cover; }
   color: var(--lb-fg-muted);
   font-family: var(--lb-t-body-s-font-family);
 }
-/* Action row — Slice 6 expansion. Replaces the previous single Copy
-   button with a row of action buttons (Copy / Save / Open / Apply).
-   The `.lb-code-block__action` class carries the shared icon-button
-   styling; per-action classes (.lb-code-block__copy etc.) stay for
-   backwards-compatible CSS overrides. */
+/* Action row: Copy / Save / Open / Apply. lb.js writes small DS buttons
+   (.lb-btn--ghost, Apply .lb-btn--primary) with the icon in .lb-btn__icon.
+   .lb-code-block__action, .lb-code-block__copy etc. and
+   .lb-code-block__action--primary are hooks with no look of their own. */
 .lb-code-block__actions {
   display: inline-flex;
   align-items: center;
   gap: var(--lb-size-0-5x);
 }
-.lb-code-block__action {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--lb-size-1x);
-  background: none;
-  border: var(--lb-border-width-thin) solid transparent;
-  padding: var(--lb-size-0-5x) var(--lb-size-1-5x);
-  border-radius: var(--lb-radius-field);
-  color: var(--lb-fg-muted);
-  cursor: pointer;
-  font-family: var(--lb-t-body-s-font-family);
-  font-size: var(--lb-t-body-xs-font-size);
-  transition: color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
-              background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui),
-              border-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui);
+/* Round 32px icon buttons (the small icon button's box and 16px icon),
+   label hidden, the aria-label still names them: always in the floating
+   bar, which sits on the code, and in headers narrower than 480px, where
+   4 labelled buttons do not fit. */
+.lb-code-block:not(:has(.lb-code-block__header)) .lb-code-block__action { width: 2rem; padding: 0; }
+.lb-code-block:not(:has(.lb-code-block__header)) .lb-code-block__action .lb-btn__icon { width: var(--lb-size-4x); height: var(--lb-size-4x); }
+.lb-code-block:not(:has(.lb-code-block__header)) .lb-code-block__action-label { display: none; }
+@container lb-code-block-header (max-width: 480px) {
+  .lb-code-block__action { width: 2rem; padding: 0; }
+  .lb-code-block__action .lb-btn__icon { width: var(--lb-size-4x); height: var(--lb-size-4x); }
+  .lb-code-block__action-label { display: none; }
 }
-.lb-code-block__action:hover {
-  color: var(--lb-fg-default);
-  background: var(--lb-action-bg-ghost-hover);
-}
-.lb-code-block__action:focus-visible {
-  outline: var(--lb-border-width-medium) solid var(--lb-border-focus);
-  outline-offset: var(--lb-size-0-5x);
-}
-.lb-code-block__action-icon { width: var(--lb-size-3-5x); height: var(--lb-size-3-5x); display: inline-flex; }
-.lb-code-block__action-icon svg { width: 100%; height: 100%; }
-.lb-code-block__copy--copied { color: var(--lb-fg-success); }
+/* Copied: green tick and label for 1.5s, also under the pointer (4 parts
+   to outrank the ghost hover rule). */
+.lb-code-block__action.lb-code-block__copy.lb-code-block__copy--copied,
+.lb-code-block__action.lb-code-block__copy.lb-code-block__copy--copied:hover { color: var(--lb-fg-success); }
 
-/* Apply gets primary treatment — it's the dev-surface "do the thing"
-   affordance; visually elevated above the secondary actions. */
-.lb-code-block__action--primary {
-  color: var(--lb-action-fg-primary-default);
-  background: var(--lb-action-bg-primary-default);
-}
-.lb-code-block__action--primary:hover {
-  color: var(--lb-action-fg-primary-default);
-  background: var(--lb-action-bg-primary-hover);
-}
-
-/* Legacy class still styled identically for any consumer that relied
-   on `.lb-code-block__copy` directly. New code uses `.lb-code-block
-   __action.lb-code-block__copy` — both selectors resolve to the same
-   look. */
-.lb-code-block__copy {
+/* Legacy: hand-written markup with a bare .lb-code-block__copy (no
+   .lb-btn) keeps its old look. */
+.lb-code-block__copy:not(.lb-btn) {
   display: inline-flex;
   align-items: center;
   gap: var(--lb-size-1x);
@@ -6670,16 +6658,17 @@ img.lb-list__icon--round { object-fit: cover; }
   font-size: var(--lb-t-body-xs-font-size);
   transition: color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), border-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui);
 }
-.lb-code-block__copy:hover {
+.lb-code-block__copy:not(.lb-btn):hover {
   color: var(--lb-fg-default);
   background: var(--lb-action-bg-ghost-hover);
 }
-.lb-code-block__copy:focus-visible {
+.lb-code-block__copy:not(.lb-btn):focus-visible {
   outline: var(--lb-border-width-medium) solid var(--lb-border-focus);
   outline-offset: var(--lb-size-0-5x);
 }
-.lb-code-block__copy [data-lb-icon] { width: var(--lb-size-3-5x); height: var(--lb-size-3-5x); display: inline-flex; }
-.lb-code-block__copy [data-lb-icon] svg { width: 100%; height: 100%; }
+.lb-code-block__copy:not(.lb-btn) [data-lb-icon] { width: var(--lb-size-3-5x); height: var(--lb-size-3-5x); display: inline-flex; }
+.lb-code-block__copy:not(.lb-btn) [data-lb-icon] svg { width: 100%; height: 100%; }
+.lb-code-block__copy--copied:not(.lb-btn) { color: var(--lb-fg-success); }
 
 /* The code itself — overflows horizontally for long lines, never
    wraps (consumers can opt into wrap with white-space: pre-wrap). */
@@ -6703,15 +6692,17 @@ img.lb-list__icon--round { object-fit: cover; }
    right over the code surface. Per Slice 6 / forum-win #8 these are
    now ALWAYS-VISIBLE (not hover-gated) so users discover Save / Open
    / Apply without having to know they exist. Background card so the
-   buttons stay legible against highlighted code. */
+   buttons stay legible against highlighted code: a pill around the
+   round icon buttons, 4px from the top and right so it fits inside a
+   1-line block (38px bar in a 46px block). */
 .lb-code-block:not(:has(.lb-code-block__header)) .lb-code-block__actions {
   position: absolute;
-  top: var(--lb-size-2x);
-  right: var(--lb-size-2x);
+  top: var(--lb-size-1x);
+  right: var(--lb-size-1x);
   padding: var(--lb-size-0-5x);
   background: var(--lb-bg-default);
   border: var(--lb-border-width-thin) solid var(--lb-surface-border-default);
-  border-radius: var(--lb-radius-field);
+  border-radius: var(--lb-radius-full);
   z-index: 1;
 }
 

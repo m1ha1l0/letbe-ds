@@ -2180,3 +2180,16 @@ end. "Check" = confirm the library already matches, no change expected.
   no fill, `surface/border-default` border and a muted icon. Check the
   library's Color Picker frames (inline, alpha, popover): the button
   beside the hue rail is an Icon Button instance, not a custom box.
+- **Code Block actions (slice 8).** Change: in the header, Copy, Save
+  and Open are ghost S Button instances with a 20 icon and the label
+  (32 high, pill radius), Apply a primary S Button instance. They were
+  custom frames about 19 high with the field radius, a 14 icon and
+  `fg/muted` 12 text. The header is 41 high: padding 4 top, bottom and
+  right, 12 left. Narrow frames (header under 480, phones) use ghost S
+  Icon Button instances (32 round, 16 icon) instead, Apply a primary S
+  Icon Button. The floating bar (no header) always uses ghost S Icon
+  Button instances in a pill frame (`bg/default` fill, thin
+  `surface/border-default` border, 2 padding, 2 gap) placed 4 from the
+  top and right. The filename truncates with an ellipsis. Check the
+  library's Code Block: every action is a Button or Icon Button
+  instance, not a custom frame, and a phone frame shows the round form.

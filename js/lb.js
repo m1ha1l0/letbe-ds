@@ -5194,11 +5194,16 @@ const LB = (() => {
       return '<div class="lb-code-block__actions">' + buttons.join('') + '</div>';
     }
 
+    // Small DS buttons: ghost, Apply primary. The lb-code-block__* classes
+    // stay as hooks. CSS turns them into round 32px icon buttons in the
+    // floating bar and in headers narrower than 480px (label hidden, the
+    // aria-label still names the button).
     _buttonHtml(action, label, aria, primary) {
-      const cls = 'lb-code-block__action lb-code-block__' + action +
+      const cls = 'lb-btn lb-btn--small ' + (primary ? 'lb-btn--primary' : 'lb-btn--ghost') +
+        ' lb-code-block__action lb-code-block__' + action +
         (primary ? ' lb-code-block__action--primary' : '');
       return '<button type="button" class="' + cls + '" data-lb-code-action="' + action + '" aria-label="' + _escapeHtml(aria) + '">'
-        + '<span class="lb-code-block__action-icon" data-lb-code-action-icon></span>'
+        + '<span class="lb-btn__icon lb-code-block__action-icon" data-lb-code-action-icon aria-hidden="true"></span>'
         + '<span class="lb-code-block__action-label">' + label + '</span>'
         + '</button>';
     }
