@@ -2225,3 +2225,5 @@ end. "Check" = confirm the library already matches, no change expected.
   full width (375), not 400 hanging off the left edge.
 - **Bar chart while hidden (bug fix after slice 10).** Code only: no
   more negative bar widths in the console. No library check.
+- **Bar List with set widths (bug fix after slice 10).** Code only: a
+  row's bar width set by the page is kept. No library check.

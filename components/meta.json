@@ -116,7 +116,7 @@
     "bar-list": {
       "name": "Bar List",
       "description": "Ranked horizontal bar list — top countries, top sources, top pages. Each row is a label + value with a proportional bar layer behind. Pure HTML/CSS — JS only computes the per-row width as a percentage of the largest value. Drops into Card or any container; consumer can pair labels with `<a>` for clickable rows by adding `--interactive`. The bar color picks `--lb-data-1` by default; override per-list via `style=\"--color: …\"`.",
-      "usage": "`<ul data-lb-bar-list><li data-lb-bar-list-row data-lb-value=\"384\"><span class=\"lb-bar-list__label\">United States</span><span class=\"lb-bar-list__value\">384</span></li>…</ul>`. Add `lb-bar-list--interactive` to enable hover state and pointer cursor. Set the color via `style=\"--color: var(--lb-data-series-2)\"` on the list."
+      "usage": "`<ul data-lb-bar-list><li data-lb-bar-list-row data-lb-value=\"384\"><span class=\"lb-bar-list__label\">United States</span><span class=\"lb-bar-list__value\">384</span></li>…</ul>`. Add `lb-bar-list--interactive` to enable hover state and pointer cursor. Set the color via `style=\"--color: var(--lb-data-series-2)\"` on the list. For a fixed scale (percentages where 100 fills the row), set `style=\"--bar-width: 80%\"` on a row: the initialiser keeps a width set inline and only computes the rows without one."
     },
     "calendar": {
       "name": "Calendar",

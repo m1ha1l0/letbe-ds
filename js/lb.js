@@ -5364,7 +5364,9 @@ const LB = (() => {
   // Pure CSS layout, but a tiny initialiser computes proportional bar
   // widths from each row's data-lb-value. The largest value is 100%
   // (the bar fills the row); everything else scales relative to it.
-  // Consumers can opt out by setting --bar-width inline themselves.
+  // Consumers can opt out per row by setting --bar-width inline
+  // themselves (for example an absolute scale where 100% fills the
+  // row): the initialiser leaves those rows alone.
 
   function initBarLists(root = document) {
     root.querySelectorAll('[data-lb-bar-list]').forEach((list) => {
@@ -5379,6 +5381,7 @@ const LB = (() => {
       });
       rows.forEach((row) => {
         row.classList.add('lb-bar-list__row');
+        if (row.style.getPropertyValue('--bar-width')) return;
         const v = parseFloat(row.dataset.lbValue);
         const pct = (Number.isFinite(v) && maxV > 0) ? (v / maxV) * 100 : 0;
         row.style.setProperty('--bar-width', `${pct}%`);

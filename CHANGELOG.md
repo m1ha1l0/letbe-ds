@@ -418,6 +418,12 @@ Bug fixes from the Reasoning Trainer findings. No new tokens.
   The bar width now stops at 0. Nothing changes on screen: the chart
   redraws at its real width as soon as it has one. (Trainer findings 7
   and 15)
+- **Bar List keeps a bar width the page set.** The initialiser wrote
+  `--bar-width` on every row, so a page that set its own widths (for
+  example percentages where 100 fills the row) had them replaced by
+  widths scaled to the largest value. A row that already has
+  `--bar-width` inline now keeps it, as the code comment always said.
+  Rows without one are computed as before. (Trainer finding 10)
 
 ## [1.26.0] — 2026-12-06
 
