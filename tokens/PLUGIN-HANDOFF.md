@@ -2227,3 +2227,56 @@ end. "Check" = confirm the library already matches, no change expected.
   more negative bar widths in the console. No library check.
 - **Bar List with set widths (bug fix after slice 10).** Code only: a
   row's bar width set by the page is kept. No library check.
+
+### 55. Muted accent borders, 3 new tokens, slot engine 1.2.0 (unreleased, next minor) — plugin action + library relay
+
+Owner approved 2026-12-15 (job dashboard finding F14: an accent badge
+built like the status badges needs a soft accent border). Three new L2
+tokens in `tokens/source-tokens.json`, light and dark, all L1 aliases:
+
+| Token | Light | Dark |
+|---|---|---|
+| `border/accent-muted` | `{violet.300}` | `{violet.700}` |
+| `border/accent-2-muted` | `{violet.300}` | `{violet.700}` |
+| `border/accent-3-muted` | `{violet.300}` | `{violet.700}` |
+
+They follow the status pattern (`border/success-muted` is green 300 /
+700). Accent-2 and accent-3 are DORMANT like their other tokens: same
+L1 stops as accent until their slot is filled. L2 border tokens per mode
+go from 21 to 24. No WCAG pair (borders skip pairing, the badge text
+carries the meaning), so `$schema.wcag_pairs` is unchanged. No canvas
+slot. Not a state token: selected lines stay `border/accent`.
+
+Plugin work (do this first):
+
+- **Register the 3 variables** in the Border group, light and dark,
+  with their `$description`s. Dormant accent-2 and accent-3 alias the
+  same stops as accent.
+- **Slot engine 1.2.0.** Vendor `js/slot-engine.js` verbatim
+  (`ENGINE_VERSION` 1.1.0 to 1.2.0). New pure helper
+  `computeAccentBorderMutedStep(lineStep, washStep)`: the ramp step
+  halfway between the accent line and the subtle wash, a half step
+  rounding toward the line. Every existing function's output is
+  byte-identical, so the fixture moves only in `engineVersion` plus the
+  new key.
+- **Caller.** `js/theme-editor.js` sets
+  `remap['border-accent-muted'] = computeAccentBorderMutedStep(remap['border-accent'], remap['bg-accent-subtle'])`
+  right after the `border-accent` line, for slot 1 and for filled slots
+  2 and 3. Mirror that in the plugin's slot fill. Dormant slots copy
+  accent as before (the `accent(-[a-z]+)*` family copy already picks up
+  `accent-muted`).
+- **Expected `border.accent-muted` steps (light / dark):** factory 300 /
+  700, Mono 400/500, Neon 400/500, Candy 400/600, Terra 400/600, Ocean
+  400/500, Editorial 400/500, Ink 500/500.
+- Rebake presets (`npm run bake-presets`), run the tests, release. The
+  owner publishes.
+
+Library work (after the plugin release):
+
+- **Variables:** `border/accent-muted`, `border/accent-2-muted` and
+  `border/accent-3-muted` exist in Light and Dark, aliased to
+  `violet/300` and `violet/700`. Re-import presets if the library
+  carries them.
+- **Badge:** nothing to bind yet. The accent Badge variant that uses
+  this border comes in a later block and will get its own entry.
+- Verify Light + Dark.

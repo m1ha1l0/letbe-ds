@@ -1921,6 +1921,21 @@
           "$type": "color",
           "$description": "Accent-3 boundary. DORMANT by default: aliases the same L1 stops as border/accent so it renders identically to accent until slot 3 is filled in the theme editor; the editor keeps dormant slots in lockstep with accent."
         },
+        "accent-muted": {
+          "$value": "{violet.300}",
+          "$type": "color",
+          "$description": "Accent border — mid emphasis, the accent twin of border/success-muted. Soft outline on accent-tinted surfaces (the accent badge on bg/accent-subtle). Sits between the accent line (border/accent) and the subtle wash; not a selected-state line. The theme editor picks the step halfway between those two."
+        },
+        "accent-2-muted": {
+          "$value": "{violet.300}",
+          "$type": "color",
+          "$description": "Accent-2 border — mid emphasis. DORMANT by default: aliases the same L1 stops as border/accent-muted so it renders identically to accent until slot 2 is filled in the theme editor; the editor keeps dormant slots in lockstep with accent."
+        },
+        "accent-3-muted": {
+          "$value": "{violet.300}",
+          "$type": "color",
+          "$description": "Accent-3 border — mid emphasis. DORMANT by default: aliases the same L1 stops as border/accent-muted so it renders identically to accent until slot 3 is filled in the theme editor; the editor keeps dormant slots in lockstep with accent."
+        },
         "disabled": {
           "$value": "{neutral.200}",
           "$type": "color",
@@ -2457,6 +2472,21 @@
           "$value": "{violet.400}",
           "$type": "color",
           "$description": "Accent-3 boundary. DORMANT by default: aliases the same L1 stops as border/accent so it renders identically to accent until slot 3 is filled in the theme editor; the editor keeps dormant slots in lockstep with accent."
+        },
+        "accent-muted": {
+          "$value": "{violet.700}",
+          "$type": "color",
+          "$description": "Accent border — mid emphasis, the accent twin of border/success-muted. Soft outline on accent-tinted surfaces (the accent badge on bg/accent-subtle). Sits between the accent line (border/accent) and the subtle wash; not a selected-state line. The theme editor picks the step halfway between those two."
+        },
+        "accent-2-muted": {
+          "$value": "{violet.700}",
+          "$type": "color",
+          "$description": "Accent-2 border — mid emphasis. DORMANT by default: aliases the same L1 stops as border/accent-muted so it renders identically to accent until slot 2 is filled in the theme editor; the editor keeps dormant slots in lockstep with accent."
+        },
+        "accent-3-muted": {
+          "$value": "{violet.700}",
+          "$type": "color",
+          "$description": "Accent-3 border — mid emphasis. DORMANT by default: aliases the same L1 stops as border/accent-muted so it renders identically to accent until slot 3 is filled in the theme editor; the editor keeps dormant slots in lockstep with accent."
         },
         "disabled": {
           "$value": "{neutral.700}",

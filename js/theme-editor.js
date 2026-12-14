@@ -41,7 +41,7 @@
     STEPS, PALETTE_STEPS, snapToStep, shiftStep,
     hexToRgb, rgbToOklch, contrastRatio, generatePalette,
     computeAccentRemap, planBrandPrimary, computeValueFillStep,
-    computeAccentBorderStep,
+    computeAccentBorderStep, computeAccentBorderMutedStep,
   } = window.LetbeSlotEngine;
   const _engineAuditAccentPairs = window.LetbeSlotEngine.auditAccentPairs;
   const INK_LIGHT = window.LetbeSlotEngine.CANON.inkLight,
@@ -765,6 +765,8 @@
         remap['bg-accent-bolder'] = primaryPlan[themeMode].steps.bolder;
         // The accent line follows the filled accent, floored at 3:1 vs page.
         remap['border-accent'] = computeAccentBorderStep(palette, remap['bg-accent'], themeMode);
+        // The soft outline sits halfway between that line and the wash.
+        remap['border-accent-muted'] = computeAccentBorderMutedStep(remap['border-accent'], remap['bg-accent-subtle']);
         const themeBucket = patch.semantic[themeMode];
         for (const [key, step] of Object.entries(remap)) {
           // key is e.g. 'bg-accent-subtle' or 'bg-accent' → split on first dash group prefix.
@@ -908,6 +910,7 @@
           remap['bg-accent-strong'] = planN[themeMode].steps.strong;
           remap['bg-accent-bolder'] = planN[themeMode].steps.bolder;
           remap['border-accent'] = computeAccentBorderStep(paletteN, remap['bg-accent'], themeMode);
+          remap['border-accent-muted'] = computeAccentBorderMutedStep(remap['border-accent'], remap['bg-accent-subtle']);
           delete remap['border-focus'];
           const themeBucket = patch.semantic[themeMode];
           for (const [key, step] of Object.entries(remap)) {

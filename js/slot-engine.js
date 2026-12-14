@@ -17,6 +17,7 @@
  *   planBrandPrimary(palette, emphasisStep, hexes?)
  *   computeValueFillStep(palette, themeMode, hexes?) — value fill vs track
  *   computeAccentBorderStep(palette, startStep, themeMode, hexes?) — accent line vs page
+ *   computeAccentBorderMutedStep(lineStep, washStep)  — soft accent outline
  *   auditAccentPairs(wcagPairs, mergedJson)          — pure pair evaluation
  *
  * The hexes parameter defaults to CANON (the canonical letbe-ds neutrals:
@@ -27,7 +28,7 @@
   'use strict';
 
   // Bump on ANY output-affecting change; the plugin pins against this.
-  const ENGINE_VERSION = '1.1.0'; // 2026-11-13 · border-accent follows the filled accent, 3:1 vs page
+  const ENGINE_VERSION = '1.2.0'; // 2026-12-15 · new border-accent-muted, halfway between the accent line and the subtle wash
 
   // Canonical neutral anchors (letbe-ds factory values).
   const CANON = {
@@ -310,6 +311,25 @@
     return best;
   }
 
+  // ── Soft accent outline — between the line and the wash ──
+  // border.accent-muted outlines accent-tinted surfaces (the accent badge
+  // on bg.accent-subtle), the accent twin of border.success-muted. It sits
+  // halfway along the ramp between the accent line (border.accent, after
+  // its 3:1 floor) and the subtle wash (bg.accent-subtle), so it stays
+  // visible on the wash and softer than the line for any seed and in both
+  // modes. A half step rounds toward the line, as the status families do
+  // (success: line 500, wash 50, muted 300 in light; 500/950/700 in dark).
+  // Factory violet reproduces the shipped stops: light 600 + 50 → 300,
+  // dark 400 + 950 → 700. No contrast floor: the outline is decoration,
+  // the badge text carries the meaning.
+  function computeAccentBorderMutedStep(lineStep, washStep) {
+    const iLine = stepIndex(lineStep);
+    const iWash = stepIndex(washStep);
+    const mid = (iLine + iWash) / 2;
+    const i = iLine < iWash ? Math.floor(mid) : Math.ceil(mid);
+    return STEPS[i];
+  }
+
   // ── Pure manifest-pair audit for the accent families ──
   // Evaluates the shipped $schema.wcag_pairs entries that involve accent /
   // accent-2 / accent-3 against a fully-merged DTCG theme, both modes.
@@ -363,6 +383,6 @@
     hexToRgb, rgbToHex, rgbToOklch, oklchToRgb, srgbToLinear,
     contrastRatio, generatePalette,
     computeAccentRemap, planBrandPrimary, computeValueFillStep,
-    computeAccentBorderStep, auditAccentPairs,
+    computeAccentBorderStep, computeAccentBorderMutedStep, auditAccentPairs,
   };
 })();

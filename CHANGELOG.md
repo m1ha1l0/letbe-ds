@@ -5,6 +5,21 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+- **New tokens: `--lb-border-accent-muted`, `--lb-border-accent-2-muted`
+  and `--lb-border-accent-3-muted`.** The accent twin of the status
+  `-muted` borders: a soft outline for accent-tinted surfaces, such as
+  an accent badge on `--lb-bg-accent-subtle`. Factory values are violet
+  300 in light and violet 700 in dark, the same steps as the success,
+  warning, danger and info borders. Accent-2 and accent-3 match accent
+  until their slot is set in the theme editor. Not for selected states:
+  that line stays `--lb-border-accent`. (Job dashboard finding F14)
+- **Slot engine 1.2.0.** New `computeAccentBorderMutedStep(lineStep,
+  washStep)` returns the ramp step halfway between the accent line and
+  the subtle wash, a half step rounding toward the line. The theme
+  editor uses it for every accent slot, so a custom accent gets a
+  matching outline. Factory violet gives the shipped 300 and 700. No
+  other engine output changes.
+
 ## [1.27.0] — 2026-12-15
 
 Minor: block 2 of the consumer findings. Every button inside a component
