@@ -1554,7 +1554,7 @@ button.lb-link { background: none; border: 0; padding: 0; text-align: start; }
 
 /* ═══════════════════════════════════════════════════════════
    BANNER
-   Variants: info | success | warning | danger
+   Variants: neutral | accent | info | success | warning | danger
    Sizes:    l | m | s
    ═══════════════════════════════════════════════════════════ */
 
@@ -1565,11 +1565,20 @@ button.lb-link { background: none; border: 0; padding: 0; text-align: start; }
 .lb-banner--success { background: var(--lb-bg-success-subtle); border-color: var(--lb-border-success-muted); }
 .lb-banner--warning { background: var(--lb-bg-warning-subtle); border-color: var(--lb-border-warning-muted); }
 .lb-banner--danger  { background: var(--lb-bg-danger-subtle);  border-color: var(--lb-border-danger-muted); }
+/* Neutral and accent are notes, not status. Neutral is the default
+   Badge's recipe (grey fill, standard border, muted icon) for a note
+   such as "saved only in this browser". Accent is the accent Badge's
+   recipe for advice: with the lightbulb icon it is the tip banner, so
+   a tip never borrows success green. */
+.lb-banner--neutral { background: var(--lb-bg-strong);         border-color: var(--lb-border-default); }
+.lb-banner--accent  { background: var(--lb-bg-accent-subtle);  border-color: var(--lb-border-accent-muted); }
 /* Icon keeps the variant tint for visual recognition */
 .lb-banner--info    .lb-banner__icon { color: var(--lb-fg-info); }
 .lb-banner--success .lb-banner__icon { color: var(--lb-fg-success); }
 .lb-banner--warning .lb-banner__icon { color: var(--lb-fg-warning); }
 .lb-banner--danger  .lb-banner__icon { color: var(--lb-fg-danger); }
+.lb-banner--neutral .lb-banner__icon { color: var(--lb-fg-muted); }
+.lb-banner--accent  .lb-banner__icon { color: var(--lb-fg-accent); }
 .lb-banner--m { padding: var(--lb-size-3x) var(--lb-size-4x); border-radius: var(--lb-radius-surface); }
 .lb-banner--l { padding: var(--lb-size-4x) var(--lb-size-6x); border-radius: var(--lb-radius-surface); width: 100%; gap: var(--lb-size-4x); }
 .lb-banner--s { display: inline-flex; align-items: center; padding: var(--lb-size-0-5x) var(--lb-size-2x); border-radius: var(--lb-radius-interactive); gap: var(--lb-size-1x); font-size: var(--lb-t-body-s-font-size); }

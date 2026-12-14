@@ -2305,3 +2305,14 @@ library already matches. "Change" = the library must be updated.
   item's label. Check the foot: plain text in the sidebar foot (for
   example a version line) is hidden on the rail and shown when expanded,
   so a rail frame shows only the user avatar in the foot.
+- **Banner neutral and accent (slice 3).** Change: add 2 variants to
+  the Banner component set, at every size (S, M, L), built exactly like
+  Info, Success, Warning and Danger (same padding, radius, 1px border,
+  icon slot, actions, close):
+  - Neutral: fill `bg/strong`, border `border/default`, icon `fg/muted`,
+    text `fg/default`. Demo icon `info`.
+  - Accent: fill `bg/accent-subtle`, border `border/accent-muted` (item
+    55, needs the plugin release first), icon `fg/accent`, text
+    `fg/default`. Demo icon `lightbulb`: this pairing is the documented
+    tip banner, so name the example "Tip" in the library.
+  Verify Light + Dark.

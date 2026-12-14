@@ -263,9 +263,9 @@ Usage: `<span class="lb-badge lb-badge--success">Active</span>` — variants are
 
 Page: [/banner/](/banner/)
 
-Contextual message spanning the top of a section or page. Four status variants (info, success, warning, danger), three sizes (small, medium, large). Supports optional CTA actions and dismiss. Use for page-level announcements, system status, or contextual help.
+Contextual message spanning the top of a section or page. Four status variants (info, success, warning, danger) and two note variants: `--neutral` (grey fill `bg/strong`, `border/default`, `fg/muted` icon) for a note that is not a status, and `--accent` (`bg/accent-subtle`, `border/accent-muted`, `fg/accent` icon) for advice. Accent with the `lightbulb` icon is the tip banner, so a tip never borrows success green. Three sizes (small, medium, large). Supports optional CTA actions and dismiss. Use for page-level announcements, system status, or contextual help.
 
-Usage: Mark with `role="status"` for info/success, `role="alert"` for warning/danger. Actions go in `.lb-banner__actions`; the close button is optional: a small ghost icon button, `<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-banner__close" aria-label="Dismiss">`, with `lb-icon-btn--xs` instead of `--small` on a small banner.
+Usage: Mark with `role="status"` for info/success, `role="alert"` for warning/danger. Neutral and accent notes present from page load need no role; give one `role="status"` only when inserted later and it should be read out. Actions go in `.lb-banner__actions`; the close button is optional: a small ghost icon button, `<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-banner__close" aria-label="Dismiss">`, with `lb-icon-btn--xs` instead of `--small` on a small banner.
 
 ### Breadcrumb
 

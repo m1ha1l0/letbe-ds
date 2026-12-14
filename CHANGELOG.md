@@ -44,6 +44,15 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   narrow rail. The existing `data-lb-shell-expanded-only` hook removes it
   on the rail and brings it back when the sidebar opens or peeks. The App
   Shell demo and docs now show it. (Job dashboard finding F11)
+- **New: neutral and accent Banners.** Two note variants beside the 4
+  status ones. `lb-banner--neutral` (grey fill `bg/strong`,
+  `border/default`, `fg/muted` icon) is for a note that is not a status,
+  such as "saved only in this browser". `lb-banner--accent`
+  (`bg/accent-subtle`, `border/accent-muted`, `fg/accent` icon) is for
+  advice: with the `lightbulb` icon it is the tip banner, so a tip no
+  longer borrows success green. Notes on the page from the start need
+  no `role`. Text stays `fg/default` (15.8:1 on neutral, 17.2:1 on
+  accent in light). (Reasoning Trainer findings 2 and 16)
 
 ## [1.27.0] — 2026-12-15
 
