@@ -61,6 +61,16 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   `lb-table-sort` event and the indicator icons follow the same order.
   Columns without the attribute keep the ascending first click. The
   Amount column in the Table demo uses it. (Job dashboard finding F7)
+- **New: read-only Board, `data-lb-board-readonly`.** For a board that
+  shows data kept somewhere else (a file, another app), where a move
+  could not be saved. Pointer drag, the keyboard grab and the "Move to"
+  menu items are off, and no `lb-board-move` fires. Cards stay
+  focusable and clickable: a click, or Enter or Space on a focused card,
+  fires the card's `click`, so one handler opens a card for mouse and
+  keyboard. A card menu keeps the page's own items, and a menu left
+  empty is hidden. The title row keeps the kebab's height, so read-only
+  cards line up with editable ones. Toggle the attribute, then call
+  `refresh()`. New demo on the Kanban page. (Job dashboard finding F6b)
 
 ## [1.27.0] — 2026-12-15
 

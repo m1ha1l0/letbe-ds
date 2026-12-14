@@ -11037,6 +11037,14 @@ button[aria-expanded="true"] [data-lb-icon="chevron-down"] { transform: rotate(1
    preview (house pattern from the playlist reorder); an empty-state
    inside a column body yields whenever real cards are present. */
 .lb-board__card { cursor: grab; }
+/* Read-only board: no drag, so no grab hand. An interactive card keeps
+   its pointer (it opens on click), a plain card gets the arrow. */
+.lb-board[data-lb-board-readonly] .lb-board__card { cursor: default; }
+.lb-board[data-lb-board-readonly] .lb-board__card.lb-card--interactive { cursor: pointer; }
+/* The title row keeps the small kebab's height (2rem), so a read-only
+   card lines up with an editable one and with cards that still have a
+   page menu, and switching modes does not shift the cards. */
+.lb-board[data-lb-board-readonly] .lb-board__card-row { min-height: var(--lb-size-8x); }
 .lb-board__card--dragging { opacity: 0.9; box-shadow: var(--lb-shadow-modal); cursor: grabbing; }
 .lb-board__column-body:has([data-lb-board-card]) > .lb-empty-state { display: none; }
 .lb-board__card--grabbed { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); box-shadow: var(--lb-shadow-modal); }

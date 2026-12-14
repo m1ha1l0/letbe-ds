@@ -2321,3 +2321,9 @@ library already matches. "Change" = the library must be updated.
   the Table header cell keeps its 3 sort indicator states (none
   `chevrons-up-down`, ascending `chevron-up`, descending
   `chevron-down`).
+- **Board read-only (slice 5).** Check: the Board card component. A
+  read-only board shows cards without the kebab, and the title row
+  keeps the kebab's height (32). Change only if the card's kebab can't
+  be hidden today: add a boolean property "Show menu" (default on) that
+  hides the kebab but keeps the row 32 tall. No new colours, no new
+  states.

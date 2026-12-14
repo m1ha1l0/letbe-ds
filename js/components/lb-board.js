@@ -8,6 +8,13 @@
  * entries — the single-pointer non-drag path WCAG 2.5.7 requires
  * (keyboard alone does not satisfy it). Pointer drag layers on top as
  * progressive enhancement. Counts in column headers self-maintain.
+ *
+ * Read-only: data-lb-board-readonly on the board turns every move path
+ * off (no drag, no keyboard grab, no "Move to" items) for boards whose
+ * data lives elsewhere. Cards stay focusable and clickable, and Enter
+ * or Space on a focused card fires its click, so one click handler
+ * opens a card for mouse and keyboard. Toggle the attribute, then call
+ * refresh().
  */
 (function () {
   'use strict';
@@ -23,6 +30,7 @@
       // Delegated menu-move: kebab menus are (re)built per card in
       // refresh(); clicks resolve through the data attributes.
       this._onClick = (e) => {
+        if (this.readOnly) return;
         const item = e.target.closest('[data-lb-board-move-to]');
         if (!item || !this.el.contains(item)) return;
         const card = item.closest('[data-lb-board-card]');
@@ -55,6 +63,12 @@
       this._onKeydown = (e) => {
         const card = e.target.closest && e.target.closest('[data-lb-board-card]');
         if (!card || e.target !== card) return;
+        if (this.readOnly) {
+          // No grab on a read-only board: Enter and Space open the card
+          // through the page's own click handler.
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+          return;
+        }
         const title = (card.querySelector('.lb-board__card-title') || {}).textContent || 'Card';
         if ((e.key === ' ' || e.key === 'Enter') && !this._grabbed) {
           e.preventDefault();
@@ -188,7 +202,7 @@
         // can open a card on click.
         threshold: LBg.interaction.dragStart,
         onStart: (e, ctx) => {
-          if (e.pointerType === 'touch') return false;
+          if (this.readOnly || e.pointerType === 'touch') return false;
           // Controls and editable text on a card keep their own pointer
           // behaviour (caret, selection, open) instead of starting a drag.
           if (e.target.closest('button, a, input, textarea, select, label, [contenteditable]:not([contenteditable="false"]), .lb-menu-wrapper')) return false;
@@ -240,6 +254,10 @@
           ctx.card = null;
         },
       });
+    }
+
+    get readOnly() {
+      return this.el.hasAttribute('data-lb-board-readonly');
     }
 
     columns() {
@@ -317,6 +335,9 @@
        where the card goes: left/right, or up/down on a stacked board. */
     _ensureKebab(card, names, currentName) {
       let wrap = card.querySelector('.lb-board__card-kebab');
+      const readOnly = this.readOnly;
+      // Read-only builds no menu: nothing to move, no page items.
+      if (!wrap && readOnly) return;
       if (!wrap) {
         const row = card.querySelector('.lb-board__card-row') || card;
         wrap = document.createElement('div');
@@ -330,6 +351,13 @@
       }
       const menu = wrap.querySelector('ul.lb-menu');
       menu.querySelectorAll(':scope > [data-lb-board-own]').forEach((li) => li.remove());
+      if (readOnly) {
+        // Only the page's own items stay. A menu left empty hides, and
+        // comes back when the board is editable again.
+        if (!menu.children.length) { wrap.hidden = true; wrap.setAttribute('data-lb-board-hid', ''); }
+        return;
+      }
+      if (wrap.hasAttribute('data-lb-board-hid')) { wrap.hidden = false; wrap.removeAttribute('data-lb-board-hid'); }
       const stacked = this.el.classList.contains('lb-board--stacked');
       const from = names.indexOf(currentName);
       const moves = names

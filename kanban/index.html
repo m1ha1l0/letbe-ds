@@ -20,7 +20,7 @@
     <h1 class="gallery-section__title" style="font-size: var(--lb-t-heading-l-font-size); line-height: var(--lb-t-heading-l-line-height);">Kanban</h1>
     <p class="gallery-section__desc">Board vocabulary for planning views — the <strong>projection model</strong>: columns are values of a field (status, assignee, priority…), the board owns zero data, and every move dispatches <code class="lb-code">lb-board-move</code> <code class="lb-code">{card, from, to, index}</code> for your store to persist. Cards keep a <strong>fixed slot layout</strong> (title → labels → assignee + due) so dense boards stay scannable. <strong>Menu-move first</strong>: each card's kebab carries auto-built "Move to <em>column</em>" items, so no move depends on dragging. Their arrows say where the card goes (left or right; up or down on a stacked board). The board owns only that group: items your page puts in the same menu (in the card markup, or appended later) stay after a separator on every refresh and fire <code class="lb-code">lb-menu-select</code> on the kebab wrapper. Form fields and editable text on a card keep their caret instead of starting a drag. Column counts self-maintain. Pointer drag works with mouse/pen (the live card is the drop preview; two-axis edge auto-scroll); touch uses the kebab menu. <strong>Keyboard</strong>: focus a card, <kbd>Space</kbd> or <kbd>Enter</kbd> grabs it, arrows move it (←→ across columns, ↑↓ within), a second <kbd>Space</kbd> or <kbd>Enter</kbd> drops it, <kbd>Esc</kbd> cancels and restores — every step announced.</p>
     <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>a11y (built in):</strong> cards are focusable grab targets (<code class="lb-code">tabindex="0"</code>) — <kbd>Space</kbd>/<kbd>Enter</kbd> grabs, arrows move (←→ across columns, ↑↓ within), <kbd>Space</kbd>/<kbd>Enter</kbd> drops, <kbd>Esc</kbd> restores the original column and index, and focus rides the card through every step. Menu, pointer drag and keyboard each announce their result through a single visually-hidden <code class="lb-code">aria-live="polite"</code> region — there is no ARIA drag-and-drop vocabulary, so authored announcements are the pattern. The card kebab is a real disclosure menu (<code class="lb-code">aria-haspopup=menu</code> + <code class="lb-code">aria-expanded</code>, <code class="lb-code">role=menuitem</code> items, arrows/<kbd>Home</kbd>/<kbd>End</kbd>, <kbd>Esc</kbd> closes and returns focus to the trigger) revealed on hover, on keyboard focus (<code class="lb-code">:focus-visible</code>) and while its menu is open where a mouse can hover on a wide screen, and always shown on touch screens and below the 768px breakpoint — it is the single-pointer non-drag path WCAG 2.5.7 requires, since pointer drag refuses touch and runs mouse/pen only.</p>
-    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> Load <code class="lb-code">js/lb.js</code> first, then <code class="lb-code">js/components/lb-board.js</code>; the board auto-inits on <code class="lb-code">data-lb-board</code>. Markup contract: columns are <code class="lb-code">.lb-board__column</code> with <code class="lb-code">data-lb-board-column="Name"</code> (that name is the vocabulary the move event speaks), each wrapping a <code class="lb-code">.lb-board__column-body</code> of cards carrying <code class="lb-code">data-lb-board-card tabindex="0"</code> — the tabindex is required for keyboard grab; a header badge with <code class="lb-code">data-lb-board-count</code> is auto-maintained and <code class="lb-code">data-lb-board-wip="n"</code> opts a column into the advisory limit. Kebab move-menus and counts are derived chrome rebuilt by <code class="lb-code">el._lbBoard.refresh()</code> — call it after adding or removing cards/columns yourself; programmatic moves go through <code class="lb-code">moveCard(card, column, index)</code>, the single mutation path shared with drag, keyboard and menu. When <code class="lb-code">lb-board-move</code> fires the DOM move has already happened — write it through to your store, or call <code class="lb-code">moveCard</code> back to revert a rejected save.</p>
+    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> Load <code class="lb-code">js/lb.js</code> first, then <code class="lb-code">js/components/lb-board.js</code>; the board auto-inits on <code class="lb-code">data-lb-board</code>. Markup contract: columns are <code class="lb-code">.lb-board__column</code> with <code class="lb-code">data-lb-board-column="Name"</code> (that name is the vocabulary the move event speaks), each wrapping a <code class="lb-code">.lb-board__column-body</code> of cards carrying <code class="lb-code">data-lb-board-card tabindex="0"</code> — the tabindex is required for keyboard grab; a header badge with <code class="lb-code">data-lb-board-count</code> is auto-maintained and <code class="lb-code">data-lb-board-wip="n"</code> opts a column into the advisory limit. <code class="lb-code">data-lb-board-readonly</code> on the board turns every move path off and makes <kbd>Enter</kbd>/<kbd>Space</kbd> fire the card's click (see Read-only below). Kebab move-menus and counts are derived chrome rebuilt by <code class="lb-code">el._lbBoard.refresh()</code> — call it after adding or removing cards/columns yourself; programmatic moves go through <code class="lb-code">moveCard(card, column, index)</code>, the single mutation path shared with drag, keyboard and menu. When <code class="lb-code">lb-board-move</code> fires the DOM move has already happened — write it through to your store, or call <code class="lb-code">moveCard</code> back to revert a rejected save.</p>
     <p class="gallery-section__desc"><strong>Consumed here:</strong> <a class="lb-link" href="../card/">Card</a> (<code class="lb-code">--sm --interactive</code>) · <a class="lb-link" href="../badge/">Badge</a> (labels + counts) · <a class="lb-link" href="../avatar/">Avatar</a> · <a class="lb-link" href="../menu/">Menu</a> (kebabs) · <a class="lb-link" href="../button/">Button</a> (add-card ghost) · <a class="lb-link" href="../empty-state/">Empty State</a>. Not bundled, by design: the data layer and realtime sync are yours — same engine boundary as the <a class="lb-link" href="../media-player/">Media Player</a>.</p>
 
     <hr class="gallery-desc-divider">
@@ -161,6 +161,66 @@
     </div>
     </div>
 
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Read-only — <code class="lb-code">data-lb-board-readonly</code></h2>
+    <p class="gallery-section__desc">For a board that shows data kept somewhere else, such as a file or another app, where a move here could not be saved. Dragging, the keyboard grab and the "Move to" items are off. Cards stay focusable and clickable: a click, or <kbd>Enter</kbd> or <kbd>Space</kbd> on a focused card, fires the card's <code class="lb-code">click</code>, so one click handler opens it. A page item in a card menu stays (the first card's <strong>Copy link</strong>), and a menu left empty is hidden. Toggle the attribute and call <code class="lb-code">el._lbBoard.refresh()</code> to switch a live board.</p>
+    <div class="gallery-row" style="display: block;">
+    <div class="lb-board" data-lb-board data-lb-board-readonly id="readonly-board">
+      <div class="lb-board__column" data-lb-board-column="Planned">
+        <div class="lb-board__column-header">
+          <span class="lb-board__column-title">Planned</span>
+          <span class="lb-badge lb-badge--default lb-badge--small" data-lb-board-count>0</span>
+        </div>
+        <div class="lb-board__column-body">
+          <div class="lb-card lb-card--sm lb-card--interactive lb-board__card" data-lb-board-card tabindex="0">
+            <div class="lb-card__body">
+              <div class="lb-board__card-row"><span class="lb-board__card-title">Draft the release notes</span><div class="lb-menu-wrapper lb-board__card-kebab" data-lb-menu><button type="button" class="lb-menu__trigger lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" aria-label="Card actions"><span class="lb-icon-btn__icon" aria-hidden="true" data-lb-icon="more-vertical"></span></button><ul class="lb-menu lb-list"><li><button type="button" class="lb-list__item"><span class="lb-list__icon" aria-hidden="true" data-lb-icon="link"></span><span class="lb-list__label">Copy link</span></button></li></ul></div></div>
+              <div class="lb-board__card-meta"><span class="lb-badge lb-badge--default lb-badge--small">docs</span></div>
+            </div>
+            <div class="lb-card__footer lb-card__footer--spread"><span class="lb-avatar lb-avatar--small" role="img" aria-label="Mia Ross" data-lb-initials="MR"></span><span class="lb-board__card-due">Oct 8</span></div>
+          </div>
+          <div class="lb-card lb-card--sm lb-card--interactive lb-board__card" data-lb-board-card tabindex="0">
+            <div class="lb-card__body">
+              <div class="lb-board__card-row"><span class="lb-board__card-title">Plan the user interviews</span></div>
+              <div class="lb-board__card-meta"><span class="lb-badge lb-badge--default lb-badge--small">research</span></div>
+            </div>
+            <div class="lb-card__footer lb-card__footer--spread"><span class="lb-avatar lb-avatar--small" role="img" aria-label="Jon Lee" data-lb-initials="JL"></span><span class="lb-board__card-due">Oct 10</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lb-board__column" data-lb-board-column="In review">
+        <div class="lb-board__column-header">
+          <span class="lb-board__column-title">In review</span>
+          <span class="lb-badge lb-badge--default lb-badge--small" data-lb-board-count>0</span>
+        </div>
+        <div class="lb-board__column-body">
+          <div class="lb-card lb-card--sm lb-card--interactive lb-board__card" data-lb-board-card tabindex="0">
+            <div class="lb-card__body">
+              <div class="lb-board__card-row"><span class="lb-board__card-title">Check the new icons</span></div>
+              <div class="lb-board__card-meta"><span class="lb-badge lb-badge--default lb-badge--small">design</span></div>
+            </div>
+            <div class="lb-card__footer lb-card__footer--spread"><span class="lb-avatar lb-avatar--small" role="img" aria-label="Sam Kim" data-lb-initials="SK"></span><span class="lb-board__card-due">Oct 6</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lb-board__column" data-lb-board-column="Shipped">
+        <div class="lb-board__column-header">
+          <span class="lb-board__column-title">Shipped</span>
+          <span class="lb-badge lb-badge--default lb-badge--small" data-lb-board-count>0</span>
+        </div>
+        <div class="lb-board__column-body">
+          <div class="lb-card lb-card--sm lb-card--interactive lb-board__card" data-lb-board-card tabindex="0">
+            <div class="lb-card__body">
+              <div class="lb-board__card-row"><span class="lb-board__card-title">Update the help pages</span></div>
+              <div class="lb-board__card-meta"><span class="lb-badge lb-badge--default lb-badge--small">docs</span></div>
+            </div>
+            <div class="lb-card__footer lb-card__footer--spread"><span class="lb-avatar lb-avatar--small" role="img" aria-label="Ana Diaz" data-lb-initials="AD"></span><span class="lb-board__card-due">Oct 1</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <p class="gallery-section__desc" style="margin-top: var(--lb-size-3x);">Last opened: <span id="open-log">none yet</span></p>
+
     <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Card anatomy — the property vocabulary</h2>
     <p class="gallery-section__desc">A board card is <strong>a title plus properties that render only when set</strong>. Every element below composes from existing pieces — cover (<code class="lb-code">.lb-card__media</code> + ratio variants), plain mono ID, priority badge, checklist progress (<code class="lb-code">.lb-progress-inline</code>), quiet icon+count stats, <code class="lb-code">.lb-avatar-group</code>, and <strong>due-date states</strong> (the one universally-shipped signal: <code class="lb-code">--overdue</code> danger · <code class="lb-code">--soon</code> warning · <code class="lb-code">--done</code> success — never red on completed cards — once work is done, a past due date is history, not a failure). The "In progress" column above also demos the <strong>advisory WIP limit</strong> (<code class="lb-code">data-lb-board-wip</code> — it communicates, never blocks; move a card in to see 3/2 flip to warning). Deliberate skips: watchers/votes, epic lozenges, inline editing, class-of-service card colors (labels carry that here), aging/time-in-status (needs data the DS doesn't own).</p>
     <div style="display: flex; flex-wrap: wrap; gap: var(--lb-size-4x); align-items: flex-start;">
@@ -226,6 +286,15 @@
       board.addEventListener('lb-board-move', (e) => {
         const t = (e.detail.card.querySelector('.lb-board__card-title') || {}).textContent || 'card';
         log.textContent = '"' + t + '" ' + (e.detail.from ? e.detail.from + ' → ' : '') + e.detail.to + ' @ ' + (e.detail.index + 1);
+      });
+    }
+    const ro = document.getElementById('readonly-board');
+    const openLog = document.getElementById('open-log');
+    if (ro && openLog) {
+      ro.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-lb-board-card]');
+        if (!card || e.target.closest('.lb-board__card-kebab')) return;
+        openLog.textContent = (card.querySelector('.lb-board__card-title') || {}).textContent || 'card';
       });
     }
   });
