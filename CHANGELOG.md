@@ -397,8 +397,11 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   lb-icon-btn--xs lb-dropdown-wrap__clear` with the DS `x` icon at 16px,
   the default text colour (was muted) and the icon button's hover and
   pressed colours. `aria-label="Clear"` and `tabindex="-1"` are
-  unchanged. The field's right padding grows from 56 to 60px so the
-  text never runs under the ✕. Bare markup keeps the old look.
+  unchanged. The button now sits right beside the 24px chevron box
+  (36px from the edge). It used to overlap the chevron box by 4px, so
+  its hover circle touched the chevron. The field's right padding grows
+  from 56 to 64px (`size-16x`) so the text stops 4px before the ✕. Bare
+  markup keeps the old look.
 
 ## [1.26.0] — 2026-12-06
 

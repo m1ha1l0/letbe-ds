@@ -2215,5 +2215,6 @@ end. "Check" = confirm the library already matches, no change expected.
     Icon Buttons, 16 icon in `fg/default` (was a 24 muted glyph in a
     24 box), 8 from the field's right edge.
   - Dropdown clearable: the clear is an xs ghost Icon Button with the 16
-    `x` icon in `fg/default` (was a 20 box with a text "×"), left of the
-    chevron. The field's right padding is 60 (was 56).
+    `x` icon in `fg/default` (was a 20 box with a text "×"). Its box
+    sits right beside the 24 chevron box with no gap or overlap (36 from
+    the field's right edge). The field's right padding is 64 (was 56).
