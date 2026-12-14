@@ -5,6 +5,18 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+## [1.28.0] — 2026-12-15
+
+Minor: block 3a of the consumer findings. 3 new tokens,
+`--lb-border-accent-muted` and its accent-2 and accent-3 twins, the soft
+outline for accent-tinted surfaces, with slot engine 1.2.0 so a custom
+accent gets a matching one. New: accent and info Badge tones, neutral
+and accent (tip) Banners, labels beside the collapsed icon rail,
+`data-lb-sort-first="desc"` on Table sort buttons, a read-only Board
+(`data-lb-board-readonly`) and a fixed Bar List scale (`data-lb-max`).
+Also documented: foot text on the rail. No renames, no removals, and
+every new behaviour is opt-in.
+
 - **New tokens: `--lb-border-accent-muted`, `--lb-border-accent-2-muted`
   and `--lb-border-accent-3-muted`.** The accent twin of the status
   `-muted` borders: a soft outline for accent-tinted surfaces, such as
