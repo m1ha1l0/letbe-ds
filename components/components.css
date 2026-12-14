@@ -10108,10 +10108,23 @@ img.lb-list__icon--round { object-fit: cover; }
 .lb-shell__item--user .lb-avatar { flex-shrink: 0; }
 
 /* Rail-content hooks: mark sidebar content [data-lb-shell-expanded-only]
-   to remove it on the icon rail (e.g. a conversation list), and provide a
-   [data-lb-shell-rail-only] group of icon shortcuts shown ONLY on the
-   rail. */
+   to remove it on the icon rail (a conversation list, or plain text in
+   __sidebar-foot such as a version or build date, which would wrap in
+   the narrow rail), and provide a [data-lb-shell-rail-only] group of
+   icon shortcuts shown ONLY on the rail. */
 .lb-shell [data-lb-shell-rail-only] { display: none; }
+
+/* Rail label (lb-shell.js): on the collapsed icon rail each item's label
+   shows in a Tooltip bubble beside the rail. One bubble per shell, fixed
+   to the viewport and, where the browser has the Popover API, in the top
+   layer, so the sidebar's overflow: hidden can't clip it. The script
+   sets top (the item's centre) and the rail edge; the resets undo the
+   popover defaults (inset, margin, border, overflow, which would clip the
+   arrow). The gap is the Tooltip's own (size-1-5x), so the arrow points
+   at the rail edge. */
+.lb-shell__rail-tip { position: fixed; inset: auto; margin: 0; border: 0; overflow: visible; }
+.lb-shell__rail-tip.lb-tooltip--right { margin-left: var(--lb-size-1-5x); }
+.lb-shell__rail-tip.lb-tooltip--left  { margin-right: var(--lb-size-1-5x); }
 
 /* Collapse is a desktop state (769px and up). Below that the sidebar is
    the phone drawer, which always shows the full sidebar: a sidebar left

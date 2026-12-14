@@ -2297,3 +2297,11 @@ library already matches. "Change" = the library must be updated.
     `border/info-muted`.
   Verify Light + Dark. The order on the demo page is Default, Accent,
   Success, Warning, Danger, Info.
+- **App Shell rail labels (slice 2).** Check: the collapsed icon rail
+  frame. Change only if the library documents rail states: add a hover
+  example where an item shows a Tooltip instance (right side, arrow
+  left) whose arrow touches the rail's right edge (6 gap from the rail
+  border to the bubble), vertically centred on the item, text = the
+  item's label. Check the foot: plain text in the sidebar foot (for
+  example a version line) is hidden on the rail and shown when expanded,
+  so a rail frame shows only the user avatar in the foot.

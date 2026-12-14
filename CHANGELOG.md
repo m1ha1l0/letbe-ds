@@ -27,6 +27,23 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   `fg/<tone>` text and `border/<tone>-muted` border, with the dot, icon
   and small size. Text on fill is 7.03:1 (accent) and 6.63:1 (info) in
   light, 8.5:1 and 8.78:1 in dark. (Job dashboard finding F14)
+- **New: labels on the collapsed icon rail.** With
+  `data-lb-shell-collapse="icon"` collapsed, every `.lb-shell__item`
+  (nav, rail shortcuts, foot and user items) shows its
+  `.lb-shell__item-label`, or its `aria-label`, in a tooltip beside the
+  rail. Mouse hover shows it after the tooltip delay
+  (`LB.interaction.tooltipDelay`, 300ms) and the next item at once while
+  one is showing. Keyboard focus shows it at once. Esc, a press, a scroll
+  or leaving the item hides it. It is the Tooltip's own bubble, placed in
+  the top layer so the sidebar can't clip it, and `aria-hidden` because
+  the label is already the item's accessible name. Not on the phone
+  drawer or with `--peek`, which both show the labels. (Job dashboard
+  finding F12)
+- **Documented: foot text on the rail.** Plain text in
+  `.lb-shell__sidebar-foot` (a version line, a build date) wrapped in the
+  narrow rail. The existing `data-lb-shell-expanded-only` hook removes it
+  on the rail and brings it back when the sidebar opens or peeks. The App
+  Shell demo and docs now show it. (Job dashboard finding F11)
 
 ## [1.27.0] — 2026-12-15
 

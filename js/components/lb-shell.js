@@ -27,6 +27,10 @@
  *     not its engine.)
  *   - Nested nav groups: [data-lb-shell-sub] disclosure buttons toggle
  *     their sibling .lb-shell__sub (one level, chevron rotates via CSS).
+ *   - Rail labels: on the collapsed icon rail each .lb-shell__item
+ *     shows its label in a tooltip beside the rail, on mouse hover
+ *     (after LB.interaction.tooltipDelay) and on keyboard focus (at
+ *     once). Desktop only, not with --peek (both show the labels).
  *   - Right panel (optional aside.lb-shell__panel): while the shell is
  *     64rem (1024px) wide or more it sits next to the content; under
  *     that it slides over the content from the right, closed until
@@ -189,6 +193,9 @@
         }
       }
 
+      // ── Rail labels (icon collapse only) ──
+      if (this._sidebar && this._collapseMode === 'icon') this._initRailTips();
+
       // ── Opt-in drag-resize ──
       if (this._sidebar && el.hasAttribute('data-lb-shell-resizable') && this._collapseMode !== 'none') {
         this._buildResizeHandle();
@@ -233,6 +240,7 @@
     isCollapsed() { return this.el.classList.contains('lb-shell--collapsed'); }
     setCollapsed(collapsed) {
       if (this._collapseMode === 'none') return;
+      this._hideRailTip();
       this.el.classList.toggle('lb-shell--collapsed', collapsed);
       this._toggles.forEach((b) => b.setAttribute('aria-expanded', String(!collapsed)));
       this._persist({ collapsed });
@@ -243,6 +251,7 @@
     // ── Mobile drawer (modal — same spec as the header drawer) ──
     openDrawer() {
       if (this._drawerOpen || !this._sidebar || this._mobileBar) return;
+      this._hideRailTip();
       if (this._panelOpen) this.closePanel();
       this._prevFocus = document.activeElement;
       this.el.classList.add('lb-shell--drawer-open');
@@ -429,8 +438,124 @@
       });
     }
 
+    // ── Rail labels ──
+    // The collapsed icon rail clips every label to screen-reader only, so
+    // a sighted user sees bare icons. Each .lb-shell__item (nav, rail-only
+    // shortcuts, foot and user items) shows its label in a tooltip beside
+    // the rail: mouse hover after LB.interaction.tooltipDelay, keyboard
+    // focus at once, the next item at once while one is showing. Esc, a
+    // press, a scroll or leaving the item hides it. One bubble per shell,
+    // in the top layer where the browser has the Popover API, so the
+    // sidebar's overflow: hidden can't clip it. aria-hidden: the item
+    // already carries the label as its accessible name. Off on the phone
+    // drawer and with --peek, where the labels show.
+    _initRailTips() {
+      const tip = document.createElement('div');
+      tip.className = 'lb-tooltip lb-shell__rail-tip';
+      tip.setAttribute('aria-hidden', 'true');
+      this._railPopover = typeof tip.showPopover === 'function';
+      if (this._railPopover) tip.setAttribute('popover', 'manual');
+      else tip.hidden = true;
+      this.el.appendChild(tip);
+      this._railTip = tip;
+      this._railItem = null;
+      this._railHiddenAt = 0;
+      const sb = this._sidebar;
+      const itemOf = (t) => {
+        const item = t instanceof Element ? t.closest('.lb-shell__item') : null;
+        return item && sb.contains(item) ? item : null;
+      };
+      sb.addEventListener('pointerover', (e) => {
+        if (e.pointerType === 'touch') return;
+        const item = itemOf(e.target);
+        if (!item || item === this._railItem || !this._railTipsOn()) return;
+        this._queueRailTip(item);
+      });
+      sb.addEventListener('pointerout', (e) => {
+        const item = itemOf(e.target);
+        if (item && !(e.relatedTarget instanceof Node && item.contains(e.relatedTarget))) this._hideRailTip();
+      });
+      sb.addEventListener('focusin', (e) => {
+        const item = itemOf(e.target);
+        if (item && this._railTipsOn() && item.matches(':focus-visible')) this._showRailTip(item);
+      });
+      sb.addEventListener('focusout', () => this._hideRailTip());
+      sb.addEventListener('pointerdown', () => this._hideRailTip());
+      sb.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && this._railItem) { e.stopPropagation(); this._hideRailTip(); }
+      });
+      sb.addEventListener('scroll', () => this._hideRailTip(), true);
+      this._onRailResize = () => this._hideRailTip();
+      window.addEventListener('resize', this._onRailResize);
+    }
+    _railTipsOn() {
+      return this.isCollapsed() && !this._isMobile() && !this.el.classList.contains('lb-shell--peek');
+    }
+    _railDelay() {
+      return (LB.interaction && LB.interaction.tooltipDelay) || 300;
+    }
+    _queueRailTip(item) {
+      clearTimeout(this._railTimer);
+      // Moving along the rail: the next label shows at once while one is
+      // up, or within one delay of the last one closing.
+      if (this._railItem || performance.now() - this._railHiddenAt < this._railDelay()) {
+        this._showRailTip(item);
+      } else {
+        this._railTimer = setTimeout(() => this._showRailTip(item), this._railDelay());
+      }
+    }
+    _showRailTip(item) {
+      clearTimeout(this._railTimer);
+      clearTimeout(this._railIdle);
+      const labelEl = item.querySelector('.lb-shell__item-label');
+      const text = ((labelEl && labelEl.textContent) || item.getAttribute('aria-label') || '').trim();
+      if (!text) { this._hideRailTip(); return; }
+      const t = this._railTip;
+      const onRight = this.el.classList.contains('lb-shell--right');
+      t.textContent = text;
+      t.classList.toggle('lb-tooltip--right', !onRight);
+      t.classList.toggle('lb-tooltip--left', onRight);
+      if (this._railPopover) { if (!t.matches(':popover-open')) t.showPopover(); }
+      else t.hidden = false;
+      // Beside the rail's outer edge (the CSS adds the gap), centred on
+      // the item.
+      const a = item.getBoundingClientRect();
+      const s = this._sidebar.getBoundingClientRect();
+      t.style.top = `${Math.round(a.top + a.height / 2)}px`;
+      if (onRight) {
+        t.style.left = 'auto';
+        t.style.right = `${Math.round(document.documentElement.clientWidth - s.left)}px`;
+      } else {
+        t.style.right = 'auto';
+        t.style.left = `${Math.round(s.right)}px`;
+      }
+      if (!t.classList.contains('lb-tooltip--open')) {
+        void t.offsetWidth; // lay out the closed state first, so it slides in
+        t.classList.add('lb-tooltip--open');
+      }
+      this._railItem = item;
+    }
+    _hideRailTip() {
+      clearTimeout(this._railTimer);
+      const t = this._railTip;
+      if (!t || !this._railItem) return;
+      this._railItem = null;
+      this._railHiddenAt = performance.now();
+      t.classList.remove('lb-tooltip--open');
+      // Leave the top layer once the fade-out ends (0 under reduced motion).
+      const ms = (parseFloat(getComputedStyle(t).transitionDuration) || 0) * 1000;
+      clearTimeout(this._railIdle);
+      this._railIdle = setTimeout(() => {
+        if (t.classList.contains('lb-tooltip--open')) return;
+        if (this._railPopover) { if (t.matches(':popover-open')) t.hidePopover(); }
+        else t.hidden = true;
+      }, ms);
+    }
+
     destroy() {
       document.removeEventListener('keydown', this._onKey);
+      if (this._onRailResize) window.removeEventListener('resize', this._onRailResize);
+      if (this._railTip) { clearTimeout(this._railTimer); clearTimeout(this._railIdle); this._railTip.remove(); }
       if (this._onResize) window.removeEventListener('resize', this._onResize);
       if (this._releaseTrap) this._releaseTrap();
       LB.unlockScroll(this);
