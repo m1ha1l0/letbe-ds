@@ -657,7 +657,7 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 
 /* ═══════════════════════════════════════════════════════════
    BADGE
-   Variants: default | success | warning | danger | neutral
+   Variants: default (neutral) | accent | success | warning | danger | info
    Sizes:    medium | small
    ═══════════════════════════════════════════════════════════ */
 
@@ -694,6 +694,13 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 .lb-badge--success  { background: var(--lb-bg-success-subtle); color: var(--lb-fg-success); border-color: var(--lb-border-success-muted); }
 .lb-badge--warning  { background: var(--lb-bg-warning-subtle); color: var(--lb-fg-warning); border-color: var(--lb-border-warning-muted); }
 .lb-badge--danger   { background: var(--lb-bg-danger-subtle);  color: var(--lb-fg-danger);  border-color: var(--lb-border-danger-muted); }
+/* Accent and info use the same soft-pill recipe. Accent marks a label
+   that should wear the brand without being a status (New, Featured, a
+   stage coloured like the product). Info is the informational status
+   (Scheduled, Beta, In review). Text on fill is audited at 4.5:1:
+   fg/accent on bg/accent-subtle and fg/info on bg/info-subtle. */
+.lb-badge--accent   { background: var(--lb-bg-accent-subtle);  color: var(--lb-fg-accent);  border-color: var(--lb-border-accent-muted); }
+.lb-badge--info     { background: var(--lb-bg-info-subtle);    color: var(--lb-fg-info);    border-color: var(--lb-border-info-muted); }
 .lb-badge__dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 /* Live/realtime pulse: add --pulse to the dot for
    "42 live visitors" indicators. Ambient loop deliberately exceeds the

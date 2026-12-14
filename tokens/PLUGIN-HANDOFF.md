@@ -2277,6 +2277,23 @@ Library work (after the plugin release):
   `border/accent-3-muted` exist in Light and Dark, aliased to
   `violet/300` and `violet/700`. Re-import presets if the library
   carries them.
-- **Badge:** nothing to bind yet. The accent Badge variant that uses
-  this border comes in a later block and will get its own entry.
+- **Badge:** the Accent variant that uses this border is item 56.
 - Verify Light + Dark.
+
+### 56. Block 3a additions (unreleased, next minor) — library check list — no plugin action
+
+Small additions from the job dashboard and Reasoning Trainer findings,
+built on existing tokens (the accent Badge uses item 55's new border).
+One entry per slice, added as each slice lands. "Check" = confirm the
+library already matches. "Change" = the library must be updated.
+
+- **Badge accent and info tones.** Change: add 2 variants to the Badge
+  component set, built exactly like Success, Warning and Danger (same
+  padding, radius, 1px border, 22 high at medium, dot and icon slots,
+  small size):
+  - Accent: fill `bg/accent-subtle`, text and icon `fg/accent`, border
+    `border/accent-muted` (item 55, needs the plugin release first).
+  - Info: fill `bg/info-subtle`, text and icon `fg/info`, border
+    `border/info-muted`.
+  Verify Light + Dark. The order on the demo page is Default, Accent,
+  Success, Warning, Danger, Info.

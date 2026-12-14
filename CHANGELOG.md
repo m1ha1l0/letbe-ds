@@ -19,6 +19,14 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   editor uses it for every accent slot, so a custom accent gets a
   matching outline. Factory violet gives the shipped 300 and 700. No
   other engine output changes.
+- **New: accent and info Badge tones.** `lb-badge--accent` is a label
+  that wears the brand colour without being a status (New, Featured, a
+  stage coloured like the product). `lb-badge--info` is the
+  informational status (Scheduled, Beta, In review). Both are the same
+  soft pill as success, warning and danger: `bg/<tone>-subtle` fill,
+  `fg/<tone>` text and `border/<tone>-muted` border, with the dot, icon
+  and small size. Text on fill is 7.03:1 (accent) and 6.63:1 (info) in
+  light, 8.5:1 and 8.78:1 in dark. (Job dashboard finding F14)
 
 ## [1.27.0] — 2026-12-15
 

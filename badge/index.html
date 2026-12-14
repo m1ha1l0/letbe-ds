@@ -18,7 +18,7 @@
 <main class="gallery-main">
   <section class="gallery-section" id="badge">
     <h1 class="gallery-section__title" style="font-size: var(--lb-t-heading-l-font-size); line-height: var(--lb-t-heading-l-line-height);">Badge</h1>
-    <p class="gallery-section__desc">Compact status label — and the read-only counterpart to Chip: no pointer affordances, no interaction. Four variants: default (brand), success, warning, danger. For neutral, non-status descriptors (category, role, region), use <code class="lb-code">--default</code>. Two sizes: medium (default, 16px icon slot) and small (12px icon slot). Use to label states (active, pending), counts, or categorize items. Optional leading dot via <code class="lb-code">.lb-badge__dot</code> (add <code class="lb-code">.lb-badge__dot--pulse</code> to make it pulse), or an icon via <code class="lb-code">.lb-badge__icon</code> for statuses like money flow.</p>
+    <p class="gallery-section__desc">Compact status label — and the read-only counterpart to Chip: no pointer affordances, no interaction. Six variants: default, accent, success, warning, danger, info. For neutral, non-status descriptors (category, role, region), use <code class="lb-code">--default</code>. Use <code class="lb-code">--accent</code> for a label that should wear the brand colour without being a status (New, Featured), and <code class="lb-code">--info</code> for an informational status (Scheduled, Beta, In review). Two sizes: medium (default, 16px icon slot) and small (12px icon slot). Use to label states (active, pending), counts, or categorize items. Optional leading dot via <code class="lb-code">.lb-badge__dot</code> (add <code class="lb-code">.lb-badge__dot--pulse</code> to make it pulse), or an icon via <code class="lb-code">.lb-badge__icon</code> for statuses like money flow.</p>
     <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>a11y (built in):</strong> a badge is a plain <code class="lb-code">&lt;span&gt;</code> whose status word is real text, so the meaning never rides on color alone; the optional <code class="lb-code">.lb-badge__icon</code> is <code class="lb-code">aria-hidden</code> reinforcement, not the signal itself. The ambient <code class="lb-code">.lb-badge__dot--pulse</code> animation is dropped entirely under <code class="lb-code">prefers-reduced-motion: reduce</code>.</p>
     <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> Pure CSS — a static <code class="lb-code">&lt;span class="lb-badge"&gt;</code> needs no init, dispatches no events and has no JS handle. The one live part is the icon slot: author it empty as <code class="lb-code">&lt;span class="lb-badge__icon" aria-hidden="true" data-lb-icon="…"&gt;&lt;/span&gt;</code> and the <code class="lb-code">LB.init()</code> sweep (self-runs on <code class="lb-code">DOMContentLoaded</code> once <code class="lb-code">js/lb.js</code> is on the page) fills in the SVG — text- and dot-only badges work with the stylesheets alone. For badges injected after boot, hydrate the new subtree with <code class="lb-code">LB.initIcons(root)</code>; it is idempotent and skips already-filled slots.</p>
 
@@ -28,22 +28,30 @@
     <div class="gallery-label">Medium (default) — bare <code class="lb-code">.lb-badge</code> is medium; <code class="lb-code">--medium</code> is optional</div>
     <div class="gallery-row">
       <span class="lb-badge lb-badge--default">Default</span>
+      <span class="lb-badge lb-badge--accent">Accent</span>
       <span class="lb-badge lb-badge--success"><span class="lb-badge__dot"></span>Active</span>
       <span class="lb-badge lb-badge--warning">Warning</span>
       <span class="lb-badge lb-badge--danger">Error</span>
+      <span class="lb-badge lb-badge--info">Info</span>
       <span class="lb-badge lb-badge--success"><span class="lb-badge__dot lb-badge__dot--pulse"></span>42 live</span>
     </div>
 
     <div class="gallery-label" style="margin-top: var(--lb-size-6x);">Small — <code class="lb-code">.lb-badge--small</code></div>
     <div class="gallery-row">
       <span class="lb-badge lb-badge--default lb-badge--small">Default</span>
+      <span class="lb-badge lb-badge--accent lb-badge--small">Accent</span>
       <span class="lb-badge lb-badge--success lb-badge--small"><span class="lb-badge__dot"></span>Active</span>
       <span class="lb-badge lb-badge--warning lb-badge--small">Warning</span>
       <span class="lb-badge lb-badge--danger lb-badge--small">Error</span>
+      <span class="lb-badge lb-badge--info lb-badge--small">Info</span>
     </div>
 
     <div class="gallery-label" style="margin-top: var(--lb-size-6x);">With icon — 16px (medium) / 12px (small)</div>
     <div class="gallery-row">
+      <span class="lb-badge lb-badge--accent">
+        <span class="lb-badge__icon" aria-hidden="true" data-lb-icon="sparkles"></span>
+        New
+      </span>
       <span class="lb-badge lb-badge--success">
         <span class="lb-badge__icon" aria-hidden="true" data-lb-icon="circle-check-filled"></span>
         Confirmed
@@ -56,6 +64,10 @@
         <span class="lb-badge__icon" aria-hidden="true" data-lb-icon="x-circle-filled"></span>
         Failed
       </span>
+      <span class="lb-badge lb-badge--info">
+        <span class="lb-badge__icon" aria-hidden="true" data-lb-icon="info"></span>
+        Scheduled
+      </span>
       <span class="lb-badge lb-badge--default">
         <span class="lb-badge__icon" aria-hidden="true" data-lb-icon="arrow-down-left"></span>
         Received
@@ -63,6 +75,10 @@
     </div>
 
     <div class="gallery-row" style="margin-top: var(--lb-size-3x);">
+      <span class="lb-badge lb-badge--small lb-badge--accent">
+        <span class="lb-badge__icon" aria-hidden="true" data-lb-icon="sparkles"></span>
+        New
+      </span>
       <span class="lb-badge lb-badge--small lb-badge--success">
         <span class="lb-badge__icon" aria-hidden="true" data-lb-icon="circle-check-filled"></span>
         Confirmed
@@ -74,6 +90,10 @@
       <span class="lb-badge lb-badge--small lb-badge--danger">
         <span class="lb-badge__icon" aria-hidden="true" data-lb-icon="x-circle-filled"></span>
         Failed
+      </span>
+      <span class="lb-badge lb-badge--small lb-badge--info">
+        <span class="lb-badge__icon" aria-hidden="true" data-lb-icon="info"></span>
+        Scheduled
       </span>
       <span class="lb-badge lb-badge--small lb-badge--default">
         <span class="lb-badge__icon" aria-hidden="true" data-lb-icon="arrow-down-left"></span>
