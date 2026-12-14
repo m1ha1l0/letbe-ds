@@ -410,6 +410,14 @@ Bug fixes from the Reasoning Trainer findings. No new tokens.
   25px past the left edge and the first letters of every line were cut
   off. They now carry `max-width: 100%`: 400px on wider screens, the
   full screen width on a phone. (Trainer finding 9)
+- **Bar chart draws no negative bars.** A grouped bar chart started
+  while hidden or before its box had a width fell back to an 80px view
+  box, where the gaps between the bars of a group took more room than
+  the group had. Every bar got a negative width and corner radius (for
+  example `width="-0.24"`), and the browser logged an error for each.
+  The bar width now stops at 0. Nothing changes on screen: the chart
+  redraws at its real width as soon as it has one. (Trainer findings 7
+  and 15)
 
 ## [1.26.0] — 2026-12-06
 

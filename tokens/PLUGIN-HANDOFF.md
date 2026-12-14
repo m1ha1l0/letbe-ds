@@ -2223,3 +2223,5 @@ end. "Check" = confirm the library already matches, no change expected.
   375 phone they fill the width. Check: the Sheet component stays 400
   wide, and any phone frame that shows a left or right sheet draws it
   full width (375), not 400 hanging off the left edge.
+- **Bar chart while hidden (bug fix after slice 10).** Code only: no
+  more negative bar widths in the console. No library check.

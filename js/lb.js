@@ -3064,7 +3064,12 @@ const LB = (() => {
       // sibling's width. For stacked: subtract from each non-last
       // segment's length so a thin slice of background shows through.
       const gap = _dataGap(this.el);
-      const subBar = (this.stacked
+      // Floor at 0: in a box narrower than the gaps (not laid out yet,
+      // or hidden, which falls back to the 80px view box) the gaps alone
+      // outgrow the group and the width went negative, which browsers
+      // reject with a console error per bar. The resize observer
+      // redraws at the real width.
+      const subBar = Math.max(0, this.stacked
         ? groupSize
         : (groupSize - gap * (seriesCount - 1)) / seriesCount);
 
