@@ -20,7 +20,7 @@
     <h1 class="gallery-section__title" style="font-size: var(--lb-t-heading-l-font-size); line-height: var(--lb-t-heading-l-line-height);">Bar List</h1>
     <p class="gallery-section__desc">Ranked horizontal bar list — top countries, top pages, top referrers. Each row shows a label with a proportional bar layer behind it and a value flush right — the bar fills the label column only, so it never sits under the number. Pure HTML/CSS; the only JS is a tiny init pass that computes each row's width as a percentage of the list's max value. Drop inside <a class="lb-link" href="../card/">Card</a> for a stand-alone widget, or pair with charts for richer breakdowns.</p>
     <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>a11y (built in):</strong> the list stays a real <code class="lb-code">ul</code>/<code class="lb-code">li</code> — the initialiser only adds classes and a <code class="lb-code">--bar-width</code> custom property, injects no roles or ARIA, and every value is literal text, so a screen reader reads label and number without help. The bar is a <code class="lb-code">::before</code> layer with <code class="lb-code">pointer-events: none</code> — decoration, never content. Flag labels pair an <code class="lb-code">alt=""</code> image with a visible code or name, and <code class="lb-code">--interactive</code> is hover styling only: put a real <code class="lb-code">&lt;a&gt;</code> or <code class="lb-code">&lt;button&gt;</code> in the label to make a row keyboard-reachable.</p>
-    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> Add <code class="lb-code">data-lb-bar-list</code> to a <code class="lb-code">&lt;ul&gt;</code>. Each <code class="lb-code">&lt;li data-lb-bar-list-row data-lb-value="N"&gt;</code> gets a <code class="lb-code">.lb-bar-list__label</code> and <code class="lb-code">.lb-bar-list__value</code>. Add <code class="lb-code">lb-bar-list--interactive</code> for hover state. Color via <code class="lb-code">style="--color: var(--lb-data-N)"</code>. For a fixed scale (percentages where 100 fills the row), set <code class="lb-code">style="--bar-width: 80%"</code> on a row: the initialiser keeps a width set inline and only computes the rows without one.</p>
+    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> Add <code class="lb-code">data-lb-bar-list</code> to a <code class="lb-code">&lt;ul&gt;</code>. Each <code class="lb-code">&lt;li data-lb-bar-list-row data-lb-value="N"&gt;</code> gets a <code class="lb-code">.lb-bar-list__label</code> and <code class="lb-code">.lb-bar-list__value</code>. Add <code class="lb-code">lb-bar-list--interactive</code> for hover state. Color via <code class="lb-code">style="--color: var(--lb-data-N)"</code>. For a fixed scale, such as percentages where 100 fills the row, add <code class="lb-code">data-lb-max="100"</code> to the list: each bar is its value out of that max, and a value past it fills the row. For a single row, set <code class="lb-code">style="--bar-width: 80%"</code> on it: the initialiser keeps a width set inline and only computes the rows without one.</p>
 
     <hr class="gallery-desc-divider">
 
@@ -65,6 +65,30 @@
         <li data-lb-bar-list-row data-lb-value="412"><span class="lb-bar-list__label">linkedin.com</span><span class="lb-bar-list__value">412</span></li>
         <li data-lb-bar-list-row data-lb-value="208"><span class="lb-bar-list__label">news.ycombinator.com</span><span class="lb-bar-list__value">208</span></li>
       </ul>
+    </div>
+
+    <!-- ────────────────── Fixed scale ────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Fixed scale — <code class="lb-code">data-lb-max</code></h2>
+    <p class="gallery-section__desc">By default the largest value fills the row, which suits a ranking. For percentages, such as completion or accuracy, add <code class="lb-code">data-lb-max="100"</code> to the list: each bar shows its value out of 100, so 92% fills 92% of the row. Any positive max works, for example <code class="lb-code">data-lb-max="5"</code> for ratings. A value past the max fills the row. Left: the default scale. Right: the same values with <code class="lb-code">data-lb-max="100"</code>.</p>
+    <div class="lb-grid" style="--min: 14rem;">
+      <div>
+        <div class="gallery-label">Default — largest value fills the row</div>
+      <ul data-lb-bar-list>
+        <li data-lb-bar-list-row data-lb-value="92"><span class="lb-bar-list__label">Onboarding</span><span class="lb-bar-list__value">92%</span></li>
+        <li data-lb-bar-list-row data-lb-value="76"><span class="lb-bar-list__label">Profile</span><span class="lb-bar-list__value">76%</span></li>
+        <li data-lb-bar-list-row data-lb-value="41"><span class="lb-bar-list__label">Billing</span><span class="lb-bar-list__value">41%</span></li>
+        <li data-lb-bar-list-row data-lb-value="18"><span class="lb-bar-list__label">Export</span><span class="lb-bar-list__value">18%</span></li>
+      </ul>
+      </div>
+      <div>
+        <div class="gallery-label">data-lb-max="100"</div>
+      <ul data-lb-bar-list data-lb-max="100">
+        <li data-lb-bar-list-row data-lb-value="92"><span class="lb-bar-list__label">Onboarding</span><span class="lb-bar-list__value">92%</span></li>
+        <li data-lb-bar-list-row data-lb-value="76"><span class="lb-bar-list__label">Profile</span><span class="lb-bar-list__value">76%</span></li>
+        <li data-lb-bar-list-row data-lb-value="41"><span class="lb-bar-list__label">Billing</span><span class="lb-bar-list__value">41%</span></li>
+        <li data-lb-bar-list-row data-lb-value="18"><span class="lb-bar-list__label">Export</span><span class="lb-bar-list__value">18%</span></li>
+      </ul>
+      </div>
     </div>
 
     <!-- ────────────────── Custom color ────────────────── -->

@@ -2327,3 +2327,8 @@ library already matches. "Change" = the library must be updated.
   be hidden today: add a boolean property "Show menu" (default on) that
   hides the kebab but keeps the row 32 tall. No new colours, no new
   states.
+- **Bar List fixed scale (slice 6).** Behaviour only. Nothing to change
+  in the library: bar widths are set per instance there. If the library
+  page shows a Bar List example with percentages, check that the bars
+  match their values (92% = 92% of the track), not scaled so the
+  largest fills the row.

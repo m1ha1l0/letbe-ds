@@ -71,6 +71,14 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   empty is hidden. The title row keeps the kebab's height, so read-only
   cards line up with editable ones. Toggle the attribute, then call
   `refresh()`. New demo on the Kanban page. (Job dashboard finding F6b)
+- **New: `data-lb-max` on Bar List.** By default the largest value
+  fills the row, which suits a ranking. `data-lb-max="100"` on the list
+  sets a fixed scale instead, so percentages read true: 92 fills 92% of
+  the row. Any positive max works (`data-lb-max="5"` for ratings), a
+  value past it fills the row, and a missing or invalid max keeps the
+  old scale. A row with its own inline `--bar-width` is still left
+  alone. New side-by-side demo on the Bar List page. (Reasoning Trainer
+  finding 10b)
 
 ## [1.27.0] — 2026-12-15
 

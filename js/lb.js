@@ -5364,9 +5364,12 @@ const LB = (() => {
   // Pure CSS layout, but a tiny initialiser computes proportional bar
   // widths from each row's data-lb-value. The largest value is 100%
   // (the bar fills the row); everything else scales relative to it.
-  // Consumers can opt out per row by setting --bar-width inline
-  // themselves (for example an absolute scale where 100% fills the
-  // row): the initialiser leaves those rows alone.
+  // data-lb-max on the list sets a fixed scale instead: with
+  // data-lb-max="100" a value of 100 fills the row and 40 fills 40%,
+  // for percentages such as accuracy or completion. Values past the
+  // max fill the row. Consumers can also opt out per row by setting
+  // --bar-width inline themselves: the initialiser leaves those rows
+  // alone.
 
   function initBarLists(root = document) {
     root.querySelectorAll('[data-lb-bar-list]').forEach((list) => {
@@ -5374,8 +5377,10 @@ const LB = (() => {
       list._lbBarListDone = true;
       list.classList.add('lb-bar-list');
       const rows = Array.from(list.querySelectorAll('[data-lb-bar-list-row]'));
+      const fixedMax = parseFloat(list.dataset.lbMax);
       let maxV = 0;
-      rows.forEach((row) => {
+      if (Number.isFinite(fixedMax) && fixedMax > 0) maxV = fixedMax;
+      else rows.forEach((row) => {
         const v = parseFloat(row.dataset.lbValue);
         if (Number.isFinite(v) && v > maxV) maxV = v;
       });
@@ -5383,7 +5388,7 @@ const LB = (() => {
         row.classList.add('lb-bar-list__row');
         if (row.style.getPropertyValue('--bar-width')) return;
         const v = parseFloat(row.dataset.lbValue);
-        const pct = (Number.isFinite(v) && maxV > 0) ? (v / maxV) * 100 : 0;
+        const pct = (Number.isFinite(v) && maxV > 0) ? Math.min(100, Math.max(0, (v / maxV) * 100)) : 0;
         row.style.setProperty('--bar-width', `${pct}%`);
       });
     });
