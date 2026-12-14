@@ -9519,7 +9519,10 @@ const LB = (() => {
   // indeterminate), and sortable headers. Auto-sort is opt-in
   // via data-lb-sort-auto on the <table>. Sort clicks always
   // dispatch `lb-table-sort` so callers can implement their own
-  // ordering (e.g. server-side).
+  // ordering (e.g. server-side). A column sorts ascending on the
+  // first click; data-lb-sort-first="desc" on the sort button (or
+  // its <th>) makes the first click descending, for numbers and
+  // dates where biggest or newest first is the useful order.
 
   class Table {
     constructor(el, options = {}) {
@@ -9645,9 +9648,15 @@ const LB = (() => {
       const key = btn.dataset.lbSort;
       const th = btn.closest('th');
       const current = th ? th.getAttribute('aria-sort') : 'none';
+      // Cycle: none -> first -> other -> none. First is ascending
+      // unless the column asks for descending.
+      const firstAttr = btn.getAttribute('data-lb-sort-first')
+        || (th && th.getAttribute('data-lb-sort-first'));
+      const first = firstAttr === 'desc' ? 'descending' : 'ascending';
+      const second = first === 'ascending' ? 'descending' : 'ascending';
       const next = !current || current === 'none'
-        ? 'ascending'
-        : current === 'ascending' ? 'descending' : 'none';
+        ? first
+        : current === first ? second : 'none';
 
       // Clear other columns' sort state
       this.sortButtons.forEach((other) => {

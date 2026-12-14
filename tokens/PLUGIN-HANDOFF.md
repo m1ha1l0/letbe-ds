@@ -2316,3 +2316,8 @@ library already matches. "Change" = the library must be updated.
     `fg/default`. Demo icon `lightbulb`: this pairing is the documented
     tip banner, so name the example "Tip" in the library.
   Verify Light + Dark.
+- **Table sort first direction (slice 4).** Behaviour only: no new
+  look, no new state. Nothing to change in the library. Check only that
+  the Table header cell keeps its 3 sort indicator states (none
+  `chevrons-up-down`, ascending `chevron-up`, descending
+  `chevron-down`).

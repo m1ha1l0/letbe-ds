@@ -53,6 +53,14 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   longer borrows success green. Notes on the page from the start need
   no `role`. Text stays `fg/default` (15.8:1 on neutral, 17.2:1 on
   accent in light). (Reasoning Trainer findings 2 and 16)
+- **New: `data-lb-sort-first="desc"` on Table sort buttons.** A
+  sortable column cycles ascending, descending, original order. With
+  `data-lb-sort-first="desc"` on the `[data-lb-sort]` button (or its
+  `<th>`) the first click sorts descending, then ascending, then back,
+  so number and date columns show the biggest or newest first. The
+  `lb-table-sort` event and the indicator icons follow the same order.
+  Columns without the attribute keep the ascending first click. The
+  Amount column in the Table demo uses it. (Job dashboard finding F7)
 
 ## [1.27.0] — 2026-12-15
 
