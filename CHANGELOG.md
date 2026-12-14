@@ -403,6 +403,14 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   from 56 to 64px (`size-16x`) so the text stops 4px before the ✕. Bare
   markup keeps the old look.
 
+Bug fixes from the Reasoning Trainer findings. No new tokens.
+
+- **Side sheets fit a phone.** `.lb-sheet--right` and `.lb-sheet--left`
+  were 400px wide with no limit, so on a 375px screen the sheet started
+  25px past the left edge and the first letters of every line were cut
+  off. They now carry `max-width: 100%`: 400px on wider screens, the
+  full screen width on a phone. (Trainer finding 9)
+
 ## [1.26.0] — 2026-12-06
 
 Minor: block 1 of the consumer findings. Long words wrap or end with "…"

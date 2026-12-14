@@ -2218,3 +2218,8 @@ end. "Check" = confirm the library already matches, no change expected.
     `x` icon in `fg/default` (was a 20 box with a text "×"). Its box
     sits right beside the 24 chevron box with no gap or overlap (36 from
     the field's right edge). The field's right padding is 64 (was 56).
+- **Side sheet on phones (bug fix after slice 10).** Code: left and
+  right sheets are 400 wide but never wider than the screen, so on a
+  375 phone they fill the width. Check: the Sheet component stays 400
+  wide, and any phone frame that shows a left or right sheet draws it
+  full width (375), not 400 hanging off the left edge.
