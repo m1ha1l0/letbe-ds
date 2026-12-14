@@ -5,6 +5,17 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+## [1.27.0] — 2026-12-15
+
+Minor: block 2 of the consumer findings. Every button inside a component
+is now a real Button or Icon Button, so hover, pressed, focus and
+disabled look the same everywhere. New: `.lb-icon-btn--xs`,
+`.lb-icon-btn--glyph-large`, toggle icon buttons with `aria-pressed`,
+toast `icon` and `lines` options, and a shell panel toggle and API. Also
+3 bug fixes from the Reasoning Trainer: side sheets fit a phone, bar
+charts drawn while hidden log no errors, and Bar List keeps widths the
+page set. Intentional visual changes. No new tokens and no renames.
+
 Block 2 of the consumer findings: every button inside a component is a
 real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
 `audits/button-reuse-2026-12-01.md`). No new tokens.
