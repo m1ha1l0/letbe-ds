@@ -5,6 +5,12 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+## [1.28.1] — 2026-12-15
+
+Patch: one theme editor fix. Themes saved before v1.28.0 now get the
+soft accent border from their own brand instead of the factory violet.
+No token, engine or component change.
+
 - **Fixed: older themes get the soft accent border from their own
   brand.** A theme exported, shared or saved in the browser before
   v1.28.0 has no `border/accent-muted` (nor its accent-2 and accent-3
