@@ -1489,8 +1489,61 @@
     return json;
   }
 
+  // Themes saved before v1.28.0 carry no border.accent(-2|-3)-muted.
+  // Merged over canonical they'd keep the factory violet outline under a
+  // custom brand. Derive each missing outline the way a live brand gets
+  // it: halfway between the theme's own accent line and wash, on the same
+  // ramp (engine computeAccentBorderMutedStep). A filled slot 2 or 3 uses
+  // its own line and wash, a dormant one mirrors accent. Raw hex, mixed
+  // ramps, or an accent the theme never touched keep the canonical value.
+  // Runs on every import and once on a restored baseline. Idempotent: a
+  // theme that has the key is left alone.
+  const _STEP_REF_RE = /^\{([A-Za-z0-9_-]+)\.(\d+)\}$/;
+  function _backfillAccentMuted(json) {
+    try {
+      const sem = json && typeof json === 'object' && json.semantic;
+      if (!sem) return json;
+      const fill = { 2: _slotFillState(json, 2), 3: _slotFillState(json, 3) };
+      for (const mode of ['light', 'dark']) {
+        const t = sem[mode];
+        if (!t) continue;
+        const own = (axis, key) => t[axis] && t[axis][key];
+        const eff = (axis, key) => {
+          const n = own(axis, key) || (canonical && canonical.semantic && canonical.semantic[mode]
+            && canonical.semantic[mode][axis] && canonical.semantic[mode][axis][key]);
+          return n && typeof n.$value === 'string' ? n.$value : '';
+        };
+        const derive = (fam, label) => {
+          if (own('border', fam + '-muted')) return;
+          if (!own('border', fam) && !own('bg', fam + '-subtle')) return;
+          const line = _STEP_REF_RE.exec(eff('border', fam));
+          const wash = _STEP_REF_RE.exec(eff('bg', fam + '-subtle'));
+          if (!line || !wash || line[1] !== wash[1]) return;
+          const ls = Number(line[2]), ws = Number(wash[2]);
+          if (!STEPS.includes(ls) || !STEPS.includes(ws)) return;
+          const step = computeAccentBorderMutedStep(ls, ws);
+          if (step == null) return;
+          if (!t.border) t.border = {};
+          t.border[fam + '-muted'] = leaf(`{${line[1]}.${step}}`, 'color',
+            `${label} soft outline, derived on import from the theme's line and wash (${mode}).`);
+        };
+        derive('accent', 'Accent');
+        for (const slotN of [2, 3]) {
+          const fam = 'accent-' + slotN;
+          if (fill[slotN] === 'filled') { derive(fam, 'Slot ' + slotN); continue; }
+          const src = own('border', 'accent-muted');
+          if (src && !own('border', fam + '-muted')) {
+            t.border[fam + '-muted'] = { ...src,
+              $description: `Dormant slot ${slotN} mirrors accent (import-normalized).` };
+          }
+        }
+      }
+    } catch { /* malformed theme → leave as-is */ }
+    return json;
+  }
+
   function importJson(json) {
-    state.baseline = _normalizeDormantSlots(json);
+    state.baseline = _normalizeDormantSlots(_backfillAccentMuted(json));
     state.overrides = freshOverrides();
     persist();
     loadBaselineFonts(json);
@@ -2821,6 +2874,13 @@ ${HELP_CONTENT}
     } catch (err) {
       console.error('Theme editor: could not load canonical tokens —', err);
       return;
+    }
+
+    // A baseline saved in this browser before v1.28.0 lacks the soft
+    // accent outlines. Back-fill once canonical is known, then keep it.
+    if (state.baseline) {
+      state.baseline = _backfillAccentMuted(state.baseline);
+      persist();
     }
 
     _consumeThemeLink();

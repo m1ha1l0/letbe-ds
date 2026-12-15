@@ -2279,6 +2279,8 @@ Plugin work (do this first):
   mirrors accent. Anything else (raw hex, mixed ramps) keeps the
   canonical value. Check: a teal theme exported without the 3 keys
   imports as `{brand.400}` light and `{brand.600}` dark, not violet.
+  The theme editor does this since v1.28.1: `_backfillAccentMuted()` in
+  `js/theme-editor.js` is the reference.
 - **Expected `border.accent-muted` steps (light / dark):** factory 300 /
   700, Mono 400/500, Neon 400/500, Candy 400/600, Terra 400/600, Ocean
   400/500, Editorial 400/500, Ink 500/500.

@@ -5,6 +5,19 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+- **Fixed: older themes get the soft accent border from their own
+  brand.** A theme exported, shared or saved in the browser before
+  v1.28.0 has no `border/accent-muted` (nor its accent-2 and accent-3
+  twins). Merged over the factory tokens, a custom-brand theme kept the
+  factory violet outline, so an accent badge or tip banner showed a
+  violet border on, say, a teal theme. The theme editor now derives each
+  missing outline on import, from a share link, and from a theme saved
+  in the browser: halfway between the theme's own accent line and wash,
+  the same rule as a live brand. A filled accent-2 or accent-3 slot uses
+  its own colours, a dormant one follows accent. A theme that already
+  has the tokens is left alone, and raw hex or mixed ramps keep the
+  factory value. No token or engine change.
+
 ## [1.28.0] — 2026-12-15
 
 Minor: block 3a of the consumer findings. 3 new tokens,
