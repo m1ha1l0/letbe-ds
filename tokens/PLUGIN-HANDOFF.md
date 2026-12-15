@@ -1755,7 +1755,7 @@ Library work (after the plugin release):
 - The sliding underline is code-only; nothing to build.
 - Verify Light + Dark.
 
-### 52. Compact phone video player, video scrubber and scrims, 5 icons (v1.25.0) — library relay — no plugin action, no new tokens
+### 52. Compact phone video player, video scrubber and scrims, 5 icons (v1.25.0) ✅ DONE in library 2026-12-15, published 2026-12-16 (library v1.28) — no plugin action, no new tokens
 
 Released in letbe-ds v1.25.0 (2026-11-25), live on
 letbe.design/media-player. Every value below is an existing token.
@@ -1822,7 +1822,7 @@ moving above the controls, forced colours, the crowded-row steps
 (`--tight-1/2/3`, `--top-tight`, `--no-disc`), the iPhone fullscreen
 fallback and the round hover on video menu buttons.
 
-### 53. Block 1 bug fixes (v1.26.0) — library check list — no plugin action, no new tokens
+### 53. Block 1 bug fixes (v1.26.0) ✅ DONE in library 2026-12-15, published 2026-12-16 (library v1.28) — no plugin action, no new tokens
 
 Fixes from the combined findings plan (blocks 1–7, agreed 2026-12-04).
 Every fix reuses existing tokens. One entry per component, added as each
@@ -1959,7 +1959,7 @@ end. "Check" = confirm the library already matches, no change expected.
   warning when a page still uses `.lb-textarea`. Nothing to check in
   the library.
 
-### 54. Block 2 button rebuild (v1.27.0) — library check list — no plugin action, no new tokens
+### 54. Block 2 button rebuild (v1.27.0) ✅ DONE in library 2026-12-15, published 2026-12-16 (library v1.28) — no plugin action, no new tokens
 
 Every button-like part inside a component becomes a real button or
 icon button instance (mihailo.net finding 82, report in
@@ -2228,7 +2228,7 @@ end. "Check" = confirm the library already matches, no change expected.
 - **Bar List with set widths (bug fix after slice 10).** Code only: a
   row's bar width set by the page is kept. No library check.
 
-### 55. Muted accent borders, 3 new tokens, slot engine 1.2.0 (v1.28.0, tagged 2026-12-15) — plugin action + library relay
+### 55. Muted accent borders, 3 new tokens, slot engine 1.2.0 (v1.28.0, tagged 2026-12-15) ✅ PLUGIN DONE in v1.0.6, live 2026-12-16 (05b41de engine 1.2.0 + presets, c512c73 older JSON on import) ✅ DONE in library, published 2026-12-16 (library v1.28)
 
 Owner approved 2026-12-15 (job dashboard finding F14: an accent badge
 built like the status badges needs a soft accent border). Three new L2
@@ -2296,7 +2296,7 @@ Library work (after the plugin release):
 - **Badge:** the Accent variant that uses this border is item 56.
 - Verify Light + Dark.
 
-### 56. Block 3a additions (v1.28.0, tagged 2026-12-15) — library check list — no plugin action
+### 56. Block 3a additions (v1.28.0, tagged 2026-12-15) ✅ DONE in library 2026-12-15, published 2026-12-16 (library v1.28) — no plugin action
 
 Small additions from the job dashboard and Reasoning Trainer findings,
 built on existing tokens (the accent Badge uses item 55's new border).
