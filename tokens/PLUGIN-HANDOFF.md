@@ -2228,7 +2228,7 @@ end. "Check" = confirm the library already matches, no change expected.
 - **Bar List with set widths (bug fix after slice 10).** Code only: a
   row's bar width set by the page is kept. No library check.
 
-### 55. Muted accent borders, 3 new tokens, slot engine 1.2.0 (unreleased, next minor) — plugin action + library relay
+### 55. Muted accent borders, 3 new tokens, slot engine 1.2.0 (v1.28.0, tagged 2026-12-15) — plugin action + library relay
 
 Owner approved 2026-12-15 (job dashboard finding F14: an accent badge
 built like the status badges needs a soft accent border). Three new L2
@@ -2265,6 +2265,20 @@ Plugin work (do this first):
   2 and 3. Mirror that in the plugin's slot fill. Dormant slots copy
   accent as before (the `accent(-[a-z]+)*` family copy already picks up
   `accent-muted`).
+- **Export.** The plugin's JSON export carries all 3 tokens in light
+  and dark, so a plugin export and a theme editor export of the same
+  theme match key for key.
+- **Older JSON on import.** A JSON made before these tokens existed
+  (plugin v1.0.5 and earlier exports, older theme links) has no
+  `border.accent(-2|-3)-muted`. Do not leave the factory violet there
+  under a custom brand. Derive it: for each mode, if
+  `border.accent-muted` is missing and `border.accent` and
+  `bg.accent-subtle` point at steps of the same ramp, set it to
+  `computeAccentBorderMutedStep(lineStep, washStep)` on that ramp. Same
+  for a filled slot 2 or 3 with its own line and wash. A dormant slot
+  mirrors accent. Anything else (raw hex, mixed ramps) keeps the
+  canonical value. Check: a teal theme exported without the 3 keys
+  imports as `{brand.400}` light and `{brand.600}` dark, not violet.
 - **Expected `border.accent-muted` steps (light / dark):** factory 300 /
   700, Mono 400/500, Neon 400/500, Candy 400/600, Terra 400/600, Ocean
   400/500, Editorial 400/500, Ink 500/500.
@@ -2280,7 +2294,7 @@ Library work (after the plugin release):
 - **Badge:** the Accent variant that uses this border is item 56.
 - Verify Light + Dark.
 
-### 56. Block 3a additions (unreleased, next minor) — library check list — no plugin action
+### 56. Block 3a additions (v1.28.0, tagged 2026-12-15) — library check list — no plugin action
 
 Small additions from the job dashboard and Reasoning Trainer findings,
 built on existing tokens (the accent Badge uses item 55's new border).
