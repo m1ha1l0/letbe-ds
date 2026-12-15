@@ -2928,6 +2928,71 @@ const LB = (() => {
     if (Math.abs(v) >= 1000)    return (v / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
     return String(v);
   }
+  // A number from a chart config value, or null for "not set". Accepts
+  // numbers and numeric strings; null, '', booleans and NaN are not set.
+  function _chartNum(v) {
+    if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+  // Value axis for Bar and Line charts whose config sets `min`, `max` or
+  // `integer`. Returns { lo, hi, ticks } (lo/hi = the axis ends).
+  //   - The axis runs from min (default 0) to max (default: the largest
+  //     value). A value past either end widens the axis so no mark is
+  //     cut off; a widened or unset top rounds up to the next tick.
+  //   - integer: ticks on whole numbers only (step at least 1).
+  //   - Both ends set: prefer a round step (1, 2, 5 x 10^n) that divides
+  //     the range, so ticks land on both ends. 1 to 10 shows every whole
+  //     number, 0 to 100 steps by 20. No such step: round steps from min.
+  // Charts without these keys keep niceTicks(0, max), unchanged.
+  function _axisScale(dataMin, dataMax, opts) {
+    let lo = opts.min != null ? opts.min : 0;
+    let hi = opts.max != null ? opts.max : dataMax;
+    let loFixed = true;
+    let hiFixed = opts.max != null;
+    if (dataMin < lo) { lo = dataMin; loFixed = false; }
+    if (dataMax > hi) { hi = dataMax; hiFixed = false; }
+    if (!(hi > lo)) { hi = lo + 1; hiFixed = false; }
+    const range = hi - lo;
+    const base = _niceStep(range, 5);
+    let step = opts.integer ? Math.max(1, Math.round(base)) : base;
+    if (loFixed && hiFixed) {
+      const e0 = Math.floor(Math.log10(base));
+      let best = null, bestDist = Infinity;
+      for (let e = e0 - 1; e <= e0 + 1; e++) {
+        for (const m of [1, 2, 5]) {
+          const st = parseFloat((m * Math.pow(10, e)).toPrecision(12));
+          if (opts.integer && (st < 1 || !Number.isInteger(st))) continue;
+          const n = range / st;
+          if (Math.abs(n - Math.round(n)) > 1e-9 || n < 2 || n > 10) continue;
+          if (Math.abs(n - 5) < bestDist) { best = st; bestDist = Math.abs(n - 5); }
+        }
+      }
+      if (best) step = best;
+    }
+    if (!loFixed) lo = Math.floor(lo / step) * step;
+    // Whole-number ticks start at the first whole number on the axis.
+    const start = opts.integer && !Number.isInteger(lo) ? Math.ceil(lo) : lo;
+    const eps = step * 1e-9;
+    const ticks = [];
+    for (let k = 0; k < 1000; k++) {
+      const v = parseFloat((start + k * step).toPrecision(12));
+      if (hiFixed && v > hi + eps) break;
+      ticks.push(v);
+      if (!hiFixed && v >= hi - eps) break;
+    }
+    if (!hiFixed) hi = ticks[ticks.length - 1];
+    return { lo, hi, ticks };
+  }
+  // Keep every k-th tick so labels stay at least minGap px apart on an
+  // axis `length` px long (a 1 to 10 axis on a short chart). Used only
+  // with _axisScale; the default axis has 5 to 7 ticks.
+  function _thinTicks(ticks, lo, hi, length, minGap) {
+    if (ticks.length < 3 || !(hi > lo)) return ticks;
+    const gap = (length * (ticks[1] - ticks[0])) / (hi - lo);
+    const k = gap > 0 && gap < minGap ? Math.ceil(minGap / gap) : 1;
+    return k > 1 ? ticks.filter((_, i) => i % k === 0) : ticks;
+  }
   function _ensureChartTooltip(host) {
     let tip = host.querySelector(':scope > .lb-chart-tooltip');
     if (!tip) {
@@ -2957,7 +3022,11 @@ const LB = (() => {
   //   orientation: "vertical" | "horizontal"
   //   stacked: bool
   //   colors:  ["..."]                     // optional per-series colors
+  //   max:     number                      // fixed top of the value axis
+  //   integer: bool                        // whole-number ticks only
   // }
+  // Bars always start at 0, so there is no `min`. A value past `max`
+  // widens the axis. Without max/integer the axis is niceTicks(0, max).
 
   class BarChart {
     constructor(el) {
@@ -2969,6 +3038,9 @@ const LB = (() => {
       this.stacked = !!cfg.stacked;
       this.colors = Array.isArray(cfg.colors) ? cfg.colors : null;
       this.legend = cfg.legend !== false; // shown by default if multi-series
+      this.max = null;
+      this.integer = false;
+      this._readAxis(cfg);
       this.el.classList.add('lb-bar-chart');
       this._tooltip = _ensureChartTooltip(this.el);
       // Build a stable SVG element once; subsequent re-renders update
@@ -3026,9 +3098,15 @@ const LB = (() => {
       const innerH = H - pad.top - pad.bottom;
 
       const isHorz = this.orientation === 'horizontal';
-      const valueExtent = this._valueExtent();
-      const ticks = niceTicks(0, valueExtent, 5);
-      const valueMax = ticks[ticks.length - 1];
+      let ticks, valueMax;
+      if (this.max != null || this.integer) {
+        const sc = _axisScale(0, this._valueExtent(0), { max: this.max, integer: this.integer });
+        valueMax = sc.hi;
+        ticks = _thinTicks(sc.ticks, 0, valueMax, isHorz ? innerW : innerH, isHorz ? 40 : 18);
+      } else {
+        ticks = niceTicks(0, this._valueExtent(), 5);
+        valueMax = ticks[ticks.length - 1];
+      }
 
       const parts = [];
       // Grid lines for the value axis
@@ -3132,7 +3210,9 @@ const LB = (() => {
       this._wireTooltip();
     }
 
-    _valueExtent() {
+    // floor: the smallest extent returned. The default axis uses 1; the
+    // max/integer axis passes 0 so a fixed max below 1 is not widened.
+    _valueExtent(floor = 1) {
       if (this.stacked) {
         // Maximum of per-category sums.
         let max = 0;
@@ -3142,12 +3222,23 @@ const LB = (() => {
           this.series.forEach((s) => { sum += s.data?.[i] ?? 0; });
           if (sum > max) max = sum;
         }
-        return Math.max(max, 1);
+        return Math.max(max, floor);
       }
       // Grouped — max single value across all series.
       let max = 0;
       this.series.forEach((s) => (s.data || []).forEach((v) => { if (v > max) max = v; }));
-      return Math.max(max, 1);
+      return Math.max(max, floor);
+    }
+
+    // `max` (positive number, else ignored) and `integer` (true only).
+    // Keys absent from cfg keep their current value, so setData() can
+    // change one without resetting the other.
+    _readAxis(cfg) {
+      if ('max' in cfg) {
+        const m = _chartNum(cfg.max);
+        this.max = m != null && m > 0 ? m : null;
+      }
+      if ('integer' in cfg) this.integer = cfg.integer === true;
     }
 
     _wireTooltip() {
@@ -3201,6 +3292,7 @@ const LB = (() => {
       if (cfg.colors !== undefined) this.colors = cfg.colors;
       if (cfg.stacked !== undefined) this.stacked = !!cfg.stacked;
       if (cfg.orientation) this.orientation = cfg.orientation === 'horizontal' ? 'horizontal' : 'vertical';
+      this._readAxis(cfg);
       this._renderLegend();
       this._renderContents();
     }
@@ -3210,6 +3302,9 @@ const LB = (() => {
   // Single or multi-series. Lines drawn as SVG paths; area variant
   // closes each line back to baseline at low opacity. Reuses niceTicks
   // for axis ticks and the shared chart tooltip pattern.
+  // Axis keys (optional): `min` and `max` set the y range (a value past
+  // either end widens it), `integer: true` keeps ticks on whole numbers.
+  // A min/max pair with max <= min is ignored. See _axisScale().
 
   class LineChart {
     constructor(el) {
@@ -3220,6 +3315,10 @@ const LB = (() => {
       this.area = !!cfg.area;
       this.colors = Array.isArray(cfg.colors) ? cfg.colors : null;
       this.legend = cfg.legend !== false;
+      this.min = null;
+      this.max = null;
+      this.integer = false;
+      this._readAxis(cfg);
       this.el.classList.add('lb-line-chart');
       this._tooltip = _ensureChartTooltip(this.el);
       this._svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -3269,13 +3368,29 @@ const LB = (() => {
       const innerW = W - pad.left - pad.right;
       const innerH = H - pad.top - pad.bottom;
 
-      const valueMax = this._valueExtent();
-      const ticks = niceTicks(0, valueMax, 5);
-      const tickMax = ticks[ticks.length - 1];
+      let ticks, axisLo = 0, axisHi;
+      const bad = this.min != null && this.max != null && this.max <= this.min;
+      const axMin = bad ? null : this.min;
+      const axMax = bad ? null : this.max;
+      if (axMin != null || axMax != null || this.integer) {
+        const vals = [];
+        this.series.forEach((s) => (s.data || []).forEach((v) => {
+          if (typeof v === 'number' && Number.isFinite(v)) vals.push(v);
+        }));
+        const dMin = vals.length ? Math.min(...vals) : (axMin != null ? axMin : 0);
+        const dMax = vals.length ? Math.max(...vals) : dMin;
+        const sc = _axisScale(dMin, dMax, { min: axMin, max: axMax, integer: this.integer });
+        axisLo = sc.lo;
+        axisHi = sc.hi;
+        ticks = _thinTicks(sc.ticks, axisLo, axisHi, innerH, 18);
+      } else {
+        ticks = niceTicks(0, this._valueExtent(), 5);
+        axisHi = ticks[ticks.length - 1];
+      }
       const n = this.x.length;
 
       const xAt = (i) => n <= 1 ? pad.left + innerW / 2 : pad.left + (i / (n - 1)) * innerW;
-      const yAt = (v) => pad.top + innerH - (v / tickMax) * innerH;
+      const yAt = (v) => pad.top + innerH - ((v - axisLo) / (axisHi - axisLo)) * innerH;
 
       const parts = [];
 
@@ -3307,7 +3422,7 @@ const LB = (() => {
       // charts — same accessibility win as gaps in bar charts.
       const allPoints = this.series.map((s) => {
         const data = s.data || [];
-        return data.map((v, i) => ({ x: xAt(i), y: yAt(v ?? 0), v }));
+        return data.map((v, i) => ({ x: xAt(i), y: yAt(v ?? axisLo), v }));
       });
       // Pass 1 — areas
       this.series.forEach((s, si) => {
@@ -3355,6 +3470,14 @@ const LB = (() => {
       let max = 0;
       this.series.forEach((s) => (s.data || []).forEach((v) => { if (v > max) max = v; }));
       return Math.max(max, 1);
+    }
+
+    // `min`/`max` (numbers, else not set) and `integer` (true only). Keys
+    // absent from cfg keep their current value for setData().
+    _readAxis(cfg) {
+      if ('min' in cfg) this.min = _chartNum(cfg.min);
+      if ('max' in cfg) this.max = _chartNum(cfg.max);
+      if ('integer' in cfg) this.integer = cfg.integer === true;
     }
 
     _wireTooltip() {
@@ -3418,6 +3541,7 @@ const LB = (() => {
       if (cfg.series) this.series = cfg.series;
       if (cfg.colors !== undefined) this.colors = cfg.colors;
       if (cfg.area !== undefined) this.area = !!cfg.area;
+      this._readAxis(cfg);
       this._renderLegend();
       this._renderContents();
     }

@@ -111,7 +111,7 @@
     "bar-chart": {
       "name": "Bar Chart",
       "description": "Categorical bar chart — vertical (default) or horizontal, single or multi-series, grouped or stacked. Hand-rolled SVG. Computes nice round-number axis ticks (port of d3-array's algorithm in ~30 lines, no dep). Hover tooltip on each bar via the shared chart tooltip pattern. Auto-renders a legend for multi-series. Color picks `--lb-data-1..8` by default.",
-      "usage": "`<div data-lb-bar-chart><script type=\"application/json\">{ \"x\": [\"Jan\",\"Feb\",…], \"series\": [{ \"name\": \"Revenue\", \"data\": [120,140,…] }] }</script></div>`. Config keys: `x` (categories), `series` (array of `{ name, data }`), `orientation` (\"vertical\" | \"horizontal\"), `stacked` (bool), `colors` (override per-series colors), `legend` (bool, default true for multi-series). Programmatic: `el._lbBarChart.setData({ … })`."
+      "usage": "`<div data-lb-bar-chart><script type=\"application/json\">{ \"x\": [\"Jan\",\"Feb\",…], \"series\": [{ \"name\": \"Revenue\", \"data\": [120,140,…] }] }</script></div>`. Config keys: `x` (categories), `series` (array of `{ name, data }`), `orientation` (\"vertical\" | \"horizontal\"), `stacked` (bool), `colors` (override per-series colors), `legend` (bool, default true for multi-series), `max` (fixed top of the value axis, a value past it widens the axis; bars always start at 0), `integer` (bool, whole-number ticks only). Programmatic: `el._lbBarChart.setData({ … })`."
     },
     "bar-list": {
       "name": "Bar List",
@@ -264,7 +264,7 @@
     "line-chart": {
       "name": "Line Chart",
       "description": "Time-series chart — single or multi-series, line or area fill. Hand-rolled SVG. Reuses the same niceTicks helper as Bar Chart for round-number axis ticks. Per-point dot markers act as hover targets driving a unified multi-series tooltip (all series at the hovered x position). Per-series `\"dashed\": true` renders the comparison-overlay idiom (dashed stroke for a de-emphasized previous-period series; pair with a muted color). Auto-renders a legend for multi-series. Color picks `--lb-data-1..8` by default.",
-      "usage": "`<div data-lb-line-chart><script type=\"application/json\">{ \"x\": [\"Jan\",\"Feb\",…], \"series\": [{ \"name\": \"Revenue\", \"data\": [120,140,…] }] }</script></div>`. Config keys: `x` (categories or time labels), `series`, `area` (bool — adds a low-opacity fill below each line), `colors`, `legend`. Programmatic: `el._lbLineChart.setData({ … })`."
+      "usage": "`<div data-lb-line-chart><script type=\"application/json\">{ \"x\": [\"Jan\",\"Feb\",…], \"series\": [{ \"name\": \"Revenue\", \"data\": [120,140,…] }] }</script></div>`. Config keys: `x` (categories or time labels), `series`, `area` (bool — adds a low-opacity fill below each line), `colors`, `legend`, `min` and `max` (the y range; ticks land on both ends when a round step allows, a value past either end widens the axis), `integer` (bool, whole-number ticks only). Programmatic: `el._lbLineChart.setData({ … })`."
     },
     "library": {
       "name": "Library view",

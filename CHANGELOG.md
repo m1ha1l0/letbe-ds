@@ -5,6 +5,20 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+- **New: chart axis options `min`, `max` and `integer`.** Line Chart:
+  `"min"` and `"max"` set the y range, so a rating from 1 to 10 no
+  longer starts at 0. Ticks land on both ends when a round step allows
+  (1 to 10 shows every whole number, 0 to 100 steps by 20). Bar Chart:
+  `"max"` fixes the top of the value axis (`"max": 100` for
+  percentages). Bars always start at 0, so there is no `min` on bars.
+  Both charts: `"integer": true` keeps ticks on whole numbers, so counts
+  from 0 to 3 show 0, 1, 2, 3 instead of 0.5 steps. A value past either
+  end widens the axis, so no mark is cut off, and on a short chart every
+  other label (or fewer) is dropped so they never crowd. `setData()`
+  takes the same keys. Charts without them render exactly as before.
+  New demos on the Line Chart and Bar Chart pages. (Reasoning Trainer
+  finding 5, job dashboard Sent chart)
+
 ## [1.28.1] — 2026-12-15
 
 Patch: one theme editor fix. Themes saved before v1.28.0 now get the

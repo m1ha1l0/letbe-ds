@@ -20,7 +20,7 @@
     <h1 class="gallery-section__title" style="font-size: var(--lb-t-heading-l-font-size); line-height: var(--lb-t-heading-l-line-height);">Line Chart</h1>
     <p class="gallery-section__desc">Time-series chart — single or multi-series, line or area fill. Hand-rolled SVG. Round-number axis ticks (shared with Bar Chart), per-point hover dots, unified multi-series tooltip showing all series at the hovered x position. Auto legend for multi-series.</p>
     <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>a11y (built in):</strong> each chart's <code class="lb-code">&lt;svg&gt;</code> is <code class="lb-code">role="img"</code> carrying a generated <code class="lb-code">aria-label</code> summary ("Line chart over N points — series names"), rewritten on every render and on every <code class="lb-code">ResizeObserver</code> pass. Hover targets are transparent 24px circles (<code class="lb-code">--lb-size-6x</code>, the WCAG 2.5.8 minimum) sitting under the 8px visible dot, which is <code class="lb-code">pointer-events: none</code> so events fall through. A comparison series is distinguished by a dash pattern (<code class="lb-code">"dashed": true</code>), not colour alone; the tooltip itself is pointer-only, so the <code class="lb-code">aria-label</code> summary is the assistive-tech route to the data.</p>
-    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> <code class="lb-code">&lt;div data-lb-line-chart&gt;</code> with a JSON config in <code class="lb-code">&lt;script type="application/json"&gt;</code>. Keys: <code class="lb-code">x</code>, <code class="lb-code">series</code>, <code class="lb-code">area</code> (bool), <code class="lb-code">colors</code>, <code class="lb-code">legend</code>.</p>
+    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> <code class="lb-code">&lt;div data-lb-line-chart&gt;</code> with a JSON config in <code class="lb-code">&lt;script type="application/json"&gt;</code>. Keys: <code class="lb-code">x</code>, <code class="lb-code">series</code>, <code class="lb-code">area</code> (bool), <code class="lb-code">colors</code>, <code class="lb-code">legend</code>, and for the y axis <code class="lb-code">min</code>, <code class="lb-code">max</code> and <code class="lb-code">integer</code> (bool).</p>
 
     <hr class="gallery-desc-divider">
 
@@ -73,6 +73,28 @@
           {"name":"Pro","data":[1840,1920,2080,2240,2410,2580,2750,2900]}
         ]}
       </script>
+    </div>
+
+    <!-- ────────────────── Fixed axis ────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Fixed axis — <code class="lb-code">min</code>, <code class="lb-code">max</code>, <code class="lb-code">integer</code></h2>
+    <p class="gallery-section__desc">By default the y axis runs from 0 to a round number above the largest value. For a scale with known ends, such as a rating from 1 to 10, set <code class="lb-code">"min"</code> and <code class="lb-code">"max"</code>: the axis runs exactly between them, and ticks land on both ends when a round step allows. <code class="lb-code">"integer": true</code> keeps ticks on whole numbers, so whole-number data never shows 0.5 steps. A value past either end widens the axis, so no point is cut off. Left: the default axis. Right: the same data with <code class="lb-code">{"min": 1, "max": 10, "integer": true}</code>.</p>
+    <div class="lb-grid" style="--min: 18rem;">
+      <div>
+        <div class="gallery-label">Default — from 0</div>
+        <div data-lb-line-chart>
+          <script type="application/json">
+            {"x":["Wk 1","Wk 2","Wk 3","Wk 4","Wk 5","Wk 6","Wk 7","Wk 8"],"series":[{"name":"Rating","data":[3,4,4,5,6,5,7,8]}]}
+          </script>
+        </div>
+      </div>
+      <div>
+        <div class="gallery-label">min 1, max 10, integer</div>
+        <div data-lb-line-chart>
+          <script type="application/json">
+            {"x":["Wk 1","Wk 2","Wk 3","Wk 4","Wk 5","Wk 6","Wk 7","Wk 8"],"series":[{"name":"Rating","data":[3,4,4,5,6,5,7,8]}],"min":1,"max":10,"integer":true}
+          </script>
+        </div>
+      </div>
     </div>
 
     <!-- ────────────────── In a Card ────────────────── -->

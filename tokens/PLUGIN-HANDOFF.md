@@ -2348,3 +2348,15 @@ library already matches. "Change" = the library must be updated.
   page shows a Bar List example with percentages, check that the bars
   match their values (92% = 92% of the track), not scaled so the
   largest fills the row.
+
+### 57. Block 3b additions (unreleased, next minor) — library check list — no plugin action
+
+Block 3b of the consumer findings, built on existing tokens. One entry
+per slice, added as each slice lands. "Check" = confirm the library
+already matches. "Change" = the library must be updated.
+
+- **Chart axis `min`, `max`, `integer` (slice 1).** Behaviour only:
+  nothing to change in the library. Axis numbers on a library Line
+  Chart or Bar Chart (if built) are typed per instance, so a frame that
+  shows a rating from 1 to 10 types 1 to 10 on its axis, and a count
+  axis types whole numbers.
