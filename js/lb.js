@@ -3024,7 +3024,12 @@ const LB = (() => {
   //   colors:  ["..."]                     // optional per-series colors
   //   max:     number                      // fixed top of the value axis
   //   integer: bool                        // whole-number ticks only
+  //   labels:  bool                        // value at the end of each bar
   // }
+  // labels: grouped bars get one label each, a stacked bar one label with
+  // its total. The value prints as given (like the tooltip); an empty
+  // value gets no label, 0 prints "0". The chart adds room above (or to
+  // the right of horizontal bars) so a label is never clipped.
   // Bars always start at 0, so there is no `min`. A value past `max`
   // widens the axis. Without max/integer the axis is niceTicks(0, max).
 
@@ -3040,6 +3045,7 @@ const LB = (() => {
       this.legend = cfg.legend !== false; // shown by default if multi-series
       this.max = null;
       this.integer = false;
+      this.labels = false;
       this._readAxis(cfg);
       this.el.classList.add('lb-bar-chart');
       this._tooltip = _ensureChartTooltip(this.el);
@@ -3094,10 +3100,17 @@ const LB = (() => {
       // Padding for axes — left for y-axis labels, bottom for x-axis,
       // top for headroom (max bar shouldn't kiss the top), right small.
       const pad = { top: 12, right: 16, bottom: 36, left: 44 };
+      const isHorz = this.orientation === 'horizontal';
+      // Value labels: make room for the longest one before sizing the plot.
+      const valueLabels = this.labels ? this._valueLabels() : null;
+      if (valueLabels && valueLabels.longest) {
+        const box = this._measureValueLabel(valueLabels.longest);
+        if (isHorz) pad.right = Math.max(pad.right, Math.ceil(box.width) + 8);
+        else pad.top += Math.ceil(box.height) + 4;
+      }
       const innerW = W - pad.left - pad.right;
       const innerH = H - pad.top - pad.bottom;
 
-      const isHorz = this.orientation === 'horizontal';
       let ticks, valueMax;
       if (this.max != null || this.integer) {
         const sc = _axisScale(0, this._valueExtent(0), { max: this.max, integer: this.integer });
@@ -3206,6 +3219,29 @@ const LB = (() => {
         });
       });
 
+      // Value labels on top of the bars: grouped = one per bar, stacked =
+      // the total at the end of the stack. 4px off the bar end.
+      if (valueLabels) {
+        const out = [];
+        const at = (text, len, cross) => {
+          if (isHorz) {
+            out.push(`<text class="lb-bar-chart__value-label" x="${(pad.left + len + 4).toFixed(2)}" y="${cross.toFixed(2)}" dominant-baseline="central">${text}</text>`);
+          } else {
+            out.push(`<text class="lb-bar-chart__value-label" x="${cross.toFixed(2)}" y="${(pad.top + innerH - len - 4).toFixed(2)}" text-anchor="middle">${text}</text>`);
+          }
+        };
+        const axisLen = isHorz ? innerW : innerH;
+        valueLabels.items.forEach((it) => {
+          const len = Math.max(0, (it.value / valueMax) * axisLen);
+          const groupStart = (isHorz ? pad.top : pad.left) + it.cat * slot + groupOffset;
+          const cross = this.stacked
+            ? groupStart + groupSize / 2
+            : groupStart + it.series * (subBar + gap) + subBar / 2;
+          at(it.text, len, cross);
+        });
+        parts.push(`<g class="lb-bar-chart__values" aria-hidden="true">${out.join('')}</g>`);
+      }
+
       this._svg.innerHTML = parts.join('');
       this._wireTooltip();
     }
@@ -3230,15 +3266,61 @@ const LB = (() => {
       return Math.max(max, floor);
     }
 
-    // `max` (positive number, else ignored) and `integer` (true only).
-    // Keys absent from cfg keep their current value, so setData() can
-    // change one without resetting the other.
+    // `max` (positive number, else ignored), `integer` and `labels` (true
+    // only). Keys absent from cfg keep their current value, so setData()
+    // can change one without resetting the others.
     _readAxis(cfg) {
       if ('max' in cfg) {
         const m = _chartNum(cfg.max);
         this.max = m != null && m > 0 ? m : null;
       }
       if ('integer' in cfg) this.integer = cfg.integer === true;
+      if ('labels' in cfg) this.labels = cfg.labels === true;
+    }
+
+    // The value labels to draw: { items: [{ cat, series, value, text }],
+    // longest }. Grouped: one per non-empty value, printed as given.
+    // Stacked: one per category with any value, the total of its values.
+    _valueLabels() {
+      const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const items = [];
+      this.x.forEach((_, i) => {
+        if (this.stacked) {
+          let total = 0, any = false;
+          this.series.forEach((s) => {
+            const v = s.data?.[i];
+            if (typeof v === 'number' && Number.isFinite(v)) { total += v; any = true; }
+          });
+          if (any) items.push({ cat: i, series: 0, value: total, text: esc(parseFloat(total.toPrecision(12))) });
+        } else {
+          this.series.forEach((s, si) => {
+            const v = s.data?.[i];
+            if (v == null || v === '') return;
+            const n = Number(v);
+            if (!Number.isFinite(n)) return;
+            items.push({ cat: i, series: si, value: n, text: esc(v) });
+          });
+        }
+      });
+      let longest = '';
+      items.forEach((it) => { if (it.text.length > longest.length) longest = it.text; });
+      return { items, longest };
+    }
+
+    // Size of a value label as rendered (font from the CSS class). Falls
+    // back to an estimate when the chart is not laid out yet.
+    _measureValueLabel(text) {
+      let box = null;
+      try {
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('class', 'lb-bar-chart__value-label');
+        t.innerHTML = text;
+        this._svg.appendChild(t);
+        const b = t.getBBox();
+        t.remove();
+        if (b && b.width > 0 && b.height > 0) box = { width: b.width, height: b.height };
+      } catch (e) { /* not rendered yet */ }
+      return box || { width: text.length * 7, height: 15 };
     }
 
     _wireTooltip() {

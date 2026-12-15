@@ -2360,3 +2360,12 @@ already matches. "Change" = the library must be updated.
   Chart or Bar Chart (if built) are typed per instance, so a frame that
   shows a rating from 1 to 10 types 1 to 10 on its axis, and a count
   axis types whole numbers.
+- **Bar Chart value labels (slice 2).** Change, only if the library has
+  a Bar Chart: add a boolean "Show values" (default off) that shows a
+  text label at the end of each bar, 4 from the bar end: centred above
+  a vertical bar, left-aligned right of a horizontal one, vertically
+  centred on it. Text style `body/xs`, colour `fg/default` (the axis
+  labels stay `fg/muted`). A stacked bar shows one label with its
+  total. With values on, the plot leaves room for the label above the
+  tallest bar (or right of the longest). Verify Light + Dark. If the
+  library has no Bar Chart yet, nothing to change.

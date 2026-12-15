@@ -20,7 +20,7 @@
     <h1 class="gallery-section__title" style="font-size: var(--lb-t-heading-l-font-size); line-height: var(--lb-t-heading-l-line-height);">Bar Chart</h1>
     <p class="gallery-section__desc">Categorical bar chart — vertical (default) or horizontal, single or multi-series, grouped or stacked. Hand-rolled SVG, no dependencies. Round-number axis ticks computed from data extent; hover tooltip on each bar. Auto-renders a legend for multi-series.</p>
     <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>a11y (built in):</strong> the chart's <code class="lb-code">&lt;svg&gt;</code> is <code class="lb-code">role="img"</code> and gets an <code class="lb-code">aria-label</code> rebuilt on every render — category count plus each series name and its full list of values — so assistive tech reads the data instead of a stack of unlabelled <code class="lb-code">&lt;rect&gt;</code>s. The auto-rendered legend pairs each swatch with its series name as real text. Hover tooltips are pointer-only (<code class="lb-code">mouseenter</code>/<code class="lb-code">mousemove</code>/<code class="lb-code">mouseleave</code>); the <code class="lb-code">aria-label</code> summary is the non-pointer route to the same numbers.</p>
-    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> <code class="lb-code">&lt;div data-lb-bar-chart&gt;</code> with a JSON config in <code class="lb-code">&lt;script type="application/json"&gt;</code>. Keys: <code class="lb-code">x</code>, <code class="lb-code">series</code>, <code class="lb-code">orientation</code>, <code class="lb-code">stacked</code>, <code class="lb-code">colors</code>, <code class="lb-code">legend</code>, and for the value axis <code class="lb-code">max</code> and <code class="lb-code">integer</code> (bool).</p>
+    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> <code class="lb-code">&lt;div data-lb-bar-chart&gt;</code> with a JSON config in <code class="lb-code">&lt;script type="application/json"&gt;</code>. Keys: <code class="lb-code">x</code>, <code class="lb-code">series</code>, <code class="lb-code">orientation</code>, <code class="lb-code">stacked</code>, <code class="lb-code">colors</code>, <code class="lb-code">legend</code>, for the value axis <code class="lb-code">max</code> and <code class="lb-code">integer</code> (bool), and <code class="lb-code">labels</code> (bool) for the value on each bar.</p>
 
     <hr class="gallery-desc-divider">
 
@@ -93,6 +93,36 @@
         <div data-lb-bar-chart>
           <script type="application/json">
             {"x":["Onboarding","Profile","Billing","Export"],"series":[{"name":"Complete (%)","data":[64,52,31,18]}],"max":100}
+          </script>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────────── Value labels ────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Value labels — <code class="lb-code">labels</code></h2>
+    <p class="gallery-section__desc">Add <code class="lb-code">"labels": true</code> to print each value at the end of its bar, so the chart can be read without hovering. Grouped bars get one label per bar. A stacked bar gets one label with its total, because labels inside thin segments don't fit. The value prints as given in the data, the same as the tooltip, and an empty value gets no label. The chart makes room above the bars, or to the right of horizontal bars, so a label is never cut off.</p>
+    <div class="lb-grid" style="--min: 14rem;">
+      <div>
+        <div class="gallery-label">Grouped</div>
+        <div data-lb-bar-chart>
+          <script type="application/json">
+            {"x":["Q1","Q2","Q3"],"series":[{"name":"Plan","data":[40,45,50]},{"name":"Actual","data":[38,47,52]}],"labels":true}
+          </script>
+        </div>
+      </div>
+      <div>
+        <div class="gallery-label">Stacked — total per bar</div>
+        <div data-lb-bar-chart>
+          <script type="application/json">
+            {"x":["Jan","Feb","Mar","Apr"],"stacked":true,"series":[{"name":"Web","data":[42,51,38,67]},{"name":"Mobile","data":[28,32,35,40]}],"labels":true}
+          </script>
+        </div>
+      </div>
+      <div>
+        <div class="gallery-label">Horizontal</div>
+        <div data-lb-bar-chart>
+          <script type="application/json">
+            {"orientation":"horizontal","x":["Search","Direct","Social","Email"],"series":[{"name":"Visits","data":[2486,1190,612,318]}],"labels":true}
           </script>
         </div>
       </div>

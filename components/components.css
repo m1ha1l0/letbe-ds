@@ -6173,6 +6173,16 @@ img.lb-list__icon--round { object-fit: cover; }
   font-family: var(--lb-t-body-xs-font-family);
   fill: var(--lb-fg-muted);
 }
+/* Value labels (config "labels": true): the number at the end of each
+   bar, in the axis label type but full-strength text so values stand out
+   from the muted axis. */
+.lb-bar-chart__value-label {
+  font-size: var(--lb-t-body-xs-font-size);
+  font-family: var(--lb-t-body-xs-font-family);
+  fill: var(--lb-fg-default);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
 .lb-bar-chart__legend {
   display: flex;
   flex-wrap: wrap;

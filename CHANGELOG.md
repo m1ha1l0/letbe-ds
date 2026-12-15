@@ -18,6 +18,17 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   takes the same keys. Charts without them render exactly as before.
   New demos on the Line Chart and Bar Chart pages. (Reasoning Trainer
   finding 5, job dashboard Sent chart)
+- **New: value labels on Bar Chart, `"labels": true`.** Each value
+  prints at the end of its bar (above a vertical bar, right of a
+  horizontal one), so the chart reads without hovering. Grouped bars get
+  one label per bar, a stacked bar one label with its total. The value
+  prints as given in the data, like the tooltip; an empty value gets no
+  label and 0 prints "0". Labels use the axis label type in `fg/default`
+  so values stand out from the muted axis, and the chart makes room for
+  the longest one so a label is never clipped. New class
+  `.lb-bar-chart__value-label`, no new tokens. `setData()` takes
+  `labels`. New demo on the Bar Chart page. (Reasoning Trainer
+  finding 6)
 
 ## [1.28.1] — 2026-12-15
 
