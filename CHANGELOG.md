@@ -16,8 +16,8 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   end widens the axis, so no mark is cut off, and on a short chart every
   other label (or fewer) is dropped so they never crowd. `setData()`
   takes the same keys. Charts without them render exactly as before.
-  New demos on the Line Chart and Bar Chart pages. (Reasoning Trainer
-  finding 5, job dashboard Sent chart)
+  New demos on the Line Chart and Bar Chart pages.
+  (finding 5, a consumer chart)
 - **New: value labels on Bar Chart, `"labels": true`.** Each value
   prints at the end of its bar (above a vertical bar, right of a
   horizontal one), so the chart reads without hovering. Grouped bars get
@@ -27,8 +27,8 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   so values stand out from the muted axis, and the chart makes room for
   the longest one so a label is never clipped. New class
   `.lb-bar-chart__value-label`, no new tokens. `setData()` takes
-  `labels`. New demo on the Bar Chart page. (Reasoning Trainer
-  finding 6)
+  `labels`. New demo on the Bar Chart page.
+  (finding 6)
 
 - **Fixed: license files for the bundled fonts.** `assets/fonts/` now
   ships `OFL-Inter.txt` and `OFL-RobotoMono.txt`, the SIL Open Font
@@ -89,7 +89,7 @@ every new behaviour is opt-in.
   300 in light and violet 700 in dark, the same steps as the success,
   warning, danger and info borders. Accent-2 and accent-3 match accent
   until their slot is set in the theme editor. Not for selected states:
-  that line stays `--lb-border-accent`. (Job dashboard finding F14)
+  that line stays `--lb-border-accent`. (finding F14)
 - **Slot engine 1.2.0.** New `computeAccentBorderMutedStep(lineStep,
   washStep)` returns the ramp step halfway between the accent line and
   the subtle wash, a half step rounding toward the line. The theme
@@ -103,7 +103,7 @@ every new behaviour is opt-in.
   soft pill as success, warning and danger: `bg/<tone>-subtle` fill,
   `fg/<tone>` text and `border/<tone>-muted` border, with the dot, icon
   and small size. Text on fill is 7.03:1 (accent) and 6.63:1 (info) in
-  light, 8.5:1 and 8.78:1 in dark. (Job dashboard finding F14)
+  light, 8.5:1 and 8.78:1 in dark. (finding F14)
 - **New: labels on the collapsed icon rail.** With
   `data-lb-shell-collapse="icon"` collapsed, every `.lb-shell__item`
   (nav, rail shortcuts, foot and user items) shows its
@@ -114,13 +114,13 @@ every new behaviour is opt-in.
   or leaving the item hides it. It is the Tooltip's own bubble, placed in
   the top layer so the sidebar can't clip it, and `aria-hidden` because
   the label is already the item's accessible name. Not on the phone
-  drawer or with `--peek`, which both show the labels. (Job dashboard
-  finding F12)
+  drawer or with `--peek`, which both show the labels.
+  (finding F12)
 - **Documented: foot text on the rail.** Plain text in
   `.lb-shell__sidebar-foot` (a version line, a build date) wrapped in the
   narrow rail. The existing `data-lb-shell-expanded-only` hook removes it
   on the rail and brings it back when the sidebar opens or peeks. The App
-  Shell demo and docs now show it. (Job dashboard finding F11)
+  Shell demo and docs now show it. (finding F11)
 - **New: neutral and accent Banners.** Two note variants beside the 4
   status ones. `lb-banner--neutral` (grey fill `bg/strong`,
   `border/default`, `fg/muted` icon) is for a note that is not a status,
@@ -129,7 +129,7 @@ every new behaviour is opt-in.
   advice: with the `lightbulb` icon it is the tip banner, so a tip no
   longer borrows success green. Notes on the page from the start need
   no `role`. Text stays `fg/default` (15.8:1 on neutral, 17.2:1 on
-  accent in light). (Reasoning Trainer findings 2 and 16)
+  accent in light). (findings 2 and 16)
 - **New: `data-lb-sort-first="desc"` on Table sort buttons.** A
   sortable column cycles ascending, descending, original order. With
   `data-lb-sort-first="desc"` on the `[data-lb-sort]` button (or its
@@ -137,7 +137,7 @@ every new behaviour is opt-in.
   so number and date columns show the biggest or newest first. The
   `lb-table-sort` event and the indicator icons follow the same order.
   Columns without the attribute keep the ascending first click. The
-  Amount column in the Table demo uses it. (Job dashboard finding F7)
+  Amount column in the Table demo uses it. (finding F7)
 - **New: read-only Board, `data-lb-board-readonly`.** For a board that
   shows data kept somewhere else (a file, another app), where a move
   could not be saved. Pointer drag, the keyboard grab and the "Move to"
@@ -147,15 +147,15 @@ every new behaviour is opt-in.
   keyboard. A card menu keeps the page's own items, and a menu left
   empty is hidden. The title row keeps the kebab's height, so read-only
   cards line up with editable ones. Toggle the attribute, then call
-  `refresh()`. New demo on the Kanban page. (Job dashboard finding F6b)
+  `refresh()`. New demo on the Kanban page. (finding F6b)
 - **New: `data-lb-max` on Bar List.** By default the largest value
   fills the row, which suits a ranking. `data-lb-max="100"` on the list
   sets a fixed scale instead, so percentages read true: 92 fills 92% of
   the row. Any positive max works (`data-lb-max="5"` for ratings), a
   value past it fills the row, and a missing or invalid max keeps the
   old scale. A row with its own inline `--bar-width` is still left
-  alone. New side-by-side demo on the Bar List page. (Reasoning Trainer
-  finding 10b)
+  alone. New side-by-side demo on the Bar List page.
+  (finding 10b)
 
 ## [1.27.0] — 2026-12-15
 
@@ -164,12 +164,12 @@ is now a real Button or Icon Button, so hover, pressed, focus and
 disabled look the same everywhere. New: `.lb-icon-btn--xs`,
 `.lb-icon-btn--glyph-large`, toggle icon buttons with `aria-pressed`,
 toast `icon` and `lines` options, and a shell panel toggle and API. Also
-3 bug fixes from the Reasoning Trainer: side sheets fit a phone, bar
+3 bug fixes from a consumer project: side sheets fit a phone, bar
 charts drawn while hidden log no errors, and Bar List keeps widths the
 page set. Intentional visual changes. No new tokens and no renames.
 
 Block 2 of the consumer findings: every button inside a component is a
-real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
+real `.lb-btn` or `.lb-icon-btn` (finding 82, report in
 `audits/button-reuse-2026-12-01.md`). No new tokens.
 
 - **Composer Send and Stop are icon buttons.** The demo markup and the
@@ -222,7 +222,7 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
 - **New: `.lb-icon-btn--glyph-large`.** The next icon size up in the
   same box: a small button shows the 24px icon, a medium one the 32px
   icon. For an icon that must read at a glance without a bigger target
-  (Heartshuffle finding icon-btn-big-glyph).
+  (finding icon-btn-big-glyph).
 - **Toast close is a small ghost icon button.** `LB.ToastManager` writes
   the close as `lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small`: a
   32px target with a 16px ✕ (was a 24px ✕ with no target around it),
@@ -232,15 +232,15 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   centred on the status icon.
 - **Toast action is a small secondary button.** The action was a chip
   drawn from `currentColor` (16% fill, 42% border) that read as a grey
-  filled chip next to sites' outlined buttons (Heartshuffle finding
+  filled chip next to sites' outlined buttons (finding
   toast-action-filled). It is now `lb-btn lb-btn--secondary
   lb-btn--small`: outlined, 32px high, the button's own hover, pressed
   and focus. Contrast passes on all 5 toast colours in both themes.
   `.lb-toast__close` and `.lb-toast__action` stay as hooks; bare
   markup without the button classes keeps the old look.
 - **New: toast icon by name.** `show({ icon: 'lock' })` draws the DS
-  icon at the full 24px slot in the variant's colour (mihailo.net
-  finding 61). Before, only SVG markup worked, and a
+  icon at the full 24px slot in the variant's colour
+  (finding 61). Before, only SVG markup worked, and a
   `<span data-lb-icon>` inside the slot drew a 14px glyph. SVG markup
   still works.
 - **New: toast `lines` option.** `show({ lines: 2 })` or
@@ -566,27 +566,27 @@ real `.lb-btn` or `.lb-icon-btn` (mihailo.net finding 82, report in
   from 56 to 64px (`size-16x`) so the text stops 4px before the ✕. Bare
   markup keeps the old look.
 
-Bug fixes from the Reasoning Trainer findings. No new tokens.
+Bug fixes from the consumer findings. No new tokens.
 
 - **Side sheets fit a phone.** `.lb-sheet--right` and `.lb-sheet--left`
   were 400px wide with no limit, so on a 375px screen the sheet started
   25px past the left edge and the first letters of every line were cut
   off. They now carry `max-width: 100%`: 400px on wider screens, the
-  full screen width on a phone. (Trainer finding 9)
+  full screen width on a phone. (finding 9)
 - **Bar chart draws no negative bars.** A grouped bar chart started
   while hidden or before its box had a width fell back to an 80px view
   box, where the gaps between the bars of a group took more room than
   the group had. Every bar got a negative width and corner radius (for
   example `width="-0.24"`), and the browser logged an error for each.
   The bar width now stops at 0. Nothing changes on screen: the chart
-  redraws at its real width as soon as it has one. (Trainer findings 7
+  redraws at its real width as soon as it has one. (findings 7
   and 15)
 - **Bar List keeps a bar width the page set.** The initialiser wrote
   `--bar-width` on every row, so a page that set its own widths (for
   example percentages where 100 fills the row) had them replaced by
   widths scaled to the largest value. A row that already has
   `--bar-width` inline now keeps it, as the code comment always said.
-  Rows without one are computed as before. (Trainer finding 10)
+  Rows without one are computed as before. (finding 10)
 
 ## [1.26.0] — 2026-12-06
 
@@ -599,7 +599,7 @@ when destructive, and the selected segment shows in dark mode. New:
 visual changes. No new tokens and no renames.
 
 - **Composer Stop hides at rest.** The Stop button showed beside Send
-  while nothing was streaming (mihailo.net finding 82). The composer
+  while nothing was streaming (finding 82). The composer
   buttons carry only `data-lb-composer-*` attributes, so their own
   `display` beat the browser's `[hidden]` rule and the script's
   `hidden` toggle did nothing. `[data-lb-composer-send|stop|attach|mic][hidden]`
@@ -609,7 +609,7 @@ visual changes. No new tokens and no renames.
   video player's scoped hover (light icon, 20% light chip) had fewer
   selector parts than `.lb-icon-btn--ghost:hover`, so in the light theme
   a hovered button over the scrim turned its icon `#13110e` with a 4%
-  dark chip and nearly disappeared (mihailo.net finding 82). The same
+  dark chip and nearly disappeared (finding 82). The same
   happened to the video card's now-actions and the phone play disc, and
   the media card's solid action buttons went see-through on hover. The
   scoped hovers now carry the same `:not(:disabled)` guard as the
@@ -618,7 +618,7 @@ visual changes. No new tokens and no renames.
 - **Toast wraps long words.** A message with a word that has no break
   points, such as a file path, a URL or a hash, made the toast body grow
   past the toast and pushed the close (and the action) out of it, about
-  250px at the 22rem width (MaloVocal finding 7, mihailo.net finding
+  250px at the 22rem width (findings 7 and
   83). `.lb-toast__body` had `flex: 1` with the default
   `min-width: auto`; it now has `min-width: 0` and
   `overflow-wrap: anywhere`, so the text wraps inside and the close stays
@@ -626,7 +626,7 @@ visual changes. No new tokens and no renames.
   long path with an action. Chrome breaks at hyphens, so a hyphenated
   path could hide the bug.
 - **Long words stay inside banners, accordions, kanban, breadcrumbs and
-  sheets.** The same bug as the toast (mihailo.net finding 83). Messages
+  sheets.** The same bug as the toast (finding 83). Messages
   and headings now wrap a word with no break points: the banner body,
   the accordion trigger label, the kanban card title and the sheet
   header title. Single-line names next to a control end with "…" and
@@ -635,7 +635,7 @@ visual changes. No new tokens and no renames.
   actions) and the peek sheet's bar title. The sheet close no longer
   shrinks from 32px to 24px next to a long title.
 - **Long words wrap in chat, lists, cards and links.** User text with a
-  word that has no break points ran past its box (mihailo.net finding
+  word that has no break points ran past its box (finding
   83, group B). These now wrap it with `overflow-wrap: anywhere`, which
   leaves normal text unchanged: the chat bubble body, the description
   list term and value, the list subtext, `.lb-link` (a raw URL as the
@@ -659,7 +659,7 @@ visual changes. No new tokens and no renames.
   their 320px and 15rem caps. Dropdown options were already fine (the
   list label ends with "…").
 - **Esc closes only the top layer.** Esc in an open menu inside a sheet
-  closed the menu and the sheet with one press (Heartshuffle finding
+  closed the menu and the sheet with one press (finding
   menu-esc-bubbles). Every control that closes on Esc now stops the key
   once it has closed itself: `LB.Menu`, `LB.Popover`, `LB.Select`,
   `LB.Dropdown`, the multi-select, the date picker (its calendar and its
@@ -668,7 +668,7 @@ visual changes. No new tokens and no renames.
   wins over a sheet or modal around it. With nothing open, Esc still
   reaches the sheet or modal and closes it.
 - **Tooltip: quiet on scripted focus, Esc closes it, no scroll when
-  closed.** 3 Heartshuffle findings. `LB.Tooltip` opened on every
+  closed.** 3 consumer findings. `LB.Tooltip` opened on every
   `focus`, so a page handing focus back to a trigger after a click
   popped the tooltip up (tooltip-focus-programmatic); it now opens on
   focus only when the trigger matches `:focus-visible`, so keyboard
@@ -680,7 +680,7 @@ visual changes. No new tokens and no renames.
 - **The page no longer jumps when an overlay locks scrolling.**
   `LB.lockScroll()` hides the page's overflow, which also hid a classic
   scrollbar, so the page got about 10px wider while a modal, sheet or
-  drawer was open and text rewrapped (Heartshuffle finding
+  drawer was open and text rewrapped (finding
   scroll-lock-gutter). The lock now measures the scroller's width before
   and after, pads that side by the difference and removes the padding
   on unlock. It is 0 with overlay scrollbars or `scrollbar-gutter:
@@ -689,7 +689,7 @@ visual changes. No new tokens and no renames.
   token.
 - **Open lists escape cards.** A Select inside `.lb-card` opened its
   list inside the card, and the card's `overflow: hidden` cut it off
-  (midikey finding card-clips-dropdown). The open list of Select,
+  (finding card-clips-dropdown). The open list of Select,
   Dropdown and MultiSelect, the Phone country list and the Date Picker
   popover now sit in the top layer (Popover API, as `LB.Menu` already
   did), placed under or over the field, so no card, scroll area or
@@ -706,13 +706,13 @@ visual changes. No new tokens and no renames.
 - **The collapsed peek sheet shows its whole bar.** The peek offset
   counted the bar's height but not the sheet's 1px top border, so the
   collapsed sheet sat 1px low and the bar's bottom pixel was off screen
-  (Heartshuffle finding sheet-peek-border). The offset now also takes
+  (finding sheet-peek-border). The offset now also takes
   `--lb-border-width-thin`, the token the border uses.
   `--lb-sheet-bar-h` still holds the bar's own height.
 - **Kanban card menu: no longer stuck on after a click, shown on narrow
   screens.** The kebab showed on `:focus-within`, so a click that left
-  focus in the card kept it on after the pointer moved on (Heartshuffle
-  finding board-kebab-focus). It now shows on hover, on keyboard focus
+  focus in the card kept it on after the pointer moved on
+  (finding board-kebab-focus). It now shows on hover, on keyboard focus
   (`:focus-visible`) and while its menu is open. It hid until hover on
   any screen with a mouse, so a narrow window got the touch layout with
   a hidden control (board-kebab-narrow). Below the 768px breakpoint it
@@ -732,7 +732,7 @@ visual changes. No new tokens and no renames.
 - **Alert dialog: red only when it is destructive.** `.lb-modal--alert`
   painted the title and icon in `--lb-fg-danger` every time, so a
   friendly question from `LB.alert()` without `danger: true` read like
-  an error (Heartshuffle finding alert-neutral). The title and icon are
+  an error (finding alert-neutral). The title and icon are
   now red only when the footer holds a `.lb-btn--danger`, which
   `danger: true` sets and hand-written destructive alerts already use.
   Otherwise the title keeps the default ink. The non-destructive
@@ -746,22 +746,22 @@ visual changes. No new tokens and no renames.
 - **Multiline input stays a box in pill themes.** `.lb-input--multiline`
   took `--lb-radius-field`, which the Pill radius preset sets to 9999px,
   so a textarea became an ellipse and its corners cut the text
-  (Heartshuffle finding input-multiline-radius). Its radius is now the
+  (finding input-multiline-radius). Its radius is now the
   field radius capped at `--lb-radius-overlay`: no change in the Square,
   Soft and Rounded presets, 12px in Pill. No new token.
 - **Media player keeps the written length with `preload="none"`.**
   `LB.Media` wrote the media's length into `[data-lb-media-duration]`
   on start, and before any data that length is unknown, so a length
   written in the markup ("2:19") turned into 0:00 until Play
-  (mihailo.net finding 80). The label now keeps the written length
+  (finding 80). The label now keeps the written length
   until the media reports its own. In a playlist it shows the playing
   row's `.lb-media__track-dur`, also right after a track switch, which
   before kept the previous track's length with `preload="none"`.
 - **Phone field builds its country list on first open.** Every
   `data-lb-phone` field built all 172 country rows with their flag
   images at page load, about 700 hidden elements and 172 images per
-  field, which audits flag as DOM size and image count (Vatroslav
-  finding 11). The rows and the List behaviour now mount on the first
+  field, which audits flag as DOM size and image count
+  (finding 11). The rows and the List behaviour now mount on the first
   open: before that the field holds 1 flag. Each open marks the current
   country, also after `setCountry()` from code, which before left the
   old row marked. Flag images carry `width`/`height` (20, their CSS
@@ -771,7 +771,7 @@ visual changes. No new tokens and no renames.
   also sets dark values under `@media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) }`, which outranks a plain `:root`, so
   on a device in dark mode the brand accent fell back to the letbe-ds
-  violet, dark switch or not (brain-map finding 3a). The example now
+  violet, dark switch or not (finding 3a). The example now
   sets its dark values in both blocks, and a short note explains why.
 - **Interaction values in one place.** The numbers that decide how
   input is read (how far a press moves before it is a drag, how long a
@@ -787,8 +787,8 @@ visual changes. No new tokens and no renames.
 - **Segmented: the selected segment shows in dark mode.** The selected
   segment was marked only by the surface fill and `--lb-shadow-1`. In
   dark mode the fill sits next to the track at about 1.1:1 and the
-  shadow does not show, so the selected item was hard to find (MaloVocal
-  finding 5). It now also carries a thin inset `--lb-border-strong`
+  shadow does not show, so the selected item was hard to find
+  (finding 5). It now also carries a thin inset `--lb-border-strong`
   ring, about 3:1 against the track in light and dark (WCAG 1.4.11),
   paired with the shadow the way the interactive card pairs them on
   hover. The light theme gains the same thin grey ring. No new token.
@@ -796,7 +796,7 @@ visual changes. No new tokens and no renames.
   `.lb-textarea` and `.lb-textarea-field` were folded into
   `.lb-input--multiline` and `.lb-field` in May and have no CSS left, so
   a page still using them showed a bare browser textarea with no error
-  (brain-map finding 2b). At window load lb.js now warns once for each
+  (finding 2b). At window load lb.js now warns once for each
   retired class it finds and names the replacement, next to the
   existing "controller is not loaded" warning. No CSS alias comes back.
 
@@ -806,7 +806,7 @@ Patch: a single-item lightbox has no footer and gives its height to the
 photo or video.
 
 - **A single-item lightbox has no footer.** A group of 1 (a lone photo
-  or video) showed a footer with only "1 of 1" (mihailo.net finding
+  or video) showed a footer with only "1 of 1" (finding
   81). `LB.Lightbox` now hides the whole footer for a group of 1 and
   reserves only the chrome that shows, so the photo or video takes the
   footer's 4.5rem too: a tall single photo grows from 676px to 748px
@@ -826,7 +826,7 @@ Patch: the video loading ring stays round in square themes.
   corners from `--lb-radius-full`, so a theme on the square preset
   (`--lb-radius-full` set to `--lb-radius-0`) drew a square whose
   coloured top edge spun as a straight line over the button
-  (mihailo.net finding 77). It now uses a fixed `border-radius: 50%`,
+  (finding 77). It now uses a fixed `border-radius: 50%`,
   as `.lb-spinner` does, because a loading ring is a shape, not a corner
   style. The play button under it still follows the theme. The other
   37 `--lb-radius-full` uses only restyle when square (buttons, chips,
@@ -854,7 +854,7 @@ and 5 new icons (286). Intentional visual changes. No new tokens and no
 renames.
 
 - **5 new icons (286 in the set, was 281).** Outlined `rocket` from
-  Lucide 1.72.0, unchanged (mihailo.net finding 70). Brand glyphs
+  Lucide 1.72.0, unchanged (finding 70). Brand glyphs
   `claude`, `suno`, `kdenlive` and `linux` from Simple Icons 16.38.1,
   in the set's single-path `fill: currentColor` format (finding 71).
   Google Flow (Veo) has no free square glyph in either source, so it is
@@ -1052,7 +1052,7 @@ every frame, and companion bars follow it through a new attribute,
 - **Header hide on scroll no longer restyles the whole page every frame.**
   `lb-header--autohide` wrote `--lb-header-visible` on `<html>` on every
   frame the bar moved, and a value on the root restyles every element:
-  on a phone (CPU slowed 4x) mihailo.ink's home page had 44 to 54 slow
+  on a phone (CPU slowed 4x) a consumer site's home page had 44 to 54 slow
   frames per scroll run, now 0. A companion sticky bar now follows when
   marked `data-lb-header-follow` (with `top: var(--lb-header-visible,
   0px)`): it gets the value on itself every frame and eases with the
@@ -1132,7 +1132,7 @@ Minor: a visual retune of the accordion (20px under an open answer, was
 - **Media player: the progress bar keeps at least 160px on one row.**
   v1.18.1 switched a player to 2 rows only when one row overflowed, so
   a full playlist player still showed a 64px to 160px bar just above
-  that point (mihailo.ink: window 650px to 745px, controls 568px to
+  that point (on one site: window 650px to 745px, controls 568px to
   663px with a mouse). `LB.Media` now measures the row with the bar at
   a 160px floor and stacks when that row would not fit. Move the floor
   with `--lb-media-bar-min` on the player or a parent.
@@ -1172,7 +1172,7 @@ scrolls). No new tokens and no renames.
   Instant under reduced motion and `data-lb-motion="off"`. Timing of its
   own with `--lb-accordion-dur`, `--lb-accordion-dur-close` and
   `--lb-accordion-ease`. The Theme Editor and the calendar list use it
-  too (mihailo.net finding 49).
+  too (finding 49).
 
 - **Scroll reveal timing** (new): `--lb-reveal-dur`, `--lb-reveal-ease`
   and `--lb-reveal-step` on `:root`, a section or one block give the
@@ -1180,7 +1180,7 @@ scrolls). No new tokens and no renames.
   stagger, so a site can slow the reveal without slowing the full-screen
   menu and modal that share those tokens. lb.js now reads the stagger at
   the block, not only on `<html>`, and a 0ms step is honoured (it fell
-  back to 50ms). `data-lb-motion="off"` still wins (mihailo.net finding
+  back to 50ms). `data-lb-motion="off"` still wins (finding
   48).
 
 - **Custom overlay motion** (new): `data-lb-motion="custom"` on an
@@ -1191,7 +1191,7 @@ scrolls). No new tokens and no renames.
   site's own curtain or rise needs no `animation: none` overrides. Each
   of those 35 animations reads its name through one private property the
   attribute switches. Documented with an example on the Animation page
-  (mihailo.net finding 47).
+  (finding 47).
 
 - **Motion off switch** (new): `data-lb-motion="off"` on `<html>`, a
   section or one component makes every letbe-ds motion inside it
@@ -1241,7 +1241,7 @@ pairs) and the `llms-full.txt` reference. No new tokens and no renames.
 Minor: links inside sentences, a 2-line narrow media player, volume
 hidden on touch screens, card linked pictures and a plain footer, a
 drawer tools slot, content text in the default ink and a value-first
-stat (from the mihailo.net and mihailo.ink findings). No new tokens and
+stat (from the consumer findings). No new tokens and
 no renames.
 
 - **Link in running text** (new): `lb-link lb-link--inline` is a plain
@@ -1252,7 +1252,7 @@ no renames.
   caption. `--subtle` stacks. Write its icon straight after the last
   word: the icon keeps a gap, stays out of the underline and can't wrap
   onto a line of its own. New "In running text" section on the Link page
-  (mihailo.net finding 45).
+  (finding 45).
 - **Link icon nudge** (fix): the arrow nudge moves the icon's SVG instead
   of the slot, so it also runs in `--inline`. No visible change for sized
   links.
@@ -1264,60 +1264,60 @@ no renames.
   buttons, transport left and the rest pushed right. With the times on
   the button line, Shuffle, Repeat, Speed or the volume wrapped onto a
   third line on a 390px phone (worse with 48px touch buttons). No markup
-  change; `--compact` and `--card` keep their layouts (mihailo.ink).
+  change; `--compact` and `--card` keep their layouts.
 - **Media Player, no volume on touch screens** (new):
   `lb-media--no-volume-touch` drops mute and the volume slider only where
   the primary pointer is touch (`pointer: coarse`), in CSS. A site no
   longer toggles `--no-volume` from a `matchMedia` script, so a slow
-  phone never paints the controls first (mihailo.ink).
+  phone never paints the controls first.
 - **Card, linked picture** (fix + docs): the media box may hold a link
   around the picture (`.lb-card__media > a > img`). The link fills the
   box and draws its focus ring inside (the box clips), and
   `--media-zoom` now zooms a linked picture too, and also while a link
   inside the card has keyboard focus. New demo on the Card page
-  (mihailo.net finding 43).
+  (finding 43).
 - **Card, plain footer** (new): `.lb-card__footer--plain` drops the rule
   and the top padding, so a single action sits under the content
-  (mihailo.net finding 51).
+  (finding 51).
 - **Header, drawer tools** (new): `.lb-header__drawer-tools` holds a
   control beside the close in a drawer head (a theme switch, a language
   picker) together with the close, spaced like the bar's actions. Both
-  mihailo.net and mihailo.ink already wrote this class themselves; it is
+  two consumer sites already wrote this class themselves; it is
   now part of the design system. Shown in the full-screen menu demo
-  (mihailo.net finding 52).
+  (finding 52).
 - **Content text in the default ink** (visual): the accordion panel
   (`.lb-accordion__panel-inner`), the sheet body (`.lb-sheet__body`) and
   the popover body (`.lb-popover__body`) hold the component's content, so
   they now use `--lb-fg-default` instead of `--lb-fg-muted` (the sheet
   body turned everything inside it grey). Labels and meta stay muted by
   design: card description, stat label, footer link, breadcrumb,
-  description list term (mihailo.net finding 46, in part).
+  description list term (finding 46, in part).
 - **Stat, value first** (new): `.lb-stat--value-first` leads with the
   number and sets the label under it as a sentence-case line in the
   body type, the big-number form for landing and portfolio pages. Write
   the value first in the markup; label-first markup still shows the
   number first. Stacks with `--compact`. New section on the Stat page
-  (mihailo.net finding 50).
+  (finding 50).
 
 ## [1.15.0] — 2026-11-05
 
 Minor: floating toolbar, 6 icons, counts on app shell items, File
 Uploader without a list, React docs, and the disabled button counter fix
-(from the sketcher findings and the library review). No new tokens and
+(from the consumer findings and the library review). No new tokens and
 no renames.
 
 - **Using letbe-ds with React** (docs): README and llms.txt say how to
   load and start lb.js in a framework that renders the DOM, which parts
-  lb.js owns after init, and how to read and drive them (sketcher F6).
+  lb.js owns after init, and how to read and drive them (finding F6).
 - **Floating toolbar** (new): `.lb-toolbar--floating` puts the toolbar on
   the overlay surface as a compact bar over a canvas, map or image
   preview (zoom, fit, tools). Pure CSS: the page positions it and owns
   what the buttons do; `role="group"` + `aria-label`, clusters split with
-  `.lb-divider--vertical`. Demo on the Library page (sketcher F1).
+  `.lb-divider--vertical`. Demo on the Library page (finding F1).
 - **File Uploader without a file list** (new): `.lb-uploader__files` is
   optional. Leave it out for an "open a file" flow: no rows render and
   `lb-file-added` still carries the `File` (it used to stop initialising).
-  New demo "Open a file — no list" (sketcher F2).
+  New demo "Open a file — no list" (finding F2).
 - **File Uploader input after the dropzone** (docs): the documented
   markup puts `.lb-uploader__input` after the dropzone, where the
   runtime used to move it, so frameworks that render the DOM aren't
@@ -1327,10 +1327,10 @@ no renames.
 - **Counts on app shell items** (new): a trailing `.lb-counter` inside
   `.lb-shell__item` (`--subtle` for a neutral count) now hides on the
   collapsed icon rail and comes back while peeking, like Navigation's
-  collapsed badge. No new class (sketcher F4).
+  collapsed badge. No new class (finding F4).
 - **6 icons for viewer and editor UIs** (new): `zoom-in`, `zoom-out`,
   `hand`, `frame`, `layers`, `folder-open`, Lucide originals like the rest
-  of the outlined set (sketcher F3). 260 icons.
+  of the outlined set (finding F3). 260 icons.
 - **Button counter dims with a disabled button** (fix). The per-type
   counter colours won on `:disabled`, so a disabled primary showed a
   white pill with a violet digit on a grey button. On a disabled (or
@@ -1529,7 +1529,7 @@ curves (was 300ms). Plugin registration pending (PLUGIN-HANDOFF 37).
   them by re-pointing the L2 aliases.
 ## [1.9.0] — 2026-11-04
 
-Minor: new components and motion from the mihailo.net and mihailo.ink
+Minor: new components and motion from the consumer
 findings — Carousel, Description List, Icon List, scroll reveal and
 count-up, button press / media zoom / arrow nudge, list exit motion.
 Motion change: buttons now give a little under the pointer (off under
@@ -1577,8 +1577,8 @@ reduced motion). No new tokens.
 
 ## [1.8.0] — 2026-11-04
 
-Minor: header, media and content additions from the mihailo.net and
-mihailo.ink findings. No new tokens.
+Minor: header, media and content additions from the
+consumer findings. No new tokens.
 
 - **Header fill hook** `--lb-header-bg` (unset by default, like
   `--lb-header-max`): set it on `.lb-header` to change the bar's fill at
@@ -1613,7 +1613,7 @@ mihailo.ink findings. No new tokens.
 
 ## [1.7.0] — 2026-11-04
 
-Minor: forms, icons and flags from the mihailo.net findings, plus a fix
+Minor: forms, icons and flags from the consumer findings, plus a fix
 for a 1.5.0 regression (sticky headers behind an open overlay). Visual
 change: brand icons that were still outlined are now filled logos. No
 new tokens.
@@ -1653,7 +1653,7 @@ new tokens.
 
 ## [1.6.0] — 2026-11-04
 
-Minor: overlays and motion, from the mihailo.net and mihailo.ink
+Minor: overlays and motion, from the consumer
 findings. Modal, Sheet and the header drawer animate in and out on
 existing motion tokens, with the leaving classes as hooks; a full-screen
 modal and a full-screen phone menu; the lightbox gains open/close motion,
@@ -1711,7 +1711,7 @@ the call. No new tokens.
 
 ## [1.5.0] — 2026-11-04
 
-Minor: fixes from the mihailo.net and mihailo.ink findings, plus two
+Minor: fixes from the consumer findings, plus two
 small API additions they needed (`LB.lockScroll`/`LB.unlockScroll`, the
 `--lb-header-pad-y`/`-x` properties) and one visual change (the 40px
 modal close). No new tokens. Deletable consumer workarounds are named
@@ -1760,7 +1760,7 @@ per item in each site's letbe-ds-findings.md.
 
 ## [1.4.0] — 2026-09-15
 
-Minor: two new pieces both mihailo consumers had to build at site
+Minor: two new pieces both consumer sites had to build at site
 level, one stepper variant, and two small fixes. No new tokens.
 
 - **Lightbox** (`LB.Lightbox`, opt-in `js/components/lb-lightbox.js`).
