@@ -75,6 +75,14 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
     The actions stand beside the title, and the duration stays while
     there is room (over 480px).
 
+- **Fixed: Checkbox and Media Player cover in a theme with pill
+  buttons.** Both took `--lb-radius-interactive`, which the Pill radius
+  sets to 9999px, so a checkbox turned into a circle that looked like a
+  radio button, and a cover turned into a disc. The checkbox corner now
+  stops at `--lb-radius-4` and the cover corner at `--lb-radius-media`
+  (8px). Square, Soft and Rounded themes look exactly as before. No new
+  tokens.
+
 ## [1.28.1] — 2026-12-15
 
 Patch: one theme editor fix. Themes saved before v1.28.0 now get the

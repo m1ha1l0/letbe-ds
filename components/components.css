@@ -2750,7 +2750,9 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 
 .lb-checkbox-wrap { display: inline-flex; align-items: flex-start; gap: var(--lb-size-2x); cursor: pointer; }
 .lb-checkbox-wrap--disabled { opacity: 0.5; cursor: default; }
-.lb-checkbox { appearance: none; -webkit-appearance: none; width: 1.25rem; height: 1.25rem; flex-shrink: 0; margin-top: 0.1em; border: var(--lb-border-width-action) solid var(--lb-field-border-default); border-radius: var(--lb-radius-interactive); background: var(--lb-field-bg-default); cursor: pointer; transition: background var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), border-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); position: relative; }
+/* Corner capped at 4px: in a theme with pill controls the box would become
+   a circle and look like a radio button. */
+.lb-checkbox { appearance: none; -webkit-appearance: none; width: 1.25rem; height: 1.25rem; flex-shrink: 0; margin-top: 0.1em; border: var(--lb-border-width-action) solid var(--lb-field-border-default); border-radius: min(var(--lb-radius-interactive), var(--lb-radius-4)); background: var(--lb-field-bg-default); cursor: pointer; transition: background var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), border-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); position: relative; }
 .lb-checkbox:checked, .lb-checkbox:indeterminate { background: var(--lb-action-bg-primary-default); border-color: var(--lb-action-border-primary-default); color: var(--lb-action-fg-primary-default); }
 .lb-checkbox:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
 .lb-checkbox:disabled { cursor: default; }
@@ -3583,7 +3585,9 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 /* Optional now-playing block — cover art + title/artist. Opt-in: only
    rendered if the consumer includes the markup. */
 .lb-media__now { display: flex; align-items: center; gap: var(--lb-size-4x); }
-.lb-media__art { flex: none; width: 4rem; height: 4rem; border-radius: var(--lb-radius-interactive); object-fit: cover; background: var(--lb-bg-strong); }
+/* Cover corner: the control radius, capped at the media radius, so a theme
+   with pill controls gets a rounded picture instead of a disc. */
+.lb-media__art { flex: none; width: 4rem; height: 4rem; border-radius: min(var(--lb-radius-interactive), var(--lb-radius-media)); object-fit: cover; background: var(--lb-bg-strong); }
 .lb-media__meta { display: flex; flex-direction: column; gap: var(--lb-size-0-5x); min-width: 0; }
 /* Right-aligned actions in the now-playing block (e.g. share + a menu of
    whole-playlist actions). meta keeps min-width:0 so the title can still

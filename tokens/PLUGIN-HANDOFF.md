@@ -2378,3 +2378,14 @@ already matches. "Change" = the library must be updated.
   under its icon. The rest is behaviour only (hover fills on touch
   screens, 16px text in small fields on phones, playlist handles and
   actions always visible on touch). Library small fields keep `body/s`.
+- **Checkbox and media player cover in a Pill theme.** Code: the
+  checkbox corner is `min(radius/interactive, radius/4)`, the cover
+  corner `min(radius/interactive, radius/media)`. Default theme: 4 for
+  both, nothing changes. Figma has no min(), so a layer bound to
+  `radius/interactive` shows 9999 when a Pill theme is applied, while
+  code shows 4 and 8. Decide in the library session, together with the
+  multiline input (same case): keep the binding and note the cap on the
+  component, or bind the cover to `radius/media` (right for Pill, but 8
+  instead of 4 in the default theme). The checkbox has no semantic
+  radius that fits every theme, so a note is the safer choice there. No
+  plugin action, no new token.
