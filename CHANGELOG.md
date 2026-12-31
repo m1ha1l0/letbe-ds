@@ -46,6 +46,10 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   The README packing list and NOTICE now name the license files to copy:
   LICENSE, NOTICE and THIRD-PARTY-LICENSES.md, plus the LICENSE.txt or
   OFL file in each asset folder. No icon changed.
+- **Fixed: the letbe logo icon is named as brand.** NOTICE and
+  `assets/icons/LICENSE.txt` now say that `assets/icons/letbe.svg` is the
+  letbe.design logo and not under MIT or the icon licenses, like the files
+  in `assets/brand/`.
 
 ## [1.28.1] — 2026-12-15
 

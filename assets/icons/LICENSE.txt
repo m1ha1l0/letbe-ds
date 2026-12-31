@@ -7,6 +7,10 @@ them.
 Project:   https://lucide.dev/
 Source:    https://github.com/lucide-icons/lucide
 
+letbe.svg is the exception. It is the letbe.design logo, it is not under any
+of the licenses below or under MIT, and it is not licensed for use in other
+projects.
+
 ---------------------------------------------------------------------------
 
 ISC License

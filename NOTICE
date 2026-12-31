@@ -9,8 +9,9 @@ notice with substantial portions (per MIT) is all that's asked.
 
 It does NOT cover:
 
-1. **The letbe brand** — the letbe name, logo, and mark under `assets/brand/`
-   identify letbe.design and are not licensed for use in derived projects.
+1. **The letbe brand** — the letbe name, logo, and mark under `assets/brand/`,
+   and the same logo as an icon, `assets/icons/letbe.svg`, identify
+   letbe.design and are not licensed for use in derived projects.
    Fork the code freely; ship it under your own name.
 
 2. **Third-party assets** — icons, flags and fonts carry their own
