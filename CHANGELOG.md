@@ -36,6 +36,16 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   every copy. THIRD-PARTY-LICENSES.md lists both fonts, and NOTICE and
   the README no longer count them under MIT. If you vendor
   `assets/fonts/`, copy the two new files with it.
+- **Fixed: license notices for the bundled icons.**
+  `assets/icons/LICENSE.txt` now has the MIT notice for the icons Lucide
+  derived from Feather (`chevron-down`, `plus`, `trash-2` and others) and
+  the full MIT text for the three Bootstrap Icons logos (`slack`,
+  `linkedin`, `twitter`). It is complete on its own, so a project that
+  copies only `assets/icons/` ships every notice. THIRD-PARTY-LICENSES.md
+  lists Feather, and Lucide's copyright line matches its 1.72.0 release.
+  The README packing list and NOTICE now name the license files to copy:
+  LICENSE, NOTICE and THIRD-PARTY-LICENSES.md, plus the LICENSE.txt or
+  OFL file in each asset folder. No icon changed.
 
 ## [1.28.1] — 2026-12-15
 

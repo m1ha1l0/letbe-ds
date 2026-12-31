@@ -73,6 +73,7 @@ alone is **not** the whole runtime, and icons are fetched at runtime, not bundle
 | `tokens/fonts.css` + `assets/fonts/` | the shipped typefaces (Inter + Roboto Mono, variable, self-hosted) — or skip both and point `--lb-font-family-1/3` at your own fonts |
 | `components/components.css` | all component styles |
 | `js/lb.js` | the core runtime (most components) — load before any controller below |
+| `LICENSE`, `NOTICE`, `THIRD-PARTY-LICENSES.md` | the license texts for the code, icons, flags and fonts. Nothing loads them, they only have to ship with the copy |
 
 **2. Per feature — heavier controllers live in their own files.** Copy the ones
 your pages use and load them *after* `lb.js`:
@@ -93,7 +94,8 @@ or saved state. Below 769px its sidebar becomes a drawer that only the
 script opens, so a script-free shell uses `.lb-shell--mobile-bar` there.
 
 **3. Icons and flags** — `data-lb-icon` fetches individual SVGs at runtime, and
-the phone input renders country flags from `assets/flags/`. Both paths
+the phone input renders country flags from `assets/flags/`. Copy the
+`LICENSE.txt` in each folder with the SVGs. Both paths
 auto-detect from the `lb.js` script origin (CDN included, since v1.2.0 — note
 icons load via `fetch()`, so a foreign asset host must send CORS headers;
 jsDelivr does). If you split assets away from `lb.js`, tell the loaders where
@@ -315,13 +317,13 @@ the components rebuilt as Figma component sets, bound to the same variables.
 
 All bundled media lives under `assets/`:
 
-- **`assets/icons/`** — 246 SVG icons: [Lucide](https://lucide.dev/) outlined/filled set (ISC) plus one Lucide-style custom (`square-rounded.svg`), brand logos from [Simple Icons](https://simpleicons.org/) (CC0 code; logos remain trademarks of their owners) and `slack.svg` from [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT) — full details in [THIRD-PARTY-LICENSES.md](./THIRD-PARTY-LICENSES.md)
+- **`assets/icons/`** — 286 SVG icons: [Lucide](https://lucide.dev/) outlined/filled set (ISC, with some icons derived from [Feather](https://feathericons.com/), MIT) plus one Lucide-style custom (`square-rounded.svg`), brand logos from [Simple Icons](https://simpleicons.org/) (CC0 code; logos remain trademarks of their owners) and `slack.svg`, `linkedin.svg` and `twitter.svg` from [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT) — full details in [THIRD-PARTY-LICENSES.md](./THIRD-PARTY-LICENSES.md)
 - **`assets/flags/`** — 250 flags (ISO 3166-1 alpha-2 + XK), [circle-flags by HatScripts](https://github.com/HatScripts/circle-flags) (MIT)
 - **`assets/fonts/`**: Inter 4.001 and Roboto Mono 3.001, variable WOFF2 (Latin and Latin Extended), both under the [SIL Open Font License 1.1](./assets/fonts/OFL-Inter.txt), not MIT. Each font's license file sits next to it.
 - **`assets/avatars/`** — local avatar images used in the Avatar demos
 - **`assets/brand/`** — letbe.design logo, mark, favicon
 
-See [`THIRD-PARTY-LICENSES.md`](./THIRD-PARTY-LICENSES.md) for full license texts. If you fork the DS, keep the `LICENSE.txt` files in `assets/icons/` and `assets/flags/` and the `OFL-*.txt` files in `assets/fonts/` intact. That is the only thing the source licenses ask of you.
+See [`THIRD-PARTY-LICENSES.md`](./THIRD-PARTY-LICENSES.md) for full license texts. If you fork or vendor the DS, keep that file, `LICENSE`, `NOTICE`, the `LICENSE.txt` files in `assets/icons/` and `assets/flags/` and the `OFL-*.txt` files in `assets/fonts/` intact. That is the only thing the source licenses ask of you.
 
 ## Re-vendoring flags
 

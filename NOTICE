@@ -16,6 +16,10 @@ It does NOT cover:
 2. **Third-party assets** — icons, flags and fonts carry their own
    licenses, unchanged: see THIRD-PARTY-LICENSES.md. The fonts in
    `assets/fonts/` (Inter and Roboto Mono) are under the SIL Open Font
-   License 1.1, not MIT. Keep the LICENSE.txt files inside `assets/icons/`
-   and `assets/flags/`, and the OFL-*.txt files inside `assets/fonts/`,
-   intact when vendoring.
+   License 1.1, not MIT. The icons in `assets/icons/` come from Lucide
+   (ISC), Feather (MIT), Simple Icons (CC0) and Bootstrap Icons (MIT).
+
+When vendoring, copy LICENSE, NOTICE and THIRD-PARTY-LICENSES.md with the
+code: `js/lb.js` has a few Lucide and Feather icons built in. Keep the
+LICENSE.txt files inside `assets/icons/` and `assets/flags/`, and the
+OFL-*.txt files inside `assets/fonts/`, intact.
