@@ -7621,7 +7621,7 @@ img.lb-list__icon--round { object-fit: cover; }
   border-left: var(--lb-border-width-medium) solid var(--lb-action-border-primary-default);
   background: color-mix(in srgb, var(--lb-action-bg-primary-default) 12%, var(--lb-surface-bg-default));
   color: var(--lb-fg-default);
-  border-radius: var(--lb-radius-field);
+  border-radius: min(var(--lb-radius-field), var(--lb-radius-surface)); /* capped like the event block: the time sits in the corner */
   padding: var(--lb-size-0-5x) var(--lb-size-1x);
   font-family: var(--lb-t-caption-m-font-family);
   font-size: var(--lb-t-caption-m-font-size);

@@ -2389,9 +2389,9 @@ already matches. "Change" = the library must be updated.
   instead of 4 in the default theme). The checkbox has no semantic
   radius that fits every theme, so a note is the safer choice there. No
   plugin action, no new token.
-- **4 tall parts in a Pill theme.** Same case, capped at `radius/surface`
-  in code: the color picker area and the calendar week event
-  (`min(radius/field, radius/surface)`), the tool call code block and
+- **5 tall parts in a Pill theme.** Same case, capped at `radius/surface`
+  in code: the color picker area, the calendar week event and booking
+  slot (`min(radius/field, radius/surface)`), the tool call code block and
   the open playlist row with its menu list
   (`min(radius/interactive, radius/surface)`). Default theme: 4, nothing
   changes. Decide them together with the cover above.
