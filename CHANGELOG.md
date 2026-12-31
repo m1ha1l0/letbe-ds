@@ -51,6 +51,13 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   letbe.design logo and not under MIT or the icon licenses, like the files
   in `assets/brand/`.
 
+- **Fixed: Line Chart labels no longer run into each other on a narrow
+  chart.** The labels under the chart were thinned by the number of
+  points only, so 30 days on a phone drew 11 dates on top of each other.
+  The chart now also measures them and keeps 8px between neighbours. The
+  first and last labels stay, and the one before the last goes when the
+  2 would touch. Charts with room keep the same labels as before.
+
 ## [1.28.1] — 2026-12-15
 
 Patch: one theme editor fix. Themes saved before v1.28.0 now get the

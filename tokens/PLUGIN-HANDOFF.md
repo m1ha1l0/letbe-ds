@@ -2370,3 +2370,6 @@ already matches. "Change" = the library must be updated.
   on, the plot leaves room for the label above the tallest bar (or
   right of the longest). Reference: the "Value labels" demo on
   letbe.design/bar-chart/. Verify Light + Dark.
+- **Line Chart label thinning.** Behaviour only: nothing to change in
+  the library. A narrow `line-chart` frame shows fewer dates, so none
+  touch.

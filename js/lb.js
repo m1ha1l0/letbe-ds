@@ -3488,11 +3488,9 @@ const LB = (() => {
         parts.push(`<text x="${pad.left - 8}" y="${yAt(t) + 4}" text-anchor="end" class="lb-line-chart__axis-label">${fmtTick(t)}</text>`);
       });
 
-      // X-axis category labels — thin out if there are many to avoid overlap.
-      const labelStep = Math.max(1, Math.ceil(n / 10));
-      this.x.forEach((label, i) => {
-        if (i % labelStep !== 0 && i !== n - 1) return;
-        parts.push(`<text x="${xAt(i)}" y="${pad.top + innerH + 18}" text-anchor="middle" class="lb-line-chart__axis-label">${label}</text>`);
+      // X-axis category labels — at most ~10, and fewer when they would touch.
+      this._xLabelIndexes(xAt).forEach((i) => {
+        parts.push(`<text x="${xAt(i)}" y="${pad.top + innerH + 18}" text-anchor="middle" class="lb-line-chart__axis-label">${this.x[i]}</text>`);
       });
 
       // Render in three passes so a later series's area never overpaints
@@ -3546,6 +3544,49 @@ const LB = (() => {
 
       this._svg.innerHTML = parts.join('');
       this._wireTooltip();
+    }
+
+    // Which x labels to draw: every k-th plus the last one. k starts at the
+    // point count alone (about 10 labels) and grows until the widest drawn
+    // label fits its share of the axis with 8px to spare. The label before
+    // the last one goes when those 2 would touch.
+    _xLabelIndexes(xAt) {
+      const n = this.x.length;
+      if (n < 2) return n ? [0] : [];
+      const gap = 8;
+      const spacing = xAt(1) - xAt(0);
+      const widths = new Map();
+      let step = Math.max(1, Math.ceil(n / 10));
+      let idx;
+      for (;;) {
+        idx = [];
+        for (let i = 0; i < n; i += step) idx.push(i);
+        if (idx[idx.length - 1] !== n - 1) idx.push(n - 1);
+        this._measureXLabels(idx.filter((i) => !widths.has(i)), widths);
+        const widest = Math.max(...idx.map((i) => widths.get(i)));
+        const need = Math.min(n - 1, Math.ceil((widest + gap) / spacing));
+        if (need <= step) break;
+        step = need;
+      }
+      const last = idx[idx.length - 1];
+      const prev = idx[idx.length - 2];
+      if (xAt(last) - xAt(prev) < (widths.get(last) + widths.get(prev)) / 2 + gap) idx.splice(-2, 1);
+      return idx;
+    }
+
+    // Rendered widths of the given x labels, written into `widths`. Falls
+    // back to an estimate when the chart is not laid out yet.
+    _measureXLabels(idx, widths) {
+      if (!idx.length) return;
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.innerHTML = idx.map((i) => `<text class="lb-line-chart__axis-label">${this.x[i]}</text>`).join('');
+      this._svg.appendChild(g);
+      idx.forEach((i, k) => {
+        let w = 0;
+        try { w = g.children[k].getBBox().width; } catch (e) { /* not rendered yet */ }
+        widths.set(i, w > 0 ? w : String(this.x[i]).length * 7);
+      });
+      g.remove();
     }
 
     _valueExtent() {
