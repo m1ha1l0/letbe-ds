@@ -317,10 +317,11 @@ All bundled media lives under `assets/`:
 
 - **`assets/icons/`** — 246 SVG icons: [Lucide](https://lucide.dev/) outlined/filled set (ISC) plus one Lucide-style custom (`square-rounded.svg`), brand logos from [Simple Icons](https://simpleicons.org/) (CC0 code; logos remain trademarks of their owners) and `slack.svg` from [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT) — full details in [THIRD-PARTY-LICENSES.md](./THIRD-PARTY-LICENSES.md)
 - **`assets/flags/`** — 250 flags (ISO 3166-1 alpha-2 + XK), [circle-flags by HatScripts](https://github.com/HatScripts/circle-flags) (MIT)
+- **`assets/fonts/`**: Inter 4.001 and Roboto Mono 3.001, variable WOFF2 (Latin and Latin Extended), both under the [SIL Open Font License 1.1](./assets/fonts/OFL-Inter.txt), not MIT. Each font's license file sits next to it.
 - **`assets/avatars/`** — local avatar images used in the Avatar demos
 - **`assets/brand/`** — letbe.design logo, mark, favicon
 
-See [`THIRD-PARTY-LICENSES.md`](./THIRD-PARTY-LICENSES.md) for full license texts. If you fork the DS, keep the `LICENSE.txt` files in `assets/icons/` and `assets/flags/` intact — that is the only thing the source licenses ask of you.
+See [`THIRD-PARTY-LICENSES.md`](./THIRD-PARTY-LICENSES.md) for full license texts. If you fork the DS, keep the `LICENSE.txt` files in `assets/icons/` and `assets/flags/` and the `OFL-*.txt` files in `assets/fonts/` intact. That is the only thing the source licenses ask of you.
 
 ## Re-vendoring flags
 
@@ -396,6 +397,6 @@ Google Fonts family in the theme editor). Full statement on the gallery's
 letbe-ds is **[MIT](./LICENSE)** — the source (CSS, JS, tokens, docs) AND the
 demo media, including the Letbe music tracks. Free for any use, commercial
 included. The only exclusions are the **letbe brand** (name, logo, mark) and
-bundled third-party assets (icons, flags), which keep their original
-permissive licenses — see [NOTICE](./NOTICE) and
+bundled third-party assets (icons, flags, fonts), which keep their original
+licenses — see [NOTICE](./NOTICE) and
 [THIRD-PARTY-LICENSES.md](./THIRD-PARTY-LICENSES.md).

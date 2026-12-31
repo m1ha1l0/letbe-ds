@@ -30,6 +30,13 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   `labels`. New demo on the Bar Chart page. (Reasoning Trainer
   finding 6)
 
+- **Fixed: license files for the bundled fonts.** `assets/fonts/` now
+  ships `OFL-Inter.txt` and `OFL-RobotoMono.txt`, the SIL Open Font
+  License 1.1 with each font's copyright line, as the license asks for
+  every copy. THIRD-PARTY-LICENSES.md lists both fonts, and NOTICE and
+  the README no longer count them under MIT. If you vendor
+  `assets/fonts/`, copy the two new files with it.
+
 ## [1.28.1] — 2026-12-15
 
 Patch: one theme editor fix. Themes saved before v1.28.0 now get the

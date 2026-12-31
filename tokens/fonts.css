@@ -7,7 +7,10 @@
    host is a data transfer of the visitor's IP. Same-origin is faster,
    works offline, and keeps the gallery tracking-free. The theme editor's
    font picker still fetches other families from Google Fonts — but only
-   when a visitor chooses one, which is the right place for that request. */
+   when a visitor chooses one, which is the right place for that request.
+
+   License: both fonts are under the SIL Open Font License 1.1, not MIT.
+   Copy assets/fonts/OFL-Inter.txt and OFL-RobotoMono.txt with the fonts. */
 
 @font-face {
   font-family: "Inter";
