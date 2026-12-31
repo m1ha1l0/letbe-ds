@@ -2373,3 +2373,8 @@ already matches. "Change" = the library must be updated.
 - **Line Chart label thinning.** Behaviour only: nothing to change in
   the library. A narrow `line-chart` frame shows fewer dates, so none
   touch.
+- **Phone and touch fixes.** No new tokens. Check: a bottom bar item in
+  the library app shell centres its label text, so a 2-line label sits
+  under its icon. The rest is behaviour only (hover fills on touch
+  screens, 16px text in small fields on phones, playlist handles and
+  actions always visible on touch). Library small fields keep `body/s`.

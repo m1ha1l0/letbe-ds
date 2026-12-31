@@ -1697,7 +1697,12 @@ button.lb-link { background: none; border: 0; padding: 0; text-align: start; }
   white-space: nowrap;
   transition: background-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui);
 }
-.lb-nav__item:hover:not(.lb-nav__item--disabled) { background-color: var(--lb-action-bg-ghost-hover); }
+/* Row hover fills (nav, lists, menus, shell, header links, playlist) apply
+   only where a mouse can hover. A touch screen keeps the last tapped spot
+   hovered, so the fill would stay on and read as a second selected row. */
+@media (hover: hover) and (pointer: fine) {
+  .lb-nav__item:hover:not(.lb-nav__item--disabled) { background-color: var(--lb-action-bg-ghost-hover); }
+}
 .lb-nav__item:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
 .lb-nav__item--disabled { color: var(--lb-fg-disabled); cursor: default; pointer-events: none; }
 
@@ -3270,8 +3275,10 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    value — dropped to keep one source of truth. The danger override
    below remains because destructive actions still want the warmer
    tint instead of the neutral hover. */
-.lb-menu .lb-list__item--danger:hover:not(.lb-list__item--disabled):not([aria-disabled="true"]) {
-  background: var(--lb-bg-danger-subtle);
+@media (hover: hover) and (pointer: fine) {
+  .lb-menu .lb-list__item--danger:hover:not(.lb-list__item--disabled):not([aria-disabled="true"]) {
+    background: var(--lb-bg-danger-subtle);
+  }
 }
 
 .lb-menu-wrapper { position: relative; display: inline-flex; }
@@ -4046,7 +4053,9 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
   border-top: none;
 }
 .lb-media__playlist-panel .lb-media__track { color: var(--lb-fg-inverse-strong); }
-.lb-media__playlist-panel .lb-media__track:hover:not(.lb-media__track--active) { background: color-mix(in srgb, var(--lb-fg-inverse-strong) 15%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  .lb-media__playlist-panel .lb-media__track:hover:not(.lb-media__track--active) { background: color-mix(in srgb, var(--lb-fg-inverse-strong) 15%, transparent); }
+}
 
 /* Playlist (optional variant) — a [data-lb-media-playlist] list of
    click-to-play tracks. Reuses ghost-hover + accent-muted tokens so it
@@ -4057,7 +4066,9 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    pointer moves onto the absolutely-positioned action buttons (share /
    favourite / more) sitting on top of the row. The :not(--active) guard
    keeps the active-row's accent background winning over hover. */
-.lb-media__playlist > li:hover .lb-media__track:not(.lb-media__track--active) { background: var(--lb-bg-bolder); }
+@media (hover: hover) and (pointer: fine) {
+  .lb-media__playlist > li:hover .lb-media__track:not(.lb-media__track--active) { background: var(--lb-bg-bolder); }
+}
 .lb-media__track:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: calc(-1 * var(--lb-border-width-medium)); }
 .lb-media__track--active { background: var(--lb-action-bg-selected); color: var(--lb-action-fg-selected); }
 .lb-media__track-index { font-variant-numeric: tabular-nums; color: var(--lb-fg-muted); min-width: 1.5rem; text-align: center; }
@@ -4081,8 +4092,10 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 /* Duration only fades when there are per-row actions to take its place
    (scoped via :has() so rows without actions — e.g. the compact demo
    playlist — keep their duration visible on hover). */
-.lb-media__playlist > li:has(.lb-media__track-actions):hover .lb-media__track-dur,
-.lb-media__playlist > li:has(.lb-media__track-actions):focus-within .lb-media__track-dur { opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .lb-media__playlist > li:has(.lb-media__track-actions):hover .lb-media__track-dur,
+  .lb-media__playlist > li:has(.lb-media__track-actions):focus-within .lb-media__track-dur { opacity: 0; }
+}
 /* Lift the row whose menu is open above sibling rows (otherwise later
    rows' content paints above the open dropdown panel). */
 .lb-media__playlist > li:focus-within { z-index: 5; }
@@ -4170,7 +4183,9 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    bg-bolder card). Inner panel-list keeps its surface bg regardless. */
 .lb-media__playlist > li.lb-media__playlist-li--expanded:has(> .lb-media__track--active) { background: var(--lb-action-bg-selected); }
 .lb-media__playlist > li.lb-media__playlist-li--expanded .lb-media__track-actions { opacity: 1; pointer-events: auto; }
-.lb-media__playlist > li.lb-media__playlist-li--expanded .lb-media__track-dur { opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .lb-media__playlist > li.lb-media__playlist-li--expanded .lb-media__track-dur { opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) { .lb-media__track-panel { transition: none; } }
 /* Unify the three action buttons (share / favourite / overflow trigger)
    so the LB.Menu trigger's default styling doesn't make it look different
@@ -4180,6 +4195,24 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-media__track-actions .lb-icon-btn:hover,
 .lb-media__track-actions .lb-menu__trigger.lb-icon-btn:hover { background: var(--lb-action-bg-ghost-hover); color: var(--lb-fg-default); }
 .lb-media__track--active .lb-media__track-dur { color: var(--lb-fg-accent-muted); }
+/* Touch: no hover to reveal them, so the grip and the row actions always
+   show. The actions stand beside the track instead of over it, so they
+   never cover the title, and the duration stays while there is room. The
+   row carries the active and dragged fill, so it runs behind both. */
+@media (hover: none), (pointer: coarse) {
+  .lb-media__track-drag { opacity: 0.7; pointer-events: auto; }
+  .lb-media__playlist[data-lb-media-playlist-reorderable] > li > .lb-media__track { padding-left: var(--lb-size-5x); }
+  .lb-media__playlist > li:has(> .lb-media__track-actions) { display: flex; flex-wrap: wrap; border-radius: var(--lb-radius-interactive); }
+  .lb-media__playlist > li:has(> .lb-media__track-actions) > .lb-media__track { flex: 1 1 0; width: auto; min-width: 0; }
+  .lb-media__playlist > li:has(> .lb-media__track-actions) > .lb-media__track-panel { flex: 0 0 100%; }
+  .lb-media__playlist > li > .lb-media__track-actions { position: static; flex: none; margin-right: var(--lb-size-2x); opacity: 1; pointer-events: auto; }
+  .lb-media__playlist > li:has(> .lb-media__track-actions):has(> .lb-media__track--active) { background: var(--lb-action-bg-selected); }
+  .lb-media__playlist > li.lb-media__playlist-li--dragging:has(> .lb-media__track-actions) { background: var(--lb-bg-bolder); box-shadow: var(--lb-shadow-dropdown); }
+  .lb-media__playlist > li.lb-media__playlist-li--dragging:has(> .lb-media__track-actions) > .lb-media__track { box-shadow: none; }
+  @container (max-width: 480px) {
+    .lb-media__playlist > li:has(> .lb-media__track-actions) .lb-media__track-dur { display: none; }
+  }
+}
 
 /* ═══════════════════════════════════════════════════════════
    TIMELINE
@@ -5356,6 +5389,18 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 }
 .lb-multi-select--small  { min-height: 2rem;   padding: var(--lb-size-0-5x) var(--lb-size-2x); font-size: var(--lb-t-body-s-font-size); }
 .lb-multi-select--medium { min-height: 2.5rem; padding: var(--lb-size-1x)   var(--lb-size-3x); }
+/* Small fields on a phone, either way up: 16px text. iPhone Safari zooms the
+   page when a field with smaller text gets focus. The button-like triggers
+   (select, date picker, multi-select) follow, so a row of small fields keeps
+   one text size. Heights stay the same. */
+@media (pointer: coarse) and (max-width: 768px), (pointer: coarse) and (max-height: 500px) {
+  .lb-input--small,
+  .lb-number-wrap--sm .lb-number,
+  .lb-select--small,
+  .lb-dropdown--small,
+  .lb-datepicker-trigger--small,
+  .lb-multi-select--small { font-size: max(16px, var(--lb-t-body-s-font-size)); /* design-intent: iOS focus-zoom threshold */ }
+}
 .lb-multi-select:focus-visible { border-color: var(--lb-field-border-focus); outline: var(--lb-border-width-medium) solid var(--lb-field-border-focus); outline-offset: var(--lb-size-0-5x); }
 .lb-multi-select[aria-disabled="true"] { background: var(--lb-field-bg-disabled); border-color: var(--lb-field-border-disabled); color: var(--lb-field-fg-disabled); cursor: default; }
 .lb-multi-select--error { border-color: var(--lb-field-border-error); }
@@ -5475,8 +5520,10 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
   text-decoration: none;
   font-family: inherit;
 }
-.lb-list__item:hover:not(.lb-list__item--disabled):not([aria-disabled="true"]) {
-  background: var(--lb-bg-bolder);
+@media (hover: hover) and (pointer: fine) {
+  .lb-list__item:hover:not(.lb-list__item--disabled):not([aria-disabled="true"]) {
+    background: var(--lb-bg-bolder);
+  }
 }
 .lb-list__item--active {
   background: var(--lb-bg-bolder);
@@ -5491,7 +5538,9 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 }
 .lb-list__item--selected .lb-list__check { visibility: visible; }
 .lb-list__item--danger { color: var(--lb-fg-danger); }
-.lb-list__item--danger:hover:not(.lb-list__item--disabled):not([aria-disabled="true"]) { background: var(--lb-bg-danger-subtle); }
+@media (hover: hover) and (pointer: fine) {
+  .lb-list__item--danger:hover:not(.lb-list__item--disabled):not([aria-disabled="true"]) { background: var(--lb-bg-danger-subtle); }
+}
 .lb-list__item--disabled,
 .lb-list__item[aria-disabled="true"] {
   color: var(--lb-fg-disabled);
@@ -9335,7 +9384,9 @@ img.lb-list__icon--round { object-fit: cover; }
   cursor: pointer;
   white-space: nowrap;
 }
-.lb-header__link:hover { background: var(--lb-action-bg-ghost-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .lb-header__link:hover { background: var(--lb-action-bg-ghost-hover); }
+}
 .lb-header__link:focus-visible { outline: var(--lb-border-width-action) solid var(--lb-border-focus); outline-offset: calc(-1 * var(--lb-size-0-5x)); }
 /* Active page — never colour-only: themes may map selected ink to the
    default ink (mono themes do), which would leave the current page
@@ -10099,11 +10150,16 @@ img.lb-list__icon--round { object-fit: cover; }
   /* Eases with the sidebar width, so the icon glides into its rail spot. */
   transition: padding var(--lb-animation-dur-normal) var(--lb-animation-ease-ui);
 }
-.lb-shell__item:hover { background: var(--lb-action-bg-ghost-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .lb-shell__item:hover { background: var(--lb-action-bg-ghost-hover); }
+}
 .lb-shell__item:focus-visible { outline: var(--lb-border-width-action) solid var(--lb-border-focus); outline-offset: calc(-1 * var(--lb-size-0-5x)); }
 .lb-shell__item--active { background: var(--lb-action-bg-selected); color: var(--lb-action-fg-selected); }
 .lb-shell__item-icon { display: inline-flex; flex-shrink: 0; width: var(--lb-size-5x); height: var(--lb-size-5x); color: var(--lb-fg-muted); /* icons one step muted */ }
-.lb-shell__item--active .lb-shell__item-icon, .lb-shell__item:hover .lb-shell__item-icon { color: inherit; }
+.lb-shell__item--active .lb-shell__item-icon { color: inherit; }
+@media (hover: hover) and (pointer: fine) {
+  .lb-shell__item:hover .lb-shell__item-icon { color: inherit; }
+}
 .lb-shell__item-icon svg { width: 100%; height: 100%; }
 .lb-shell__item-label { flex: 1; overflow: hidden; text-overflow: ellipsis; }
 .lb-shell__item-chevron { display: inline-flex; flex-shrink: 0; width: var(--lb-size-4x); height: var(--lb-size-4x); transition: transform var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
@@ -10424,6 +10480,9 @@ img.lb-list__icon--round { object-fit: cover; }
   .lb-shell--mobile-bar .lb-shell__sidebar, 
   .lb-shell--mobile-bar:not(.lb-shell--panel-open) .lb-shell__scrim { display: none; }
   .lb-shell--mobile-bar { flex-direction: column; }
+  /* In a column the main area must be allowed to shrink, or it grows to
+     its content's height, pushes the bar off the screen and never scrolls. */
+  .lb-shell--mobile-bar .lb-shell__main { min-height: 0; }
   .lb-shell--mobile-bar .lb-shell__bottombar {
     display: flex;
     align-items: stretch;
@@ -10439,6 +10498,7 @@ img.lb-list__icon--round { object-fit: cover; }
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center; /* a label that wraps to 2 lines stays under its icon */
     gap: var(--lb-size-0-5x);
     flex: 1;
     padding: var(--lb-size-1x);
@@ -10447,10 +10507,12 @@ img.lb-list__icon--round { object-fit: cover; }
     font-size: var(--lb-t-caption-s-font-size);
     text-decoration: none;
   }
-  .lb-shell__bottombar-item:hover { background: var(--lb-action-bg-ghost-hover); }
   .lb-shell__bottombar-item:focus-visible { outline: var(--lb-border-width-action) solid var(--lb-border-focus); outline-offset: calc(-1 * var(--lb-size-0-5x)); }
   .lb-shell__bottombar-item--active { color: var(--lb-fg-accent); }
   .lb-shell__bottombar-item [data-lb-icon] { width: var(--lb-size-5x); height: var(--lb-size-5x); display: inline-flex; }
+}
+@media (hover: hover) and (pointer: fine) and (max-width: 768px) {
+  .lb-shell__bottombar-item:hover { background: var(--lb-action-bg-ghost-hover); }
 }
 @media (min-width: 769px) {
   .lb-shell:not(.lb-shell--panel-open) .lb-shell__scrim { display: none !important; }

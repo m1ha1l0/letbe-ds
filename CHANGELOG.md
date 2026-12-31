@@ -58,6 +58,23 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   first and last labels stay, and the one before the last goes when the
   2 would touch. Charts with room keep the same labels as before.
 
+- **Fixed: 5 phone and touch bugs.** Nothing changes with a mouse.
+  - App Shell with `--mobile-bar`: long content now scrolls. It used to
+    push the bottom bar off the screen and could not be scrolled.
+  - App Shell bottom bar: a label that wraps to 2 lines is centred under
+    its icon.
+  - Hover fills on the bottom bar, sidebar items, Navigation, header
+    links, List, Menu and playlist rows apply only where a mouse can
+    hover. On a touch screen the last tapped row stayed lit and looked
+    like a second selected one.
+  - Small fields (Input, Number Input, Select, Dropdown, Multi-Select and
+    Date Picker) show 16px text on phones, either way up, so iPhone no
+    longer zooms the page on focus. Their height stays 32px.
+  - Media Player playlist: the drag handles and row actions always show
+    on touch screens, where they were invisible and could not be used.
+    The actions stand beside the title, and the duration stays while
+    there is room (over 480px).
+
 ## [1.28.1] — 2026-12-15
 
 Patch: one theme editor fix. Themes saved before v1.28.0 now get the
