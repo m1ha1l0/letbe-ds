@@ -2349,11 +2349,11 @@ library already matches. "Change" = the library must be updated.
   match their values (92% = 92% of the track), not scaled so the
   largest fills the row.
 
-### 57. Block 3b additions (unreleased, next minor) — library check list — no plugin action
+### 57. v1.29.0 additions — library check list — no plugin action
 
-Block 3b of the consumer findings, built on existing tokens. One entry
-per slice, added as each slice lands. "Check" = confirm the library
-already matches. "Change" = the library must be updated.
+Released 2026-12-31, built on existing tokens. One entry per change.
+"Check" = confirm the library already matches. "Change" = the library
+must be updated.
 
 - **Chart axis `min`, `max`, `integer` (slice 1).** Behaviour only:
   nothing to change in the library. Axis numbers on the library

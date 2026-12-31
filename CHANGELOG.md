@@ -5,6 +5,13 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+## [1.29.0] — 2026-12-31
+
+Charts get axis limits and value labels. Phones and touch screens get 5
+fixes, and themes with pill buttons keep the right shape in 7 parts. The
+fonts and icons now ship their license files. No new tokens, and nothing
+to change in your markup.
+
 - **New: chart axis options `min`, `max` and `integer`.** Line Chart:
   `"min"` and `"max"` set the y range, so a rating from 1 to 10 no
   longer starts at 0. Ticks land on both ends when a round step allows
