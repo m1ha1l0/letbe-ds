@@ -159,7 +159,7 @@ decision is reversed), **no fit** (no size exists).
 
 | ID | Part | Code | Should be | How it differs | Swap |
 |---|---|---|---|---|---|
-| B1 | `.lb-toast__action` | 4654-4674; lb.js 7030 | secondary small (as banner actions on the same tints) | `currentColor` 16% fill and 42% border, `currentColor` ring. Reads as a grey chip next to sites' outlined secondary buttons (Heartshuffle finding toast-action-filled) and cannot follow the button tokens or a theme | owner: the comment at 4649-4653 says "deliberately not .lb-btn" |
+| B1 | `.lb-toast__action` | 4654-4674; lb.js 7030 | secondary small (as banner actions on the same tints) | `currentColor` 16% fill and 42% border, `currentColor` ring. Reads as a grey chip next to sites' outlined secondary buttons (finding toast-action-filled) and cannot follow the button tokens or a theme | owner: the comment at 4649-4653 says "deliberately not .lb-btn" |
 | B2 | `.lb-media__speed` | 3475-3477, video 3698-3699 | ghost small, with a scoped inverse colour on video | 4px radius, body-s type, `size-2x` padding. Keep min-width and tabular numbers | size |
 | B3 | `.lb-code-block__action` (+ `--primary`) | 6486-6528; lb.js 5018-5029 | ghost small, Apply primary small, icon in `.lb-btn__icon` | about 22px high in a compact header and a floating toolbar, 14px icon | owner (22 to 32px, the biggest visual change) |
 | B4 | `.lb-code-block__copy` (legacy) | 6534-6557 | as B3 | duplicate of B3 for old markup | with B3 |

@@ -597,7 +597,7 @@ lines.push('}');
 // Generate a block that overrides L2 semantic (fg/bg/border) for dark theme.
 // Applied under both [data-theme="dark"] selector AND @media (prefers-color-scheme: dark) at :root level.
 //
-// SECTION-SCOPING FIX (Vatroslav finding V8, 2026-07-15):
+// SECTION-SCOPING FIX (finding V8, 2026-07-15):
 // CSS custom properties substitute their var() references at the element
 // they are DECLARED on. Alias tokens declared only in :root (e.g.
 // --lb-surface-bg-default: var(--lb-bg-default), or the L3 action/field

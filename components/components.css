@@ -34,7 +34,7 @@
    demo pages could never reproduce what consumer pages without their
    own reset hit: content-box lb elements overflowing their wrappers
    (first surfaced as dropdown options painting a horizontal scrollbar,
-   mihailo finding 10; .lb-select and the filterable search input carry
+   finding 10; .lb-select and the filterable search input carry
    the same defect class). The DS must not borrow its box model from
    its docs shell, so lb-* declares it here.
 
@@ -2480,7 +2480,7 @@ button.lb-link { background: none; border: 0; padding: 0; text-align: start; }
 }
 /* Active — aria-checked for radiogroup, aria-pressed for button group.
    The surface fill alone sits close to the track in both themes, and in
-   dark the shadow does not show at all (MaloVocal finding 5), so the
+   dark the shadow does not show at all (finding 5), so the
    selected segment also carries a thin border-strong ring, about 3:1
    against the track in light and dark. Drawn inset so the group's scroll
    box never clips it, the same ring + shadow pairing as the interactive
@@ -2921,7 +2921,7 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 /* Panel content: no side padding so text aligns with trigger label;
    20px under the answer before the next divider. It was 32px, which
    read as an empty gap under short answers (an FAQ of 1 to 3 sentences)
-   with only the trigger's 8px above; mihailo.ink and mihailo.net both
+   with only the trigger's 8px above; two consumer sites
    cut it to 20px (2026-11-05). The answer is the content, so it reads
    in the default ink (muted is for meta). */
 .lb-accordion__panel-inner { padding: 0 0 var(--lb-size-5x); font-family: var(--lb-t-body-m-font-family); font-size: var(--lb-t-body-m-font-size); font-weight: var(--lb-t-body-m-font-weight); line-height: var(--lb-t-body-m-line-height); color: var(--lb-fg-default); }
@@ -3658,7 +3658,7 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    transport button, so the push holds whichever right-hand controls a
    page hides). Times on the button row cost 96px + 2 gaps there, which
    wrapped Shuffle, Repeat, Speed or the volume onto a third row on a
-   390px phone, worse with 48px touch buttons (mihailo.ink, 2026-11-05).
+   390px phone, worse with 48px touch buttons (2026-11-05).
    The row break is a zero-height ::after with order -1 after the
    duration; the timeline items take a negative block-end margin of one
    gap, so the zero-height line costs no second gap. Volume is the
@@ -3703,8 +3703,8 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    mouse), so 481px to 615px overflowed. LB.Media measures 1 row with
    --measuring on, which holds the bar at its 1-row floor (160px, or
    --lb-media-bar-min on the player or a parent), and adds --stacked when
-   that row would overflow: a bar squeezed to 64px reads as no bar (mihailo.ink,
-   2026-11-05). :where() keeps the specificity of the container block above,
+   that row would overflow: a bar squeezed to 64px reads as no bar
+   (2026-11-05). :where() keeps the specificity of the container block above,
    so --compact and --card still defend themselves. Keep in step with that
    block's layout rules. */
 .lb-media--measuring .lb-media__controls > .lb-media__scrubber { min-width: var(--lb-media-bar-min, calc(2 * var(--lb-size-20x))); }

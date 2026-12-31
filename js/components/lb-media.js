@@ -135,7 +135,7 @@
       }
       this._seedBtn = this._currentBtn; // the track the authored length belongs to
 
-      // Repeat-all mode (Vatroslav finding V7): when the LAST track
+      // Repeat-all mode (finding V7): when the LAST track
       // ends, wrap to track 1 and keep playing instead of stopping.
       // Opt-in via data-lb-media-loop on the root, or setLoop(true).
       this.loop = el.hasAttribute('data-lb-media-loop');

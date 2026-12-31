@@ -7635,7 +7635,7 @@ const LB = (() => {
     if (cached !== undefined) {
       // Only write on success — a failed load (cached '') must never
       // erase author-provided fallback content (e.g. a text glyph
-      // inside the element). Natireva vendoring find, 2026-08-09.
+      // inside the element). Found in a vendored copy, 2026-08-09.
       if (targetEl && cached) targetEl.innerHTML = cached;
       return cached;
     }
