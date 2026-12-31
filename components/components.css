@@ -4172,14 +4172,16 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 /* Qualified with .lb-list so this beats the base .lb-list rule (which
    defines margin:0 + padding:size-2x 0 later in the file and otherwise
    wins on equal specificity + source order). */
-.lb-media__track-panel-list.lb-list { margin: var(--lb-size-2x) var(--lb-size-4x) var(--lb-size-4x); list-style: none; padding: var(--lb-size-2x); display: flex; flex-direction: column; gap: var(--lb-size-0-5x); background: var(--lb-surface-bg-elevated); border-radius: var(--lb-radius-interactive); }
+.lb-media__track-panel-list.lb-list { margin: var(--lb-size-2x) var(--lb-size-4x) var(--lb-size-4x); list-style: none; padding: var(--lb-size-2x); display: flex; flex-direction: column; gap: var(--lb-size-0-5x); background: var(--lb-surface-bg-elevated); border-radius: min(var(--lb-radius-interactive), var(--lb-radius-surface)); }
 /* Expanded row reads as one continuous "card" wrapping the track button
    + the panel: bg on the <li> so the panel inherits it visually, plus a
    border-radius so the whole thing has a single rounded shape. Track
    button gets the same bg so it merges seamlessly (active state still
    wins via the existing --active rule). Actions stay visible + duration
-   fades, matching the hover behaviour. */
-.lb-media__playlist > li.lb-media__playlist-li--expanded { background: var(--lb-bg-bolder); border-radius: var(--lb-radius-interactive); }
+   fades, matching the hover behaviour. The corner of the row and of the
+   list in it is capped at the surface radius: they are tall, so a theme
+   with pill controls would bend them into an arch. */
+.lb-media__playlist > li.lb-media__playlist-li--expanded { background: var(--lb-bg-bolder); border-radius: min(var(--lb-radius-interactive), var(--lb-radius-surface)); }
 .lb-media__playlist > li.lb-media__playlist-li--expanded > .lb-media__track:not(.lb-media__track--active) { background: var(--lb-bg-bolder); }
 /* When the EXPANDED row is the currently-playing one, the outer card
    picks up the same --lb-action-bg-selected as the active track so the
@@ -4206,7 +4208,8 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 @media (hover: none), (pointer: coarse) {
   .lb-media__track-drag { opacity: 0.7; pointer-events: auto; }
   .lb-media__playlist[data-lb-media-playlist-reorderable] > li > .lb-media__track { padding-left: var(--lb-size-5x); }
-  .lb-media__playlist > li:has(> .lb-media__track-actions) { display: flex; flex-wrap: wrap; border-radius: var(--lb-radius-interactive); }
+  .lb-media__playlist > li:has(> .lb-media__track-actions) { display: flex; flex-wrap: wrap; }
+  .lb-media__playlist > li:not(.lb-media__playlist-li--expanded):has(> .lb-media__track-actions) { border-radius: var(--lb-radius-interactive); }
   .lb-media__playlist > li:has(> .lb-media__track-actions) > .lb-media__track { flex: 1 1 0; width: auto; min-width: 0; }
   .lb-media__playlist > li:has(> .lb-media__track-actions) > .lb-media__track-panel { flex: 0 0 100%; }
   .lb-media__playlist > li > .lb-media__track-actions { position: static; flex: none; margin-right: var(--lb-size-2x); opacity: 1; pointer-events: auto; }
@@ -6456,7 +6459,7 @@ img.lb-list__icon--round { object-fit: cover; }
   position: relative;
   width: 100%;
   aspect-ratio: 8 / 5;
-  border-radius: var(--lb-radius-field);
+  border-radius: min(var(--lb-radius-field), var(--lb-radius-surface)); /* capped: a pill corner would cut off the corner colours */
   cursor: crosshair;
   user-select: none;
   touch-action: none;
@@ -7346,7 +7349,7 @@ img.lb-list__icon--round { object-fit: cover; }
   background: color-mix(in srgb, var(--lb-cal-event-color, var(--lb-data-1)) 28%, transparent);
   border: var(--lb-border-width-thin) solid color-mix(in srgb, var(--lb-cal-event-color, var(--lb-data-1)) 60%, transparent);
   border-left: var(--lb-border-width-medium) solid var(--lb-cal-event-color, var(--lb-data-1));
-  border-radius: var(--lb-radius-field);
+  border-radius: min(var(--lb-radius-field), var(--lb-radius-surface)); /* capped: a tall block, a pill corner would cut into the text */
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -8453,7 +8456,7 @@ img.lb-list__icon--round { object-fit: cover; }
 .lb-tool-call__raw-block {
   background: var(--lb-bg-bolder);
   border: var(--lb-border-width-thin) solid var(--lb-border-muted);
-  border-radius: var(--lb-radius-interactive);
+  border-radius: min(var(--lb-radius-interactive), var(--lb-radius-surface)); /* capped: a multi-line block */
   padding: var(--lb-size-2x) var(--lb-size-3x);
   margin: 0;
   font-family: var(--lb-t-code-m-font-family, 'Roboto Mono', monospace);

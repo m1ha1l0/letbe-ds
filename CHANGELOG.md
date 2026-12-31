@@ -82,6 +82,11 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   stops at `--lb-radius-4` and the cover corner at `--lb-radius-media`
   (8px). Square, Soft and Rounded themes look exactly as before. No new
   tokens.
+- **Fixed: 4 tall parts in a theme with pill buttons.** The Color Picker
+  area, the Calendar week event, the code block in a chat tool call and
+  the open Media Player playlist row (with the menu list in it) bent
+  into an oval or an arch that cut into their content. Their corner now
+  stops at `--lb-radius-surface` (8px). Other themes are unchanged.
 
 ## [1.28.1] — 2026-12-15
 
