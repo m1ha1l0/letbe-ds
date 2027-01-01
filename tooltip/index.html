@@ -26,7 +26,7 @@
 
     <!-- ────────────────── Positions ────────────────── -->
     <h2 class="gallery-section__title">Positions</h2>
-    <p class="gallery-section__desc">Four directional placements with arrow carets pointing back at the trigger. The bubble keeps to one line up to 15rem. Near an edge it fits itself: as it opens, <code class="lb-code">LB.Tooltip</code> slides the bubble inside the nearest clipping container (a side panel, a scroll area) or the viewport, and the arrow stays on the trigger — an info icon in a panel corner needs no extra class.</p>
+    <p class="gallery-section__desc">Four directional placements with arrow carets pointing back at the trigger. The bubble keeps to one line up to 15rem. The open bubble sits above everything on the page, so a card, a side panel or a scroll area around the trigger never cuts it off. Near the window's edge <code class="lb-code">LB.Tooltip</code> slides the bubble back inside and the arrow stays on the trigger.</p>
     <div class="gallery-row" style="gap: var(--lb-size-8x); padding: var(--lb-size-6x);">
       <span class="lb-tooltip-wrap" data-lb-tooltip>
         <button class="lb-btn lb-btn--secondary lb-btn--medium">Top</button>
@@ -44,6 +44,20 @@
         <button class="lb-btn lb-btn--secondary lb-btn--medium">Right</button>
         <span class="lb-tooltip lb-tooltip--right">Tooltip on right</span>
       </span>
+    </div>
+
+    <!-- ────────────────── Inside a card ────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Inside a card</h2>
+    <p class="gallery-section__desc">A card hides what runs past its edge, but not a tooltip. When the trigger itself is <code class="lb-code">hidden</code> (a Stop button while nothing runs), the wrap leaves the layout with it.</p>
+    <div class="lb-card" style="width: 14rem;">
+      <div class="lb-card__body">
+        <span class="lb-tooltip-wrap" data-lb-tooltip>
+          <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium" aria-label="About this number">
+            <span class="lb-icon-btn__icon" data-lb-icon="info"></span>
+          </button>
+          <span class="lb-tooltip lb-tooltip--top">Counted once a day, at midnight, for the last 30 days.</span>
+        </span>
+      </div>
     </div>
 
     <!-- ────────────────── Icon button — most common use case ────────────────── -->

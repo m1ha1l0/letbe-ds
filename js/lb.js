@@ -1960,6 +1960,7 @@ const LB = (() => {
       const delayAttr = parseInt(el.dataset.lbTooltipDelay, 10);
       this.delay = Number.isFinite(delayAttr) ? delayAttr : (options.delay ?? INTERACTION.tooltipDelay);
       this._showTimer = null;
+      this._stopFollow = null;
       this._init();
     }
 
@@ -2002,23 +2003,102 @@ const LB = (() => {
     _showImmediate() {
       this._cancelTimer();
       clearTimeout(this._idleTimer);
-      this.tooltip.hidden = false;
+      const t = this.tooltip;
+      t.hidden = false;
+      this._lift();
       this._fit(); // lays the bubble out (still invisible) before it fades in
-      this.tooltip.classList.add('lb-tooltip--open');
+      t.classList.add('lb-tooltip--open');
+      if (this._lifted) this._follow();
     }
 
-    // Keep the bubble inside the nearest clipping edge (a side panel, a
-    // scroll area) or the viewport: slide it along its cross axis via
-    // --lb-tooltip-shift; the CSS moves the arrow back so it stays on
-    // the trigger. Measured while closed (laid out, only hidden) with
-    // transitions off, so opening still only slides in from the trigger.
+    // Lift the bubble into the top layer where the browser has the Popover
+    // API (the way Menu and the rail labels do), so a card's overflow:
+    // hidden, a scroll area or a z-index context can't cut it off. It
+    // keeps its place in the DOM. Without the API, or on a bubble with no
+    // placement class, it stays absolute in its wrap.
+    _lift() {
+      const t = this.tooltip;
+      this._side = ['top', 'bottom', 'left', 'right'].find((side) => t.classList.contains(`lb-tooltip--${side}`));
+      this._lifted = typeof t.showPopover === 'function' && !!this._side && t.isConnected;
+      if (!this._lifted) return;
+      if (!t.hasAttribute('popover')) t.setAttribute('popover', 'manual');
+      if (!t.matches(':popover-open')) t.showPopover();
+      this._place(this.wrap.getBoundingClientRect());
+    }
+
+    // The bubble's fixed left and top are the middle of the wrap's edge on
+    // the tooltip's side; the CSS moves it out from there. Divided by CSS
+    // zoom, which scales the lengths set on the bubble too.
+    _place(a) {
+      const t = this.tooltip;
+      const zoom = t.currentCSSZoom || 1;
+      const x = this._side === 'left' ? a.left : this._side === 'right' ? a.right : a.left + a.width / 2;
+      const y = this._side === 'top' ? a.top : this._side === 'bottom' ? a.bottom : a.top + a.height / 2;
+      t.style.left = `${x / zoom}px`;
+      t.style.top = `${y / zoom}px`;
+    }
+
+    // While open, a lifted bubble follows its trigger: every frame while
+    // the trigger moves (scroll, a sidebar that slides, a card that lifts
+    // on hover), 4 checks a second once it is still. It closes when the
+    // trigger is hidden, removed or scrolled out of sight.
+    _follow() {
+      if (this._stopFollow) this._stopFollow();
+      let raf = 0;
+      let timer = 0;
+      let still = 0;
+      let last = this.wrap.getBoundingClientRect();
+      const step = () => {
+        raf = timer = 0;
+        const a = this.wrap.getBoundingClientRect();
+        if (!this.wrap.isConnected || (!a.width && !a.height)) { this._hide(); return; }
+        if (a.left !== last.left || a.top !== last.top || a.width !== last.width || a.height !== last.height) {
+          const c = clipRectOf(this.wrap);
+          if (a.bottom <= c.top || a.top >= c.bottom || a.right <= c.left || a.left >= c.right) { this._hide(); return; }
+          last = a;
+          still = 0;
+          this._place(a);
+          this._fit();
+        } else {
+          still += 1;
+        }
+        if (still < 20) raf = requestAnimationFrame(step);
+        else timer = setTimeout(step, 250);
+      };
+      const wake = () => {
+        still = 0;
+        if (raf) return;
+        clearTimeout(timer);
+        raf = requestAnimationFrame(step);
+      };
+      window.addEventListener('scroll', wake, true);
+      window.addEventListener('resize', wake);
+      this._triggerEl.addEventListener('click', wake);
+      this._stopFollow = () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(timer);
+        window.removeEventListener('scroll', wake, true);
+        window.removeEventListener('resize', wake);
+        this._triggerEl.removeEventListener('click', wake);
+        this._stopFollow = null;
+      };
+      wake();
+    }
+
+    // Keep the bubble inside the window (not lifted: inside the nearest
+    // clipping edge too, a side panel or a scroll area): slide it along
+    // its cross axis via --lb-tooltip-shift; the CSS moves the arrow back
+    // so it stays on the trigger. Measured while closed (laid out, only
+    // hidden) with transitions off, so opening still only slides in from
+    // the trigger.
     _fit() {
       const t = this.tooltip;
+      const de = document.documentElement;
       const vertical = t.classList.contains('lb-tooltip--left') || t.classList.contains('lb-tooltip--right');
       t.style.transition = 'none';
       t.style.setProperty('--lb-tooltip-shift', '0px');
       const r = t.getBoundingClientRect();
-      const c = clipRectOf(t);
+      const c = this._lifted ? { left: 0, top: 0, right: de.clientWidth, bottom: de.clientHeight } : clipRectOf(t);
       const gutter = 8;
       const lo = vertical ? r.top : r.left;
       const hi = vertical ? r.bottom : r.right;
@@ -2030,7 +2110,7 @@ const LB = (() => {
       // The arrow (6px half-width plus the corner) has to stay on the bubble.
       const room = Math.max(0, (vertical ? r.height : r.width) / 2 - 14);
       shift = Math.max(-room, Math.min(room, shift));
-      t.style.setProperty('--lb-tooltip-shift', `${Math.round(shift)}px`);
+      t.style.setProperty('--lb-tooltip-shift', `${Math.round(shift / (t.currentCSSZoom || 1))}px`);
       void t.offsetWidth;
       t.style.transition = '';
     }
@@ -2040,12 +2120,15 @@ const LB = (() => {
       const t = this.tooltip;
       if (!t.classList.contains('lb-tooltip--open')) return;
       t.classList.remove('lb-tooltip--open');
-      // Leave the layout once the fade-out ends (the first transition
-      // listed is opacity; 0 under reduced motion).
+      // Leave the layout (and the top layer) once the fade-out ends (the
+      // first transition listed is opacity; 0 under reduced motion).
       const ms = (parseFloat(getComputedStyle(t).transitionDuration) || 0) * 1000;
       clearTimeout(this._idleTimer);
       this._idleTimer = setTimeout(() => {
-        if (!t.classList.contains('lb-tooltip--open')) t.hidden = true;
+        if (t.classList.contains('lb-tooltip--open')) return;
+        if (this._stopFollow) this._stopFollow();
+        unfloatHide(t);
+        t.hidden = true;
       }, ms);
     }
 
@@ -3014,6 +3097,24 @@ const LB = (() => {
     }
     return tip;
   }
+  // Centre the box above the pointer, kept inside the chart, so a card
+  // around it never cuts the first and last values off. With no room
+  // above (the top bar of a short chart) it goes under the pointer. A
+  // chart narrower than the box uses the room around it.
+  function _placeChartTooltip(host, tip, e) {
+    const h = host.getBoundingClientRect();
+    const t = tip.getBoundingClientRect();
+    const c = clipRectOf(tip);
+    const wide = t.width <= h.width;
+    const lo = Math.max(c.left, wide ? h.left : c.left) + t.width / 2;
+    const hi = Math.min(c.right, wide ? h.right : c.right) - t.width / 2;
+    const x = Math.max(lo, Math.min(e.clientX, hi));
+    const above = e.clientY - t.height - 8 >= c.top;
+    const below = e.clientY + t.height + 20 <= c.bottom;
+    tip.classList.toggle('lb-chart-tooltip--below', !above && below);
+    tip.style.left = `${x - h.left}px`;
+    tip.style.top = `${e.clientY - h.top}px`;
+  }
   // Gap (px) used between adjacent same-color regions inside charts —
   // grouped bar siblings, stacked segments, donut arcs. Reads from the
   // L1 size token --lb-size-0-5x (2px) so the gap stays in lockstep
@@ -3362,13 +3463,7 @@ const LB = (() => {
       this._positionTooltip(e);
     }
 
-    _positionTooltip(e) {
-      const hostRect = this.el.getBoundingClientRect();
-      const x = e.clientX - hostRect.left;
-      const y = e.clientY - hostRect.top;
-      this._tooltip.style.left = `${x}px`;
-      this._tooltip.style.top = `${y}px`;
-    }
+    _positionTooltip(e) { _placeChartTooltip(this.el, this._tooltip, e); }
 
     _hideTooltip() {
       this._tooltip.dataset.visible = 'false';
@@ -3658,11 +3753,7 @@ const LB = (() => {
       this._positionTooltip(e);
     }
 
-    _positionTooltip(e) {
-      const hostRect = this.el.getBoundingClientRect();
-      this._tooltip.style.left = `${e.clientX - hostRect.left}px`;
-      this._tooltip.style.top = `${e.clientY - hostRect.top}px`;
-    }
+    _positionTooltip(e) { _placeChartTooltip(this.el, this._tooltip, e); }
 
     _hideTooltip() { this._tooltip.dataset.visible = 'false'; }
 

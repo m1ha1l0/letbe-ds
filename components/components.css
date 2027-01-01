@@ -3409,6 +3409,9 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    ═══════════════════════════════════════════════════════════ */
 
 .lb-tooltip-wrap { position: relative; display: inline-flex; }
+/* A hidden trigger (a Stop button while nothing runs) takes its wrap with
+   it, so the gaps of a row around it close up. */
+.lb-tooltip-wrap:has(> [hidden]:first-child) { display: none; }
 
 /* Tooltip surface — uses opacity + visibility for animation (display:none
    would cancel transitions). Small slide-in from the trigger gives the
@@ -3467,8 +3470,8 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 }
 
 /* --lb-tooltip-shift (set by LB.Tooltip as it opens) slides the bubble
-   along its cross axis to stay inside the nearest clipping edge or the
-   viewport; the arrow moves the other way, so it stays on the trigger. */
+   along its cross axis to stay inside the window; the arrow moves the
+   other way, so it stays on the trigger. */
 
 /* Top: tooltip above trigger, arrow points down */
 .lb-tooltip--top {
@@ -3529,6 +3532,23 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
   border-width: 6px 6px 6px 0; /* design-intent: triangle pseudo-border arrow */
   border-right-color: var(--lb-fg-default);
 }
+
+/* Lifted (LB.Tooltip, in browsers with the Popover API): the open bubble
+   sits in the top layer, so a card's overflow: hidden, a scroll area or a
+   z-index context can't cut it off. The script sets left and top to the
+   middle of the wrap's edge on the tooltip's side, and the transforms move
+   the bubble out from there by the same gap as above. The resets undo the
+   popover defaults (inset, margin, border, and overflow, which would clip
+   the arrow). */
+.lb-tooltip-wrap .lb-tooltip[popover] { position: fixed; inset: auto; margin: 0; border: 0; overflow: visible; }
+.lb-tooltip-wrap .lb-tooltip--top[popover]    { transform: translateX(calc(-50% + var(--lb-tooltip-shift, 0px))) translateY(calc(-100% - var(--lb-size-1-5x) + var(--lb-size-1x))); }
+.lb-tooltip-wrap .lb-tooltip--bottom[popover] { transform: translateX(calc(-50% + var(--lb-tooltip-shift, 0px))) translateY(calc(var(--lb-size-1-5x) - var(--lb-size-1x))); }
+.lb-tooltip-wrap .lb-tooltip--left[popover]   { transform: translateY(calc(-50% + var(--lb-tooltip-shift, 0px))) translateX(calc(-100% - var(--lb-size-1-5x) + var(--lb-size-1x))); }
+.lb-tooltip-wrap .lb-tooltip--right[popover]  { transform: translateY(calc(-50% + var(--lb-tooltip-shift, 0px))) translateX(calc(var(--lb-size-1-5x) - var(--lb-size-1x))); }
+.lb-tooltip-wrap .lb-tooltip--top.lb-tooltip--open[popover]    { transform: translateX(calc(-50% + var(--lb-tooltip-shift, 0px))) translateY(calc(-100% - var(--lb-size-1-5x))); }
+.lb-tooltip-wrap .lb-tooltip--bottom.lb-tooltip--open[popover] { transform: translateX(calc(-50% + var(--lb-tooltip-shift, 0px))) translateY(var(--lb-size-1-5x)); }
+.lb-tooltip-wrap .lb-tooltip--left.lb-tooltip--open[popover]   { transform: translateY(calc(-50% + var(--lb-tooltip-shift, 0px))) translateX(calc(-100% - var(--lb-size-1-5x))); }
+.lb-tooltip-wrap .lb-tooltip--right.lb-tooltip--open[popover]  { transform: translateY(calc(-50% + var(--lb-tooltip-shift, 0px))) translateX(var(--lb-size-1-5x)); }
 
 /* Optional kbd-style shortcut shown inside a tooltip (e.g. "Save ⌘S"). */
 .lb-tooltip__kbd {
@@ -6290,6 +6310,8 @@ img.lb-list__icon--round { object-fit: cover; }
   white-space: nowrap;
   display: none;
 }
+/* No room above the pointer: lb.js puts the box under it. */
+.lb-chart-tooltip--below { transform: translate(-50%, var(--lb-size-5x)); }
 .lb-chart-tooltip[data-visible="true"] { display: block; }
 .lb-chart-tooltip__title {
   font-weight: var(--lb-font-weight-semibold);

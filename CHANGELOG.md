@@ -5,6 +5,37 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+- **New: toast positions.** `new LB.ToastManager({ position })` takes
+  `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`
+  or `bottom-right` (the default, as before). The option existed but did
+  nothing, so a page that already passes it sees its toasts move there.
+  The newest toast sits next to the screen edge and slides in from it,
+  and each position has its own stack.
+- **New: `--lb-toast-offset`.** The distance of the toasts from the top
+  or bottom edge (16px without it). A page with its own bottom bar sets
+  it on `:root` to lift its toasts above the bar.
+- **Toasts on small phones** were cut off on the left: by 8px on a 360px
+  screen and by 16px on 320px. They now keep 16px on both sides.
+- **Tooltips are no longer cut off** by a card, a side panel or a scroll
+  area. The open bubble is drawn above everything on the page, at the
+  same place as before, and follows its trigger when that moves. It
+  closes when the trigger is hidden or scrolls out of sight. Browsers
+  without the Popover API keep the old behaviour.
+- **Tooltip around a hidden button:** the wrap of a `hidden` trigger no
+  longer leaves an empty gap in a row.
+- **Chart tooltips stay inside the chart** (Bar Chart and Line Chart), so
+  a card no longer cuts off the first and last values. With no room above
+  the pointer the box goes under it.
+- **No page jump when an overlay closes.** Modal, Sheet, the command
+  palette, the header's phone menu and the shell's sidebar and panel give
+  focus back without scrolling the page to that element.
+- **No sideways shift with `scrollbar-gutter: stable`.** A page that
+  keeps the scrollbar's room itself no longer gets 10px of padding on top
+  while a modal, sheet or menu is open.
+- **No slit under an auto-hiding header** on screens scaled to 125% or
+  150%. `--lb-header-visible` and the `height` in `lb-header-autohide`
+  now carry the exact height, so they can hold a fraction (56.667px).
+
 ## [1.29.0] — 2026-12-31
 
 Charts get axis limits and value labels. Phones and touch screens get 5

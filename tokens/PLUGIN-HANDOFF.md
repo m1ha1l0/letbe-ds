@@ -2395,3 +2395,15 @@ must be updated.
   the open playlist row with its menu list
   (`min(radius/interactive, radius/surface)`). Default theme: 4, nothing
   changes. Decide them together with the cover above.
+
+### 58. After v1.29.0 — library check list — no plugin action
+
+Not released yet, built on existing tokens. Same format as item 57.
+
+- **Overlays (slice 4).** Behaviour and placement only: nothing to change
+  in the library. Toasts can sit in 6 places (top or bottom, each left,
+  center or right), 16 from the edges, 8 between stacked toasts, and the
+  toast component itself looks the same. In a frame, place the toast
+  instances there by hand. Tooltips and chart tooltips look the same and
+  only stop being cut off. `--lb-toast-offset` is a setting on the toast,
+  not a design token: do not register it.
