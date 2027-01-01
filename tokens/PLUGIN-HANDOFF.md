@@ -2420,3 +2420,6 @@ Not released yet, built on existing tokens. Same format as item 57.
   `action/fg-selected`. Same colour in the default theme, but themes that
   set `action/fg-selected` to the plain ink need it. In the library: bind
   the icon of the ghost On variant to `fg/accent`.
+- **Full-screen phone menu.** The space between the buttons and the icon row
+  under them is 40 (`size/10x`), was 16. Update it if the library has this
+  menu.

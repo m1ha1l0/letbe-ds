@@ -9720,6 +9720,8 @@ img.lb-list__icon--round { object-fit: cover; }
 }
 .lb-header__drawer--full .lb-header__drawer-actions .lb-btn--primary { order: -1; }
 .lb-header__drawer--full > .lb-header__drawer-footer { justify-content: center; }
+/* Full-width buttons right above a row of large icons need more air. */
+.lb-header__drawer--full > .lb-header__drawer-actions + .lb-header__drawer-footer { padding-top: var(--lb-size-10x); }
 @media (prefers-reduced-motion: no-preference) {
   .lb-header__drawer--full { animation: var(--_lb-overlay-motion, lb-overlay-fade-in) var(--lb-animation-dur-expressive) var(--lb-animation-ease-expressive); }
   .lb-header__drawer--full .lb-header__link {
