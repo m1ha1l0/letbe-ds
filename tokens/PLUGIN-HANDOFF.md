@@ -2416,10 +2416,12 @@ Not released yet, built on existing tokens. Same format as item 57.
 - **Checkbox and radio spacing.** Code now has no space left of the box
   and 8 (`size/2x`) between box and label. Check that the library has the
   same. Most likely nothing to change.
-- **Ghost icon button, On state.** The icon now uses `fg/accent` instead of
-  `action/fg-selected`. Same colour in the default theme, but themes that
-  set `action/fg-selected` to the plain ink need it. In the library: bind
-  the icon of the ghost On variant to `fg/accent`.
+- **Ghost icon button, On state.** It now has a border, bound to
+  `action/border-selected` with the same width as the outlined variants,
+  and its icon uses `fg/accent` instead of `action/fg-selected` (same
+  colour in the default theme, but themes that set `action/fg-selected` to
+  the plain ink need it). In the library: bind the border and the icon of
+  the ghost On variant. Both variables exist, the size stays the same.
 - **Full-screen phone menu.** The space between the buttons and the icon row
   under them is 40 (`size/10x`), was 16. Update it if the library has this
   menu.

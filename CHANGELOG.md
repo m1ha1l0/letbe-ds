@@ -57,9 +57,11 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   over it, in Navigation and in the app shell's sidebar. It turned to the
   plain hover grey.
 - **A ghost icon button that is on** (`aria-pressed="true"`, such as
-  shuffle or repeat) always shows its icon in the accent colour. In a
-  theme that sets the selected text to the plain text colour, only a very
-  faint fill told on from off.
+  shuffle or repeat) has a thin accent border and always shows its icon
+  in the accent colour. Before, in a theme that sets the selected text to
+  the plain text colour, only a very faint fill told on from off. The
+  button keeps its size. The border is `--lb-action-border-selected`, as
+  on selected chips and outlined icon buttons.
 - **List starts at the selected row.** The first row was highlighted too
   when a later one was selected, and the arrow keys started from the top.
 - **Full-screen phone menu:** 40px instead of 16px between the buttons and

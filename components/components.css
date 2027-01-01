@@ -638,15 +638,17 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 
 /* On / off — a toggle icon button carries aria-pressed. "On" takes the
    action-*-selected colours and keeps them on hover and press (the
-   press scale is the feedback), like a selected chip. Ghost stays
-   borderless, so its icon takes the accent: a theme may set the
-   selected ink to the plain ink, and the fill alone is too faint to
-   read. The outlined variants show the selected border. Comes
-   after the variant hovers: same specificity, so source order wins. */
+   press scale is the feedback), like a selected chip. Every variant
+   shows the selected border, ghost too: the fill alone is too faint to
+   read, and in a black and white theme the accent icon looks like the
+   plain one. The border's room is always there, so nothing moves. Ghost
+   icons take the accent: a theme may set the selected ink to the plain
+   ink. Comes after the variant hovers: same specificity, so source
+   order wins. */
 .lb-icon-btn[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]) { background-color: var(--lb-action-bg-selected); border-color: var(--lb-action-border-selected); color: var(--lb-action-fg-selected); }
 .lb-icon-btn--neutral[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]),
 .lb-icon-btn--subtle[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]),
-.lb-icon-btn--ghost[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]) { border-color: transparent; color: var(--lb-fg-accent); }
+.lb-icon-btn--ghost[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]) { color: var(--lb-fg-accent); }
 
 /* ═══════════════════════════════════════════════════════════
    BUTTON GROUP
@@ -3872,6 +3874,8 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-media--video [data-lb-media-dislike][aria-pressed="true"] { color: var(--lb-fg-accent); }
 /* Active captions toggle */
 .lb-media--video [data-lb-media-captions][aria-pressed="true"] { color: var(--lb-fg-accent); }
+/* A menu trigger has no border of its own: same ring as like / dislike. */
+.lb-media--video .lb-menu__trigger.lb-icon-btn[aria-pressed="true"] { border: var(--lb-border-width-action) solid var(--lb-action-border-selected); }
 /* Half-width sound slider — more room for the video timeline. In the
    narrow-player layout (@container ≤480px) the slider is hidden entirely
    (see the query block above): the row can't hold it on a phone line, and
