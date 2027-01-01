@@ -5,6 +5,14 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+## [1.30.0] — 2027-01-01
+
+Every word the scripts put on a page can now be in your language, buttons
+and code blocks can wrap long text, and toasts have six positions.
+Tooltips and popovers are never cut off by a card or a scroll area. Plus
+21 smaller fixes, and a check of every page in Firefox. No new tokens, and
+nothing to change in your markup.
+
 - **New: toast positions.** `new LB.ToastManager({ position })` takes
   `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`
   or `bottom-right` (the default, as before). The option existed but did

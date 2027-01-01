@@ -2396,9 +2396,9 @@ must be updated.
   (`min(radius/interactive, radius/surface)`). Default theme: 4, nothing
   changes. Decide them together with the cover above.
 
-### 58. After v1.29.0 — library check list — no plugin action
+### 58. v1.30.0 additions — library check list — no plugin action
 
-Not released yet, built on existing tokens. Same format as item 57.
+Released 2027-01-01, built on existing tokens. Same format as item 57.
 
 - **Overlays (slice 4).** Behaviour and placement only: nothing to change
   in the library. Toasts can sit in 6 places (top or bottom, each left,
