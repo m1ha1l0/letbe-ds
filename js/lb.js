@@ -31,7 +31,7 @@ const LB = (() => {
   // before the components start:
   //
   //   <script src="js/lb.js"></script>
-  //   <script>LB.labels({ close: 'Chiudi', remove: 'Rimuovi {name}' });</script>
+  //   <script>LB.labels({ cancel: 'Annulla', remove: 'Rimuovi {name}' });</script>
   //
   // A value is text with {placeholders}, or a function that gets the same
   // values as an object, for languages whose plural needs a choice:

@@ -129,7 +129,7 @@ components start:
 ```html
 <script src="js/lb.js"></script>
 <script>
-  LB.labels({ close: 'Chiudi', remove: 'Rimuovi {name}', position: '{n} di {count}' });
+  LB.labels({ cancel: 'Annulla', remove: 'Rimuovi {name}', position: '{n} di {count}' });
 </script>
 ```
 

@@ -105,7 +105,7 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   `data-lb-value` can now be set by their text.
 - **New: other languages (`LB.labels`).** Every word the scripts put on a
   page (button names, placeholders, messages, month names, what a screen
-  reader says) can now be set in one place: `LB.labels({ close: 'Chiudi',
+  reader says) can now be set in one place: `LB.labels({ cancel: 'Annulla',
   remove: 'Rimuovi {name}' })`, right after `lb.js` and before the
   components start. A value can be a function for plurals, and the country
   list of the phone field is sorted in the page's language. Words left out
