@@ -14,6 +14,15 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   gave your sheet its own `z-index` for this, you can remove it.
 - **Docs:** the sheet page said that Tab can leave an open sheet. It
   stays inside, as in a dialog.
+- **Calendar: past days can be read.** Events and day names on past days
+  and events outside the month were faded to half, down to a contrast of
+  1.6. They now use muted text on a paler version of the event's colour,
+  at 4.5 or more in both themes, and take their full colour back on
+  hover. Also darker: the time on week events and booking slots, and the
+  date on today's row in the list view.
+- **Calendar: more room for a finger.** Events in the month view, and the
+  "+N more" under them, are 24px apart (were 22 to 23). A week row with
+  two events is 2px taller.
 
 ## [1.30.0] — 2027-01-01
 

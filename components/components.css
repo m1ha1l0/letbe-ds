@@ -7151,12 +7151,9 @@ img.lb-list__icon--round { object-fit: cover; }
 }
 
 /* Out-of-month days — number stays visible (so users can click
-   forward into next month) but the cell content reads dimmer. */
+   forward into next month); their events use the quiet look below. */
 .lb-calendar--month .lb-calendar__cell--out .lb-calendar__cell-num {
   color: var(--lb-fg-disabled);
-}
-.lb-calendar--month .lb-calendar__cell--out .lb-calendar__event {
-  opacity: 0.5;
 }
 
 /* Today — underline on the date number. Clear "you are here" cue
@@ -7167,16 +7164,12 @@ img.lb-list__icon--round { object-fit: cover; }
   border-radius: 0;
 }
 
-/* Past days — the cell content (events area) reads dimmer AND the
-   cell carries a soft tinted bg so completed days are clearly distinct
-   from upcoming. Same `bg-subtle 50%` mix Week-view past columns use,
-   so all three views read consistently. The cell-head stays full
-   opacity so the date is always legible. */
+/* Past days — the cell carries a soft tinted bg and its events the
+   quiet look below, so completed days are clearly distinct from
+   upcoming. Same `bg-subtle 50%` mix Week-view past columns use, so all
+   three views read consistently. The date keeps its full ink. */
 .lb-calendar__cell--past {
   background: color-mix(in srgb, var(--lb-bg-strong) 50%, var(--lb-surface-bg-default));
-}
-.lb-calendar__cell--past .lb-calendar__cell-events {
-  opacity: 0.5;
 }
 
 /* Event pills inside a month cell. Each gets its category colour via
@@ -7187,6 +7180,8 @@ img.lb-list__icon--round { object-fit: cover; }
   display: inline-flex;
   align-items: center;
   gap: var(--lb-size-1x);
+  /* With the 2px gap, events sit 24px apart: room for a finger. */
+  min-height: calc(var(--lb-size-6x) - var(--lb-size-0-5x));
   padding: var(--lb-size-0-5x) var(--lb-size-1x);
   background: color-mix(in srgb, var(--lb-cal-event-color, var(--lb-data-1)) 18%, transparent);
   border: var(--lb-border-width-thin) solid color-mix(in srgb, var(--lb-cal-event-color, var(--lb-data-1)) 40%, transparent);
@@ -7222,13 +7217,33 @@ img.lb-list__icon--round { object-fit: cover; }
   min-width: 0;
 }
 
+/* The quiet look — events that are over or outside the month: muted text
+   on a paler fill. Never `opacity` on the text, it takes the contrast
+   below 4.5. Hover brings back the ink and the full colour. */
+.lb-calendar__cell--past .lb-calendar__event,
+.lb-calendar--month .lb-calendar__cell--out .lb-calendar__event {
+  background: color-mix(in srgb, var(--lb-cal-event-color, var(--lb-data-1)) 8%, transparent);
+  border-color: color-mix(in srgb, var(--lb-cal-event-color, var(--lb-data-1)) 20%, transparent);
+  color: var(--lb-fg-muted);
+}
+.lb-calendar__cell--past .lb-calendar__event:hover,
+.lb-calendar--month .lb-calendar__cell--out .lb-calendar__event:hover {
+  background: color-mix(in srgb, var(--lb-cal-event-color, var(--lb-data-1)) 18%, transparent);
+  border-color: color-mix(in srgb, var(--lb-cal-event-color, var(--lb-data-1)) 40%, transparent);
+  color: var(--lb-fg-default);
+}
+.lb-calendar__cell--past .lb-calendar__event-dot,
+.lb-calendar--month .lb-calendar__cell--out .lb-calendar__event-dot,
+.lb-calendar__list-row--past .lb-calendar__list-dot { opacity: 0.5; }
+
 /* "+N more" overflow: lb.js writes a subtle small DS link on a button
    (lb-link lb-link--subtle lb-link--small) that opens the day's popover.
-   The hook keeps only the spacing: 2px above, 4px in so the text lines
-   up with the event dots, hugging its text so the focus ring does too. */
+   The hook keeps only the spacing: 4px above (24px from the event over
+   it), 4px in so the text lines up with the event dots, hugging its text
+   so the focus ring does too. */
 .lb-calendar__more {
   align-self: flex-start;
-  margin-top: var(--lb-size-0-5x);
+  margin-top: var(--lb-size-1x);
   margin-inline-start: var(--lb-size-1x);
   /* Block, not the link's inline-flex: there is no icon, and as one line
      box the space before "more" stays and the underline runs unbroken. */
@@ -7323,9 +7338,7 @@ img.lb-list__icon--round { object-fit: cover; }
   color: var(--lb-fg-accent);
   border-bottom: var(--lb-border-width-medium) solid var(--lb-border-accent);
 }
-.lb-calendar__week-day-head--past .lb-calendar__week-day-name {
-  opacity: 0.6;
-}
+.lb-calendar__week-day-head--past .lb-calendar__week-day-num { color: var(--lb-fg-muted); }
 
 /* All-day strip — visible only when at least one all-day or multi-day
    event exists in the focal week. Hidden completely otherwise so the
@@ -7466,16 +7479,28 @@ img.lb-list__icon--round { object-fit: cover; }
   outline: var(--lb-border-width-medium) solid var(--lb-border-focus);
   outline-offset: 0;
 }
-.lb-calendar__week-event--past { opacity: 0.55; }
+/* Over: the month view's quiet look, the coloured edge stays. */
+.lb-calendar__week-event--past {
+  background: color-mix(in srgb, var(--lb-cal-event-color, var(--lb-data-1)) 8%, transparent);
+  border-color: color-mix(in srgb, var(--lb-cal-event-color, var(--lb-data-1)) 30%, transparent);
+  border-left-color: var(--lb-cal-event-color, var(--lb-data-1));
+  color: var(--lb-fg-muted);
+}
+.lb-calendar__week-event--past:hover {
+  background: color-mix(in srgb, var(--lb-cal-event-color, var(--lb-data-1)) 28%, transparent);
+  border-color: color-mix(in srgb, var(--lb-cal-event-color, var(--lb-data-1)) 60%, transparent);
+  border-left-color: var(--lb-cal-event-color, var(--lb-data-1));
+  color: var(--lb-fg-default);
+}
 .lb-calendar__week-event--live {
   /* Live "in progress now" gets a brighter accent border so the user
      can pick the active event out of the day quickly. */
   box-shadow: 0 0 0 var(--lb-border-width-thin) var(--lb-border-focus);
 }
+/* The event's own ink: muted is too pale on the coloured fill. */
 .lb-calendar__week-event-time {
   font-weight: var(--lb-font-weight-semibold);
   font-variant-numeric: tabular-nums;
-  color: var(--lb-fg-muted);
 }
 .lb-calendar__week-event-title {
   white-space: nowrap;
@@ -7598,10 +7623,7 @@ img.lb-list__icon--round { object-fit: cover; }
 .lb-calendar__list-trigger--past {
   background: var(--lb-bg-strong);
 }
-.lb-calendar__list-trigger--past .lb-calendar__list-dow,
-.lb-calendar__list-trigger--past .lb-calendar__list-date {
-  opacity: 0.6;
-}
+.lb-calendar__list-trigger--past .lb-calendar__list-dow { color: var(--lb-fg-muted); }
 /* Trigger label cluster — day-of-week + date side-by-side, takes
    `flex: 1` from the existing .lb-accordion__trigger-label rule via
    composition. */
@@ -7623,6 +7645,8 @@ img.lb-list__icon--round { object-fit: cover; }
   font-size: var(--lb-t-body-s-font-size);
   color: var(--lb-fg-muted);
 }
+/* Muted is too pale on today's accent tint. */
+.lb-calendar__list-trigger--today .lb-calendar__list-date { color: var(--lb-fg-subtle); }
 .lb-calendar__list-today {
   padding: var(--lb-size-0-5x) var(--lb-size-2x);
   background: var(--lb-bg-accent);
@@ -7669,7 +7693,7 @@ img.lb-list__icon--round { object-fit: cover; }
   outline: var(--lb-border-width-medium) solid var(--lb-border-focus);
   outline-offset: calc(-1 * var(--lb-border-width-medium));
 }
-.lb-calendar__list-row--past { opacity: 0.5; }
+.lb-calendar__list-row--past { color: var(--lb-fg-muted); }
 .lb-calendar__list-time {
   font-family: var(--lb-typography-family-code);
   font-size: var(--lb-t-body-s-font-size);
@@ -7696,7 +7720,6 @@ img.lb-list__icon--round { object-fit: cover; }
   color: var(--lb-fg-muted);
   font-style: italic;
 }
-.lb-calendar__list-empty--past { opacity: 0.5; }
 
 /* ── Calendar — Booking intent ──────────────────────────────────
    When `intent="book"`, the time grid hosts slot blocks instead of
@@ -7740,10 +7763,10 @@ img.lb-list__icon--round { object-fit: cover; }
   outline-offset: 0;
   z-index: 1;
 }
+/* The slot's own ink, as on events: muted is too pale on the hover fill. */
 .lb-calendar__week-slot-time {
   font-weight: var(--lb-font-weight-semibold);
   font-variant-numeric: tabular-nums;
-  color: var(--lb-fg-muted);
 }
 
 /* Blocked — full / unavailable. Reads as "this slot exists but you

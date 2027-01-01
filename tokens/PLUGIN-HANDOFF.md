@@ -2443,3 +2443,24 @@ Released 2027-01-01, built on existing tokens. Same format as item 57.
   Nothing to change in the library.
 - **New: other languages (`LB.labels`).** Words set from code. Nothing to
   change in the library.
+
+### 59. v1.31.0 additions — library check list — no plugin action
+
+Not released yet, built on existing tokens. Same format as item 57.
+
+- **Sheet above a sticky header.** Order on the page only: nothing to
+  change in the library.
+- **Calendar, events that are over or outside the month.** Change, in the
+  month, week and list frames: no layer opacity any more. Event text
+  `fg/muted`. Event fill = the event's data colour at 8%, border at 20%
+  (week view: 30%, with the left edge at 100%). The dot stays at 50%.
+  In the week header the past date number is `fg/muted`, like the day name.
+  In the list view the past day name and date are `fg/muted` at full
+  opacity, and so are the time, title and place of past events.
+- **Calendar, time on a coloured block.** Change: the time on week events
+  and on free booking slots uses the block's own text colour
+  (`fg/default`), was `fg/muted`.
+- **Calendar, list view, today.** Change: the date on today's row uses
+  `fg/subtle`, was `fg/muted`.
+- **Calendar, month event height.** Change: 22, was 21, with the same gap
+  of 2. "+N more" sits 6 under the last event, was 4.
