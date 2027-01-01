@@ -1701,7 +1701,7 @@ button.lb-link { background: none; border: 0; padding: 0; text-align: start; }
    only where a mouse can hover. A touch screen keeps the last tapped spot
    hovered, so the fill would stay on and read as a second selected row. */
 @media (hover: hover) and (pointer: fine) {
-  .lb-nav__item:hover:not(.lb-nav__item--disabled) { background-color: var(--lb-action-bg-ghost-hover); }
+  .lb-nav__item:hover:not(.lb-nav__item--disabled):not(.lb-nav__item--active) { background-color: var(--lb-action-bg-ghost-hover); }
 }
 .lb-nav__item:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
 .lb-nav__item--disabled { color: var(--lb-fg-disabled); cursor: default; pointer-events: none; }
@@ -1713,7 +1713,6 @@ button.lb-link { background: none; border: 0; padding: 0; text-align: start; }
   color: var(--lb-action-fg-selected);
   background-color: var(--lb-action-bg-selected);
 }
-.lb-nav__item--active:hover { background-color: var(--lb-action-bg-selected); color: var(--lb-action-fg-selected); }
 .lb-nav--horizontal .lb-nav__item--active::after {
   content: '';
   position: absolute;
@@ -10212,7 +10211,7 @@ img.lb-list__icon--round { object-fit: cover; }
   transition: padding var(--lb-animation-dur-normal) var(--lb-animation-ease-ui);
 }
 @media (hover: hover) and (pointer: fine) {
-  .lb-shell__item:hover { background: var(--lb-action-bg-ghost-hover); }
+  .lb-shell__item:hover:not(.lb-shell__item--active) { background: var(--lb-action-bg-ghost-hover); }
 }
 .lb-shell__item:focus-visible { outline: var(--lb-border-width-action) solid var(--lb-border-focus); outline-offset: calc(-1 * var(--lb-size-0-5x)); }
 .lb-shell__item--active { background: var(--lb-action-bg-selected); color: var(--lb-action-fg-selected); }

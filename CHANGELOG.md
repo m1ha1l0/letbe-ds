@@ -53,6 +53,9 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   stayed on the input, so the box sat 4px (radio: 5px) to the right of
   the text above it, and its label 11px away instead of 8px. Both are
   gone: the box moves 4 or 5px to the left and its label 7 or 8px.
+- **The active menu item keeps its accent background** while the mouse is
+  over it, in Navigation and in the app shell's sidebar. It turned to the
+  plain hover grey.
 
 ## [1.29.0] — 2026-12-31
 
