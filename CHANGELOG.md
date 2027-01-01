@@ -98,6 +98,11 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   first lines keep clear of the floating Copy and Save bar.
 - **New: `lb-input--fill`.** A multiline field stops at 45rem so lines stay
   readable. With `--fill` it is as wide as its panel, for editors.
+- **New: `setValue(value, { silent: true })` on Segmented.** Shows a value
+  that changed somewhere else without moving the focus or firing
+  `lb-segmented-change`. In toggle mode it takes an array with the whole
+  set. Without `silent` it acts like a click, as before. Items without
+  `data-lb-value` can now be set by their text.
 
 ## [1.29.0] — 2026-12-31
 

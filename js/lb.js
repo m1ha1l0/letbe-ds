@@ -5768,7 +5768,8 @@ const LB = (() => {
 
     _wireActions() {
       // The <code> region scrolls horizontally — a scrollable region must
-      // be keyboard-reachable to be keyboard-scrollable.
+      // be keyboard-reachable to be keyboard-scrollable. Wrapped code never
+      // scrolls sideways, so it is no Tab stop.
       const codeEl = this.el.querySelector('code');
       if (codeEl && !this.wrap && !codeEl.hasAttribute('tabindex')) {
         codeEl.setAttribute('tabindex', '0');
@@ -9779,12 +9780,31 @@ const LB = (() => {
       }
     }
 
-    /** Programmatic: select by value or index. */
-    setValue(valueOrIndex) {
-      let target = null;
-      if (typeof valueOrIndex === 'number') target = this.items[valueOrIndex];
-      else target = this.items.find((i) => i.dataset.lbValue === String(valueOrIndex));
-      if (target) this._select(target);
+    /** Programmatic: select by value or index. Acts like a click: moves
+        focus, fires lb-segmented-change, and in toggle mode flips the one
+        item. { silent: true } only repaints, for mirroring state that lives
+        elsewhere: no focus, no event, and in toggle mode the value or array
+        of values is the whole pressed set. null clears. */
+    setValue(valueOrIndex, { silent = false } = {}) {
+      const find = (v) => typeof v === 'number' ? this.items[v]
+        : this.items.find((i) => (i.dataset.lbValue ?? i.textContent.trim()) === String(v));
+      if (!silent) {
+        const target = find(valueOrIndex);
+        if (target) this._select(target);
+        return;
+      }
+      const wanted = (Array.isArray(valueOrIndex) ? valueOrIndex : [valueOrIndex]).filter((v) => v != null);
+      const on = wanted.map(find).filter(Boolean);
+      if (wanted.length && !on.length) return; // unknown value: keep what shows
+      if (this.mode === 'toggle') {
+        this.items.forEach((i) => i.setAttribute('aria-pressed', String(on.includes(i))));
+        return;
+      }
+      const tab = [on[0], ...this.items].find((i) => i && !i.disabled);
+      this.items.forEach((i) => {
+        i.setAttribute('aria-checked', String(i === on[0]));
+        i.tabIndex = i === tab ? 0 : -1;
+      });
     }
 
     getValue() {

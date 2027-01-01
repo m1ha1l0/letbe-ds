@@ -137,6 +137,10 @@
         <button type="button" class="lb-segmented__item" data-lb-value="yearly">Yearly (20% off)</button>
         <button type="button" class="lb-segmented__item" data-lb-value="lifetime" disabled>Lifetime (sold out)</button>
       </div>
+
+    <!-- ────────────────── Set from code ────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Set from code — <code class="lb-code">setValue()</code></h2>
+    <p class="gallery-section__desc"><code class="lb-code">el._lbSegmented.setValue('week')</code> acts like a click: it moves the focus there and dispatches <code class="lb-code">lb-segmented-change</code>. To only show a value that changed somewhere else, add <code class="lb-code">{ silent: true }</code>: no focus, no event. In toggle mode a silent call takes the whole set, for example <code class="lb-code">setValue(['bold', 'italic'], { silent: true })</code>, and an empty array clears it. <code class="lb-code">getValue()</code> reads it back.</p>
     </div>
 
   </section>

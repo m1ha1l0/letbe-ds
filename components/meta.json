@@ -352,7 +352,7 @@
     "segmented": {
       "name": "Segmented",
       "description": "Pill-style selector for mutually-exclusive choices in one visual unit — view modes, time ranges, sort orders, density presets. Visually and semantically distinct from Tabs (which own content panels). Default: radio mode (one active). Opt in `data-lb-mode=\"toggle\"` for multi-select (text-format B/I/U pattern). Sizes: `--sm`, `--medium` (default). Optional `--full-width` to stretch.",
-      "usage": "`<div class=\"lb-segmented\" data-lb-segmented role=\"radiogroup\">` with `<button class=\"lb-segmented__item\" aria-checked=\"true|false\" data-lb-value=\"x\">`. For toggle mode: `data-lb-mode=\"toggle\"` + `aria-pressed`. Dispatches `lb-segmented-change` with `{ value, index, item, mode }`. Public API: `el._lbSegmented.getValue()` / `.setValue(v)`."
+      "usage": "`<div class=\"lb-segmented\" data-lb-segmented role=\"radiogroup\">` with `<button class=\"lb-segmented__item\" aria-checked=\"true|false\" data-lb-value=\"x\">`. For toggle mode: `data-lb-mode=\"toggle\"` + `aria-pressed`. Dispatches `lb-segmented-change` with `{ value, index, item, mode }`. Public API: `el._lbSegmented.getValue()` / `.setValue(v)`. `setValue(v)` acts like a click (focus + event); `setValue(v, { silent: true })` only repaints, and in toggle mode takes an array as the whole pressed set."
     },
     "select": {
       "name": "Select",
