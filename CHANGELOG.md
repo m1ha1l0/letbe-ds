@@ -73,6 +73,9 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   failed for lack of a network is tried again on the next `LB.init()`.
 - **Media Player playlist:** the ⋮ button of the inline row menu could stay
   empty. It now always gets its icon.
+- **Date field in a narrow place:** a long date range stays on one line and
+  ends with "…", as in Select. It broke onto a second line and ran out of
+  the field.
 
 ## [1.29.0] — 2026-12-31
 
