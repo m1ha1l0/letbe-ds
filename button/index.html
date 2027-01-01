@@ -199,6 +199,31 @@
       </button>
     </div>
 
+    <!-- ─────────────────────────── Selected ─────────────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Selected — <code class="lb-code">--selected</code></h2>
+    <p class="gallery-section__desc">Marks the one that is open or switched on: a step in a row of steps, a filter that is active. Works on every variant and looks like a selected chip or a pressed icon button. The class only sets the look, so say it to screen readers too: <code class="lb-code">aria-pressed="true"</code> on a button that switches on and off, <code class="lb-code">aria-current="true"</code> on the current one of a set.</p>
+    <div class="gallery-row">
+      <button type="button" class="lb-btn lb-btn--ghost lb-btn--medium">Step 1</button>
+      <button type="button" class="lb-btn lb-btn--ghost lb-btn--medium lb-btn--selected" aria-current="true">Step 2</button>
+      <button type="button" class="lb-btn lb-btn--ghost lb-btn--medium">Step 3</button>
+      <button type="button" class="lb-btn lb-btn--secondary lb-btn--medium lb-btn--selected" aria-pressed="true">
+        <span class="lb-btn__icon" aria-hidden="true" data-lb-icon="star"></span>
+        Favorites only
+      </button>
+    </div>
+
+    <!-- ─────────────────────────── Long labels ─────────────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Long labels — <code class="lb-code">--wrap</code></h2>
+    <p class="gallery-section__desc">A button label stays on one line, so a long one can be wider than a phone. With <code class="lb-code">--wrap</code> it breaks onto more lines and the button is never wider than its container. A short label looks the same as without it. One very long word needs a soft hyphen (<code class="lb-code">&amp;shy;</code>) where it may break.</p>
+    <div class="gallery-row" style="max-width: 15rem;">
+      <button type="button" class="lb-btn lb-btn--primary lb-btn--medium lb-btn--wrap">
+        <span class="lb-btn__icon" aria-hidden="true" data-lb-icon="play"></span>
+        Continue where you stopped last time
+      </button>
+      <button type="button" class="lb-btn lb-btn--secondary lb-btn--medium lb-btn--wrap">Show all results from this year</button>
+      <button type="button" class="lb-btn lb-btn--secondary lb-btn--medium lb-btn--wrap">Short</button>
+    </div>
+
     <!-- ─────────────────────────── Icon-only — lb-icon-btn ─────────────────────────── -->
     <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Icon-only — <code class="lb-code">.lb-icon-btn</code></h2>
     <p class="gallery-section__desc">Separate component for icon-only buttons. Square shape, fixed box dimensions (48px large, 40px medium, 32px small, 24px extra small) with the icon glyph centered (32px large, 24px medium, 16px small and extra small). Large is for a social row in a menu or footer that has to carry the weight of the text beside it. Extra small is for a remove or clear control inside a chip or a field: 24px is the WCAG 2.2 minimum target, so use it only where a bigger button does not fit. <code class="lb-code">--glyph-large</code> shows the next icon size up in the same box (small 24px, medium 32px). A toggle carries <code class="lb-code">aria-pressed</code>: on, it takes the selected colours with a thin accent border and keeps them on hover and press. <strong>Always require an <code class="lb-code">aria-label</code></strong> — there's no visible text, so assistive tech needs the verb.</p>

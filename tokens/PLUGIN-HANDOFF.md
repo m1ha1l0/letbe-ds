@@ -2428,3 +2428,12 @@ Not released yet, built on existing tokens. Same format as item 57.
 - **Small banner with actions.** When text and buttons don't fit on one line,
   the buttons sit under the text, right aligned. Wide enough: no change. In
   the library: wrap on the small banner with actions, if it is easy to add.
+- **New: selected button (`lb-btn--selected`).** Text buttons can now show
+  "this one is on", in every variant and size: fill `action/bg-selected`,
+  border `action/border-selected`, label and icon `action/fg-selected`,
+  the same three variables as the selected chip. In the library: add it as
+  one more State on Button. Hover and pressed look the same as selected.
+- **New: wrapping button (`lb-btn--wrap`).** The label takes more lines and
+  the height hugs it, with the normal height as the minimum (48, 40, 32),
+  padding 6 (small: 4) above and below and a corner of half the minimum
+  height (24, 20, 16). Optional in the library: a note on Button is enough.

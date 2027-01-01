@@ -88,6 +88,11 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 - **Small banner with actions:** when text and buttons don't fit on one
   line, the buttons go under the text. The text used to shrink instead,
   down to a few letters per line in a narrow panel.
+- **New: `lb-btn--selected`.** Marks the button that is open or switched
+  on, on every variant, with the colours of a selected chip. It is a class
+  on purpose: `aria-current` or `aria-pressed` alone changes nothing.
+- **New: `lb-btn--wrap`.** A long label breaks onto more lines and the
+  button is never wider than its container. Short labels look the same.
 
 ## [1.29.0] — 2026-12-31
 

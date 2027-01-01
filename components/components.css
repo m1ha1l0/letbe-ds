@@ -539,6 +539,20 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 .lb-btn--subtle:disabled, .lb-btn--subtle[aria-disabled="true"],
 .lb-btn--ghost:disabled, .lb-btn--ghost[aria-disabled="true"] { background-color: var(--lb-action-bg-ghost-disabled); border-color: transparent; color: var(--lb-action-fg-ghost-disabled); }
 
+/* Selected: marks "this one" (the open item, a button that is on), same
+   three tokens as selected chips and pressed icon buttons. A class, not
+   an aria selector: links in menus carry aria-current without wanting a
+   new look. Pair it with aria-pressed="true" or aria-current="true". */
+.lb-btn.lb-btn--selected:not(:disabled):not([aria-disabled="true"]) { background-color: var(--lb-action-bg-selected); border-color: var(--lb-action-border-selected); color: var(--lb-action-fg-selected); }
+
+/* Wrap: a long label breaks onto more lines and the button is never wider
+   than its container. One line looks exactly like the normal button: the
+   fixed height becomes a minimum, and the corners stay at half of it, so
+   a tall button keeps the corners of a short one. */
+.lb-btn--wrap { height: auto; max-width: 100%; min-height: var(--lb-size-10x); padding-block: var(--lb-size-1-5x); border-radius: min(var(--lb-radius-full), var(--lb-size-5x)); white-space: normal; text-align: center; text-wrap: balance; }
+.lb-btn--wrap.lb-btn--large { min-height: var(--lb-size-12x); border-radius: min(var(--lb-radius-full), var(--lb-size-6x)); }
+.lb-btn--wrap.lb-btn--small { min-height: var(--lb-size-8x); padding-block: var(--lb-size-1x); border-radius: min(var(--lb-radius-full), var(--lb-size-4x)); }
+
 .lb-btn__icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: var(--lb-size-6x); height: var(--lb-size-6x); }
 .lb-btn__icon svg { width: 100%; height: 100%; }
 .lb-btn--small .lb-btn__icon { width: var(--lb-size-5x); height: var(--lb-size-5x); }
