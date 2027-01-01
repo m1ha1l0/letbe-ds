@@ -1048,6 +1048,8 @@
         // click handler. cloneNode doesn't copy listeners.
         const trigger = oldTrigger.cloneNode(true);
         oldTrigger.parentNode.replaceChild(trigger, oldTrigger);
+        // The copy was made before its icon arrived: load it here too.
+        if (window.LB && window.LB.initIcons) window.LB.initIcons(trigger.parentNode);
         trigger.setAttribute('aria-expanded', 'false');
 
         // Hide the wrapper's source ul (was the dropdown panel). We render

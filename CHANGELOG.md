@@ -67,6 +67,12 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 - **Bar Chart labels no longer touch or overlap.** When the category
   labels under the bars don't fit, every second one is drawn, or fewer.
   The tooltip still names every bar.
+- **Icons in long lists:** an icon used by many rows is requested once
+  instead of once per row. With hundreds of rows the browser refused most
+  of the requests and those rows stayed without an icon. An icon that
+  failed for lack of a network is tried again on the next `LB.init()`.
+- **Media Player playlist:** the ⋮ button of the inline row menu could stay
+  empty. It now always gets its icon.
 
 ## [1.29.0] — 2026-12-31
 

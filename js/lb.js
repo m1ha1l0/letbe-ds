@@ -7953,21 +7953,29 @@ const LB = (() => {
     }
   })();
 
+  // One request per icon, however many elements wait for it: a long list
+  // used to ask for the same file once per row, and the browser refused
+  // most of them.
+  const _iconLoads = {};
   async function iconLoad(name) {
     name = _ICON_ALIASES[name] || name;
     if (_iconCache[name] !== undefined) return _iconCache[name];
+    if (!_iconLoads[name]) {
+      _iconLoads[name] = _iconFetch(name).finally(() => { delete _iconLoads[name]; });
+    }
+    return _iconLoads[name];
+  }
+
+  async function _iconFetch(name) {
     try {
       const res = await fetch(`${_iconBasePath}/${name}.svg`);
-      if (!res.ok) { _iconCache[name] = ''; return ''; }
       // Trimmed: a file's trailing newline would render as a space in an
       // inline slot (.lb-link--inline .lb-link__icon).
-      const svg = (await res.text()).trim();
-      _iconCache[name] = svg;
-      return svg;
-    } catch {
-      _iconCache[name] = '';
-      return '';
-    }
+      if (res.ok) _iconCache[name] = (await res.text()).trim();
+      // No such icon: remember that. Anything else may work next time.
+      else if (res.status === 404 || res.status === 410) _iconCache[name] = '';
+    } catch { /* no network: not remembered, the next LB.init() asks again */ }
+    return _iconCache[name] || '';
   }
 
   function icon(name, targetEl) {
@@ -8010,6 +8018,9 @@ const LB = (() => {
       // already prevents re-fetching, but skipping the DOM write keeps
       // LB.init() O(unhydrated) instead of O(all))
       el._lbIconDone = true;
+      // Failed without an answer (no network): open again for the next init.
+      const known = () => _iconCache[_ICON_ALIASES[name] || name] !== undefined;
+      if (!known()) iconLoad(name).then(() => { if (!known()) el._lbIconDone = false; });
     });
   }
 
