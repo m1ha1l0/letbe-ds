@@ -60,6 +60,8 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   shuffle or repeat) always shows its icon in the accent colour. In a
   theme that sets the selected text to the plain text colour, only a very
   faint fill told on from off.
+- **List starts at the selected row.** The first row was highlighted too
+  when a later one was selected, and the arrow keys started from the top.
 
 ## [1.29.0] — 2026-12-31
 

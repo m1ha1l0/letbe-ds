@@ -9857,9 +9857,12 @@ const LB = (() => {
       // Sort-selected: apply once on mount
       if (this.sortSelected) this._applySortSelected();
 
-      // Activate first enabled item as the default keyboard position
-      const first = this._visibleEnabled()[0];
-      if (first) this._activate(first, { scroll: false });
+      // Default keyboard position: the selected item, so only one row looks
+      // highlighted and the arrow keys start from it. Nothing selected:
+      // the first enabled item.
+      const enabled = this._visibleEnabled();
+      const start = enabled.find((i) => i.matches('.lb-list__item--selected, [aria-selected="true"]')) || enabled[0];
+      if (start) this._activate(start, { scroll: false });
     }
 
     /** Float selected items to top + auto-separator + alphabetical within groups.
