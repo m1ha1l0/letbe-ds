@@ -2405,5 +2405,11 @@ Not released yet, built on existing tokens. Same format as item 57.
   center or right), 16 from the edges, 8 between stacked toasts, and the
   toast component itself looks the same. In a frame, place the toast
   instances there by hand. Tooltips and chart tooltips look the same and
-  only stop being cut off. `--lb-toast-offset` is a setting on the toast,
+  only stop being cut off (Pill themes: next entry). `--lb-toast-offset` is a setting on the toast,
   not a design token: do not register it.
+- **Tooltip corner in a Pill theme.** Same case as the 5 tall parts in
+  item 57: code caps the corner at `min(radius/interactive,
+  radius/surface)`, so a Pill theme shows 8 instead of a half circle.
+  Default theme: 4, nothing changes. Decide it together with those parts.
+  The left and right arrows start 1 under the bubble (7 wide, tip in the
+  same place): optional in the library, it only shows on round corners.

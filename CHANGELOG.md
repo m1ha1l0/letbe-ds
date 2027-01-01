@@ -24,9 +24,15 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   column. Browsers without the Popover API keep the old behaviour.
 - **Tooltip around a hidden button:** the wrap of a `hidden` trigger no
   longer leaves an empty gap in a row.
-- **Chart tooltips stay inside the chart** (Bar Chart and Line Chart), so
-  a card no longer cuts off the first and last values. With no room above
-  the pointer the box goes under it.
+- **Tooltips in a Pill theme** stop at the surface radius (8px) instead of
+  becoming half circles, and so do the labels of a collapsed sidebar. The
+  side arrows join the bubble without a notch. Other themes keep their
+  corners.
+- **Chart tooltips stay inside the plot** (Bar Chart and Line Chart): a
+  card no longer cuts off the first and last values, and the box no longer
+  covers the axis labels or the legend. With no room above the pointer it
+  goes under it, or beside it when there is no room there either. Your own
+  element with the `.lb-chart-tooltip` class is placed as before.
 - **No page jump when an overlay closes.** Modal, Sheet, the command
   palette, the header's phone menu and the shell's sidebar and panel give
   focus back without scrolling the page to that element.

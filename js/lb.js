@@ -3099,23 +3099,44 @@ const LB = (() => {
     }
     return tip;
   }
-  // Centre the box above the pointer, kept inside the chart, so a card
-  // around it never cuts the first and last values off. With no room
-  // above (the top bar of a short chart) it goes under the pointer. A
-  // chart narrower than the box uses the room around it.
-  function _placeChartTooltip(host, tip, e) {
+  // Keep the box inside the plot: never over the axis labels or the
+  // legend, and never cut off by a card around the chart. It sits above
+  // the pointer, under it when there is no room above, and beside it when
+  // there is room for neither. `plot` is the area between the axes, in
+  // the svg's own pixels. A box too big for the plot uses the whole
+  // chart, then the room around it.
+  function _placeChartTooltip(host, svg, plot, tip, e) {
+    tip.classList.add('lb-chart-tooltip--placed');
     const h = host.getBoundingClientRect();
-    const t = tip.getBoundingClientRect();
+    const s = svg.getBoundingClientRect();
+    const { width: w, height: ht } = tip.getBoundingClientRect();
     const c = clipRectOf(tip);
-    const wide = t.width <= h.width;
-    const lo = Math.max(c.left, wide ? h.left : c.left) + t.width / 2;
-    const hi = Math.min(c.right, wide ? h.right : c.right) - t.width / 2;
-    const x = Math.max(lo, Math.min(e.clientX, hi));
-    const above = e.clientY - t.height - 8 >= c.top;
-    const below = e.clientY + t.height + 20 <= c.bottom;
-    tip.classList.toggle('lb-chart-tooltip--below', !above && below);
-    tip.style.left = `${x - h.left}px`;
-    tip.style.top = `${e.clientY - h.top}px`;
+    const pick = (size, ranges) => ranges.find(([lo, hi]) => hi - lo >= size) || ranges[ranges.length - 1];
+    const [left, right] = pick(w, [
+      [Math.max(c.left, s.left + plot.left), Math.min(c.right, s.left + plot.right)],
+      [Math.max(c.left, h.left), Math.min(c.right, h.right)],
+      [c.left, c.right],
+    ]);
+    const [top, bottom] = pick(ht, [
+      [Math.max(c.top, s.top), Math.min(c.bottom, s.top + plot.bottom)],
+      [c.top, c.bottom],
+    ]);
+    const keep = (v, size, lo, hi) => Math.max(lo, Math.min(v, hi - size));
+    let x = keep(e.clientX - w / 2, w, left, right);
+    let y = e.clientY - 8 - ht;
+    if (y < top) {
+      const under = e.clientY + 20;
+      const after = e.clientX + 16;
+      const before = e.clientX - 16 - w;
+      if (under + ht <= bottom) y = under;
+      else {
+        if (after + w <= right) x = after;
+        else if (before >= left) x = before;
+        y = keep(e.clientY - ht / 2, ht, top, bottom);
+      }
+    }
+    tip.style.left = `${Math.round(x - h.left)}px`;
+    tip.style.top = `${Math.round(y - h.top)}px`;
   }
   // Gap (px) used between adjacent same-color regions inside charts —
   // grouped bar siblings, stacked segments, donut arcs. Reads from the
@@ -3225,6 +3246,7 @@ const LB = (() => {
       }
       const innerW = W - pad.left - pad.right;
       const innerH = H - pad.top - pad.bottom;
+      this._plot = { left: pad.left, right: W - pad.right, bottom: H - pad.bottom };
 
       let ticks, valueMax;
       if (this.max != null || this.integer) {
@@ -3465,7 +3487,7 @@ const LB = (() => {
       this._positionTooltip(e);
     }
 
-    _positionTooltip(e) { _placeChartTooltip(this.el, this._tooltip, e); }
+    _positionTooltip(e) { _placeChartTooltip(this.el, this._svg, this._plot, this._tooltip, e); }
 
     _hideTooltip() {
       this._tooltip.dataset.visible = 'false';
@@ -3558,6 +3580,7 @@ const LB = (() => {
       const pad = { top: 12, right: 16, bottom: 36, left: 44 };
       const innerW = W - pad.left - pad.right;
       const innerH = H - pad.top - pad.bottom;
+      this._plot = { left: pad.left, right: W - pad.right, bottom: H - pad.bottom };
 
       let ticks, axisLo = 0, axisHi;
       const bad = this.min != null && this.max != null && this.max <= this.min;
@@ -3755,7 +3778,7 @@ const LB = (() => {
       this._positionTooltip(e);
     }
 
-    _positionTooltip(e) { _placeChartTooltip(this.el, this._tooltip, e); }
+    _positionTooltip(e) { _placeChartTooltip(this.el, this._svg, this._plot, this._tooltip, e); }
 
     _hideTooltip() { this._tooltip.dataset.visible = 'false'; }
 
