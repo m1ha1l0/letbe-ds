@@ -61,6 +61,14 @@ const LB = (() => {
     return () => container.removeEventListener('keydown', handler);
   }
 
+  // Hand focus back to the element that had it before an overlay opened.
+  // preventScroll: that element can be out of view (the page scrolled, or
+  // the overlay opened from something that takes no focus), and a plain
+  // focus() made the page jump to it as the overlay closed.
+  function returnFocus(el) {
+    if (el && el.focus) el.focus({ preventScroll: true });
+  }
+
   // ─── SCROLL LOCK ───────────────────────────────────────────
   // One page lock shared by every overlay (Modal, Sheet, Command palette,
   // header + shell drawers). It sets .lb-scroll-locked on <html>, which
@@ -76,8 +84,11 @@ const LB = (() => {
   // Hiding the overflow also hides a classic scrollbar, so the page got
   // wider by its width and text rewrapped and jumped. The lock measures
   // the scroller's width before and after and pads that side by the
-  // difference (0 with overlay scrollbars or scrollbar-gutter: stable),
-  // and publishes it as --lb-scroll-lock-gap on <html> for fixed bars.
+  // difference (0 with overlay scrollbars), and publishes it as
+  // --lb-scroll-lock-gap on <html> for fixed bars. A page that sets
+  // scrollbar-gutter: stable on <html> keeps the scrollbar's room itself,
+  // so it gets no padding: clientWidth still grows there, the layout
+  // does not.
   const _scrollLockOwners = new Set();
   let _scrollLockPad = null;
   function lockScroll(owner) {
@@ -89,7 +100,8 @@ const LB = (() => {
       const before = scroller.clientWidth;
       html.classList.toggle('lb-scroll-locked--body', bodyScrolls);
       html.classList.add('lb-scroll-locked');
-      const gap = scroller.clientWidth - before;
+      const keepsGutter = !bodyScrolls && /^stable/.test(getComputedStyle(html).scrollbarGutter || '');
+      const gap = keepsGutter ? 0 : scroller.clientWidth - before;
       if (gap > 0) {
         const side = getComputedStyle(scroller).direction === 'rtl' ? 'paddingLeft' : 'paddingRight';
         _scrollLockPad = { el: scroller, side, prev: scroller.style[side] };
@@ -749,7 +761,7 @@ const LB = (() => {
         this.backdrop.style.display = 'none';
         unlockScroll(this);
         if (this._releaseTrap) { this._releaseTrap(); this._releaseTrap = null; }
-        if (this._previousFocus) this._previousFocus.focus();
+        returnFocus(this._previousFocus);
         if (this.onClose) this.onClose();
         this.backdrop.dispatchEvent(new CustomEvent('lb-modal-close', { bubbles: true }));
       });
@@ -994,7 +1006,7 @@ const LB = (() => {
         this.root.style.display = 'none';
         unlockScroll(this);
         if (this._releaseTrap) { this._releaseTrap(); this._releaseTrap = null; }
-        if (this._previousFocus) this._previousFocus.focus();
+        returnFocus(this._previousFocus);
         if (this.onClose) this.onClose();
         this.root.dispatchEvent(new CustomEvent('lb-sheet-close', { bubbles: true }));
       });
@@ -9349,7 +9361,7 @@ const LB = (() => {
       this.backdrop.setAttribute('hidden', '');
       unlockScroll(this);
       if (this._releaseTrap) this._releaseTrap();
-      if (this._previousFocus) this._previousFocus.focus();
+      returnFocus(this._previousFocus);
       this.backdrop.dispatchEvent(new CustomEvent('lb-cmdk-close', { bubbles: true }));
     }
 

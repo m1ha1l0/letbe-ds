@@ -167,7 +167,10 @@
       let h = 0;
       const measure = () => {
         const top = parseFloat(getComputedStyle(this.el).top) || 0;
-        h = this.el.offsetHeight + Math.max(0, top + this._hide);
+        // The exact height, not offsetHeight: on a screen scaled to 150%
+        // the bottom line is 0.667px, and the rounded height left a slit
+        // between the bar and a companion bar under it.
+        h = this.el.getBoundingClientRect().height + Math.max(0, top + this._hide);
       };
       // The visible height goes to companion bars marked
       // data-lb-header-follow on every frame (they restyle alone), and to
@@ -277,7 +280,7 @@
         this.el.classList.remove('lb-header--drawer-open');
         LB.unlockScroll(this);
         if (this._releaseTrap) { this._releaseTrap(); this._releaseTrap = null; }
-        if (this._prevFocus && this._prevFocus.focus) this._prevFocus.focus();
+        if (this._prevFocus && this._prevFocus.focus) this._prevFocus.focus({ preventScroll: true });
         this.el.dispatchEvent(new CustomEvent('lb-header-drawer-close', { bubbles: true }));
       };
       // Resized up to desktop: the drawer is display:none already, no exit.

@@ -280,7 +280,7 @@
       this._toggles.forEach((b) => b.setAttribute('aria-expanded', String(!this.isCollapsed())));
       this._drawerOpen = false;
       if (this._releaseTrap) { this._releaseTrap(); this._releaseTrap = null; }
-      if (this._prevFocus && this._prevFocus.focus) this._prevFocus.focus();
+      if (this._prevFocus && this._prevFocus.focus) this._prevFocus.focus({ preventScroll: true });
       this.el.dispatchEvent(new CustomEvent('lb-shell-drawer-close', { bubbles: true }));
     }
     toggleDrawer() { this._drawerOpen ? this.closeDrawer() : this.openDrawer(); }
@@ -341,7 +341,7 @@
       const toggle = this.el.querySelector('[data-lb-shell-panel-toggle]');
       const content = this.el.querySelector('.lb-shell__content');
       const target = usable(prev) ? prev : usable(toggle) ? toggle : content;
-      if (target && target.focus) target.focus();
+      if (target && target.focus) target.focus({ preventScroll: true });
     }
     _applyPanelState() {
       const c = this.el.classList;
