@@ -148,12 +148,16 @@
 
     <!-- ────────────────── Multiline (textarea) ────────────────── -->
     <h2 id="multiline" class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Multiline (textarea)</h2>
-    <p class="gallery-section__desc">Free-form multi-line entry — descriptions, comments, messages. Use a native <code class="lb-code">&lt;textarea&gt;</code> with the same <code class="lb-code">.lb-input</code> class plus <code class="lb-code">--multiline</code>. Inherits every Input state and token (focus, error, success, disabled). The <code class="lb-code">--multiline</code> modifier defeats the fixed height set by <code class="lb-code">--small</code> / <code class="lb-code">--medium</code>, restores block-level padding, pins resize to vertical only, and applies sensible width constraints (min ~18rem, max ~45rem — comfortable line length for prose, collapses on narrow parents). Override with inline <code class="lb-code">style="max-width: …"</code> or <code class="lb-code">rows="…"</code> as needed.</p>
+    <p class="gallery-section__desc">Free-form multi-line entry — descriptions, comments, messages. Use a native <code class="lb-code">&lt;textarea&gt;</code> with the same <code class="lb-code">.lb-input</code> class plus <code class="lb-code">--multiline</code>. Inherits every Input state and token (focus, error, success, disabled). The <code class="lb-code">--multiline</code> modifier defeats the fixed height set by <code class="lb-code">--small</code> / <code class="lb-code">--medium</code>, restores block-level padding, pins resize to vertical only, and applies sensible width constraints (min ~18rem, max ~45rem — comfortable line length for prose, collapses on narrow parents). Add <code class="lb-code">--fill</code> for an editor that should be as wide as its panel, and <code class="lb-code">rows="…"</code> for a taller one.</p>
     <div class="gallery-row" style="flex-direction: column; align-items: stretch; gap: var(--lb-size-4x);">
       <div class="lb-field">
         <label class="lb-label" for="textarea-default">Message</label>
         <textarea class="lb-input lb-input--multiline" id="textarea-default" placeholder="Type your message…"></textarea>
         <span class="lb-field__hint">Max 500 characters</span>
+      </div>
+      <div class="lb-field">
+        <label class="lb-label" for="textarea-fill">Full width (--fill)</label>
+        <textarea class="lb-input lb-input--multiline lb-input--fill" id="textarea-fill" placeholder="As wide as the panel"></textarea>
       </div>
       <div class="lb-field">
         <label class="lb-label" for="textarea-small">Small (compact font-size)</label>

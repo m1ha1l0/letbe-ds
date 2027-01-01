@@ -2439,3 +2439,5 @@ Not released yet, built on existing tokens. Same format as item 57.
   height (24, 20, 16). Optional in the library: a note on Button is enough.
 - **New: code block with wrapped lines (`data-lb-wrap`).** Long lines break.
   Nothing to change in the library.
+- **New: full-width multiline input (`lb-input--fill`).** Width only.
+  Nothing to change in the library.
