@@ -76,6 +76,10 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 - **Date field in a narrow place:** a long date range stays on one line and
   ends with "…", as in Select. It broke onto a second line and ran out of
   the field.
+- **Select without `.lb-select-wrap` in its markup** gets the wrap from the
+  script, so its arrow sits in the field and not somewhere else on the
+  page.
+- **Description List:** a row with the `hidden` attribute is hidden.
 
 ## [1.29.0] — 2026-12-31
 

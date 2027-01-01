@@ -124,6 +124,8 @@
 .lb-description-list:not(.lb-description-list--inline):not(.lb-description-list--grid) > .lb-description-list__details { margin-top: calc(-1 * var(--lb-size-3x)); }
 .lb-description-list--inline { grid-template-columns: var(--lb-description-list-term, minmax(8rem, max-content)) 1fr; /* design-intent: term column floor */ column-gap: var(--lb-size-6x); row-gap: var(--lb-size-3x); align-items: baseline; }
 .lb-description-list--inline > div { display: contents; }
+/* A row without an lb-* class: the global [hidden] rule doesn't reach it. */
+.lb-description-list > [hidden] { display: none; }
 .lb-description-list--inline .lb-description-list__term { grid-column: 1; }
 .lb-description-list--inline .lb-description-list__details { grid-column: 2; }
 @media (max-width: 640px) {

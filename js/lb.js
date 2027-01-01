@@ -1453,6 +1453,13 @@ const LB = (() => {
           if (wrap) { wrap.innerHTML = ''; wrap.appendChild(this.trigger); }
           else this.field.appendChild(this.trigger);
         }
+        // The chevron is placed against the wrap: markup without one gets it.
+        if (!this.trigger.closest('.lb-select-wrap')) {
+          const wrap = document.createElement('div');
+          wrap.className = 'lb-select-wrap';
+          this.trigger.replaceWith(wrap);
+          wrap.appendChild(this.trigger);
+        }
       }
 
       const triggerId = this.trigger.id || uid('sel-trigger');
