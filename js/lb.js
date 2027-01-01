@@ -7448,9 +7448,25 @@ const LB = (() => {
 
   // ─── TOAST MANAGER ─────────────────────────────────────────
 
+  // Where toasts stack: top or bottom, each left, center or right. Every
+  // position has its own .lb-toast-region (--<position>, none on the
+  // default bottom right), so 2 managers can use 2 places.
+  const TOAST_POSITIONS = ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right'];
+  function toastRegion(position) {
+    const has = (el, pos) => el.classList.contains(`lb-toast-region--${pos}`);
+    const found = Array.from(document.querySelectorAll('.lb-toast-region')).find((el) => (
+      position === 'bottom-right' ? !TOAST_POSITIONS.some((pos) => pos !== position && has(el, pos)) : has(el, position)
+    ));
+    if (found) return found;
+    const region = document.createElement('div');
+    region.className = position === 'bottom-right' ? 'lb-toast-region' : `lb-toast-region lb-toast-region--${position}`;
+    document.body.appendChild(region);
+    return region;
+  }
+
   class ToastManager {
     constructor(options = {}) {
-      this.position = options.position || 'bottom-right';
+      this.position = TOAST_POSITIONS.includes(options.position) ? options.position : 'bottom-right';
       this.autoDismiss = options.autoDismiss ?? 5000;
       // Actionable toasts get double the reading time: the user has to
       // notice the message AND decide about the action. Set to 0 for the
@@ -7460,12 +7476,7 @@ const LB = (() => {
       // A cut message ends with "…" and gets a "Show more" button that
       // opens it in full. Per toast: show({ lines }).
       this.lines = options.lines ?? 0;
-      this._region = document.querySelector('.lb-toast-region');
-      if (!this._region) {
-        this._region = document.createElement('div');
-        this._region.className = 'lb-toast-region';
-        document.body.appendChild(this._region);
-      }
+      this._region = toastRegion(this.position);
     }
 
     // action: { label, onClick } — exactly one, per the snackbar convention
@@ -7549,7 +7560,10 @@ const LB = (() => {
         if (e.key === 'Escape') { e.stopPropagation(); this.dismiss(id); }
       });
 
-      this._region.appendChild(toast);
+      // The newest toast sits next to the screen edge, older ones move away
+      // from it.
+      if (this.position.startsWith('top')) this._region.prepend(toast);
+      else this._region.appendChild(toast);
 
       // Measured in place (no flash: reading layout is synchronous) and
       // again when web fonts finish, since they change how much text

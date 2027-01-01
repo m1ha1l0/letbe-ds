@@ -18,9 +18,9 @@
 <main class="gallery-main">
   <section class="gallery-section" id="toast">
     <h1 class="gallery-section__title" style="font-size: var(--lb-t-heading-l-font-size); line-height: var(--lb-t-heading-l-line-height);">Toast</h1>
-    <p class="gallery-section__desc">Brief non-blocking notification appearing bottom-right. Four status variants (info, success, warning, danger) plus <strong>neutral</strong> — the actionable flavor: a floating pill on the overlay surface, like menus and popovers, for events that carry an <strong>Undo</strong> rather than a status. Auto-dismiss after 5 seconds by default. Use for transient confirmations (saved, copied) or non-blocking errors — the warning and danger variants still announce assertively. For critical errors use Banner or Modal.</p>
+    <p class="gallery-section__desc">Brief non-blocking notification, bottom right by default or in any of 6 positions. Four status variants (info, success, warning, danger) plus <strong>neutral</strong> — the actionable flavor: a floating pill on the overlay surface, like menus and popovers, for events that carry an <strong>Undo</strong> rather than a status. Auto-dismiss after 5 seconds by default. Use for transient confirmations (saved, copied) or non-blocking errors — the warning and danger variants still announce assertively. For critical errors use Banner or Modal.</p>
     <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>a11y (built in):</strong> each toast carries its own live semantics — info and success render as <code class="lb-code">role="status"</code> + <code class="lb-code">aria-live="polite"</code>, warning and danger as <code class="lb-code">role="alert"</code> + <code class="lb-code">aria-live="assertive"</code>. The status glyph is <code class="lb-code">aria-hidden</code> decoration and the dismiss control is a real <code class="lb-code">button</code> with <code class="lb-code">aria-label="Dismiss"</code> and its own <code class="lb-code">:focus-visible</code> ring. Auto-dismiss is opt-out for anyone who needs more time: pass <code class="lb-code">duration: 0</code> to <code class="lb-code">show()</code> for one toast, or <code class="lb-code">new LB.ToastManager({ autoDismiss: 0 })</code> for all of them, and the toast stays until it is dismissed. Timers also pause while the pointer is over a toast or focus is inside it. <strong>A toast carrying an action gets double the reading time</strong> — 10s instead of 5s — because the reader has to take in the message and decide about the action; its timer pauses the moment the pointer or focus arrives. A timed action is still a time limit on functionality under WCAG 2.2.1 (Level A), so the strictest reading is one call away: <code class="lb-code">duration: 0</code> for a single toast, or <code class="lb-code">new LB.ToastManager({ autoDismissWithAction: 0 })</code> to make every actionable toast persist. An actionable toast is also always <code class="lb-code">role="status"</code>, never <code class="lb-code">alert</code>, since assertive announcements race the button. <kbd>Esc</kbd> dismisses a toast while focus is inside it. One caveat the pattern cannot solve: a control inside a live region is not reliably reachable for assistive tech, so the action must be <strong>safe to ignore</strong> — always leave a durable path to the same operation (a Trash view, a history panel).</p>
-    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> Instantiate once: <code class="lb-code">const mgr = new LB.ToastManager(); mgr.show({ variant, title, message })</code> — the region is created on first use and <code class="lb-code">show()</code> returns an id for <code class="lb-code">mgr.dismiss(id)</code>. Add <code class="lb-code">action: { label, onClick }</code> for the undo flavor (pair it with <code class="lb-code">variant: 'neutral'</code>); exactly one action is supported by design — two or more choices belong in a Modal. The action closes the toast after firing unless you pass <code class="lb-code">dismissOnAction: false</code>. Options: <code class="lb-code">duration</code> (ms, <code class="lb-code">0</code> = persist), <code class="lb-code">icon</code> (a DS icon name such as <code class="lb-code">'lock'</code>, drawn at the 24px slot in the variant's colour, or SVG markup; neutral takes none by default), <code class="lb-code">lines</code> (a line limit for the message, off by default), and <code class="lb-code">new LB.ToastManager({ autoDismiss, lines })</code> for the global defaults. The close is a small ghost icon button and the action a small secondary button.</p>
+    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> Instantiate once: <code class="lb-code">const mgr = new LB.ToastManager(); mgr.show({ variant, title, message })</code> — the region is created on first use and <code class="lb-code">show()</code> returns an id for <code class="lb-code">mgr.dismiss(id)</code>. Add <code class="lb-code">action: { label, onClick }</code> for the undo flavor (pair it with <code class="lb-code">variant: 'neutral'</code>); exactly one action is supported by design — two or more choices belong in a Modal. The action closes the toast after firing unless you pass <code class="lb-code">dismissOnAction: false</code>. Options: <code class="lb-code">duration</code> (ms, <code class="lb-code">0</code> = persist), <code class="lb-code">icon</code> (a DS icon name such as <code class="lb-code">'lock'</code>, drawn at the 24px slot in the variant's colour, or SVG markup; neutral takes none by default), <code class="lb-code">lines</code> (a line limit for the message, off by default), and <code class="lb-code">new LB.ToastManager({ autoDismiss, lines, position })</code> for the global defaults. The close is a small ghost icon button and the action a small secondary button.</p>
 <hr class="gallery-desc-divider">
 
 <h2 class="gallery-section__title">Toast Demo</h2>
@@ -29,6 +29,23 @@
       <button class="lb-btn lb-btn--primary lb-btn--medium" id="toast-success">Success Toast</button>
       <button class="lb-btn lb-btn--subtle lb-btn--medium" id="toast-warning">Warning Toast</button>
       <button class="lb-btn lb-btn--primary lb-btn--medium" id="toast-danger">Danger Toast</button>
+    </div>
+
+    <h2 class="gallery-section__title">Position — <code class="lb-code">position</code></h2>
+    <p class="gallery-section__desc">Top or bottom, each left, center or right: <code class="lb-code">new LB.ToastManager({ position: 'top-center' })</code>. Without it, toasts stay at the bottom right. The newest toast sits next to the screen edge and slides in from there. Each position has its own stack, so 2 managers can use 2 places.</p>
+    <div class="gallery-row">
+      <button class="lb-btn lb-btn--secondary lb-btn--medium" data-toast-position="top-left">Top left</button>
+      <button class="lb-btn lb-btn--secondary lb-btn--medium" data-toast-position="top-center">Top center</button>
+      <button class="lb-btn lb-btn--secondary lb-btn--medium" data-toast-position="top-right">Top right</button>
+      <button class="lb-btn lb-btn--secondary lb-btn--medium" data-toast-position="bottom-left">Bottom left</button>
+      <button class="lb-btn lb-btn--secondary lb-btn--medium" data-toast-position="bottom-center">Bottom center</button>
+      <button class="lb-btn lb-btn--secondary lb-btn--medium" data-toast-position="bottom-right">Bottom right</button>
+    </div>
+
+    <h2 class="gallery-section__title">Distance from the edge — <code class="lb-code">--lb-toast-offset</code></h2>
+    <p class="gallery-section__desc">A page with its own bar at the bottom (a player, a save bar, a tab bar) lifts its toasts above it: set <code class="lb-code">--lb-toast-offset</code> to the bar's height plus a gap, on <code class="lb-code">:root</code> or any element around the toasts. At the top it is the distance from the top edge, for a page with a fixed header. Without it, the distance is 16px.</p>
+    <div class="gallery-row">
+      <button class="lb-btn lb-btn--secondary lb-btn--medium" id="toast-offset">Toast above a bottom bar</button>
     </div>
 
     <h2 class="gallery-section__title">Neutral — the actionable / undo flavor</h2>
@@ -75,6 +92,28 @@
     bind('toast-success', { variant: 'success', title: 'Success',     message: 'Operation completed successfully!' });
     bind('toast-warning', { variant: 'warning', title: 'Warning',     message: 'Please check your input before proceeding.' });
     bind('toast-danger',  { variant: 'danger',  title: 'Error',       message: 'Something went wrong. Please try again.' });
+    // Positions: one manager per position, made on first use.
+    const managers = {};
+    document.querySelectorAll('[data-toast-position]').forEach((btn) => {
+      const position = btn.dataset.toastPosition;
+      btn.addEventListener('click', () => {
+        managers[position] = managers[position] || new LB.ToastManager({ position });
+        managers[position].show({ variant: 'success', title: btn.textContent, message: 'Changes saved.' });
+      });
+    });
+    // Distance: a demo bar at the bottom edge for as long as the toast.
+    let demoBar = null;
+    document.getElementById('toast-offset').addEventListener('click', () => {
+      if (demoBar) return;
+      const root = document.documentElement;
+      demoBar = document.createElement('div');
+      demoBar.textContent = 'The page\u2019s own bottom bar';
+      demoBar.style.cssText = 'position: fixed; inset: auto 0 0 0; z-index: 1000; display: flex; align-items: center; justify-content: center; height: var(--lb-size-16x); background: var(--lb-surface-bg-elevated); border-top: var(--lb-border-width-thin) solid var(--lb-surface-border-elevated); color: var(--lb-fg-muted); font-family: var(--lb-t-body-s-font-family); font-size: var(--lb-t-body-s-font-size);';
+      document.body.appendChild(demoBar);
+      root.style.setProperty('--lb-toast-offset', 'calc(var(--lb-size-16x) + var(--lb-size-4x))');
+      toastMgr.show({ variant: 'success', title: 'Saved', message: 'This toast stays above the bar.', duration: 5000 });
+      setTimeout(() => { demoBar.remove(); demoBar = null; root.style.removeProperty('--lb-toast-offset'); }, 6000);
+    });
     // Actionable toasts: neutral flavor, one action, no auto-dismiss.
     bind('toast-undo', { variant: 'neutral', message: 'Moved \u201cQ3 roadmap\u201d to Archive',
       action: { label: 'Undo', onClick: () => toastMgr.show({ variant: 'neutral', message: 'Restored to Projects', duration: 3000 }) } });
