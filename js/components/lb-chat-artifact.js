@@ -225,7 +225,9 @@
 
       // Initialize the embedded primitives (Tabs in header, CodeBlock
       // in body, Selects in toolbar). LB.init() is idempotent and
-      // attaches _lbX accessors on each element it sweeps.
+      // attaches _lbX accessors on each element it sweeps. The artifact
+      // itself is in that sweep, so say first that it is taken.
+      this.el._lbArtifact = this;
       if (LB.init) LB.init(this.el);
     }
 

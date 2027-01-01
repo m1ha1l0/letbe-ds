@@ -5912,7 +5912,7 @@ const LB = (() => {
   // alone.
 
   function initBarLists(root = document) {
-    root.querySelectorAll('[data-lb-bar-list]').forEach((list) => {
+    within(root, '[data-lb-bar-list]').forEach((list) => {
       if (list._lbBarListDone) return;
       list._lbBarListDone = true;
       list.classList.add('lb-bar-list');
@@ -7575,8 +7575,8 @@ const LB = (() => {
     }
     function init(root) {
       if (!can) return;
-      const els = root.querySelectorAll('[data-lb-reveal]');
-      const counts = root.querySelectorAll('[data-lb-count-up]:not([data-lb-count-up="off"])');
+      const els = within(root, '[data-lb-reveal]');
+      const counts = within(root, '[data-lb-count-up]:not([data-lb-count-up="off"])');
       if (!els.length && !counts.length) return;
       // Only blocks whose motion is 'full' are hidden and observed; under
       // reduced motion or in a data-lb-motion="off" scope they just show.
@@ -8015,7 +8015,7 @@ const LB = (() => {
   // so dynamically-added markup auto-hydrates. Skips elements already
   // populated (idempotent).
   function initIcons(root = document) {
-    root.querySelectorAll('[data-lb-icon]').forEach((el) => {
+    within(root, '[data-lb-icon]').forEach((el) => {
       if (el._lbIconDone) return;
       const name = el.getAttribute('data-lb-icon');
       if (!name) return;
@@ -10344,7 +10344,7 @@ const LB = (() => {
   const TABLE_RESIZE_STEP = INTERACTION.columnResizeStep; // px per arrow-key press
 
   function initTableResize(root = document) {
-    root.querySelectorAll('[data-lb-table-resize]').forEach((host) => {
+    within(root, '[data-lb-table-resize]').forEach((host) => {
       if (host._lbTableResize) return;
       host._lbTableResize = true;
 
@@ -10522,82 +10522,98 @@ const LB = (() => {
 
   // ─── AUTO-INIT ─────────────────────────────────────────────
 
+  // root itself when it matches, then everything inside it: a page that
+  // redraws one component calls LB.init() on that element.
+  function within(root, selector) {
+    const inside = Array.from(root.querySelectorAll(selector));
+    return root.matches && root.matches(selector) ? [root, ...inside] : inside;
+  }
+
+  // One instance per element, kept on el[key]. _starting: a component that
+  // calls LB.init() on its own element while it starts must not start twice.
+  const _starting = new Set();
+  function start(el, key, ClassRef) {
+    if (el[key] || _starting.has(el)) return;
+    _starting.add(el);
+    try { el[key] = new ClassRef(el); } finally { _starting.delete(el); }
+  }
+
   function init(root = document) {
     // Table wrappers scroll horizontally — keyboard users need a tab stop
     // to scroll them (WCAG scrollable-region; covers plain-markup tables).
-    root.querySelectorAll('.lb-table-wrap, .lb-table-wrap__body').forEach((w) => {
+    within(root, '.lb-table-wrap, .lb-table-wrap__body').forEach((w) => {
       if (!w.hasAttribute('tabindex')) w.setAttribute('tabindex', '0');
     });
 
     // Accordions
-    root.querySelectorAll('[data-lb-accordion]').forEach((el) => {
-      if (!el._lbAccordion) el._lbAccordion = new Accordion(el);
+    within(root, '[data-lb-accordion]').forEach((el) => {
+      start(el, '_lbAccordion', Accordion);
     });
 
     // Tabs
-    root.querySelectorAll('[data-lb-tabs]').forEach((el) => {
-      if (!el._lbTabs) el._lbTabs = new Tabs(el);
+    within(root, '[data-lb-tabs]').forEach((el) => {
+      start(el, '_lbTabs', Tabs);
     });
 
     // Modals
-    root.querySelectorAll('[data-lb-modal]').forEach((el) => {
-      if (!el._lbModal) el._lbModal = new Modal(el);
+    within(root, '[data-lb-modal]').forEach((el) => {
+      start(el, '_lbModal', Modal);
     });
-    root.querySelectorAll('[data-lb-modal-open]').forEach((el) => {
+    within(root, '[data-lb-modal-open]').forEach((el) => {
       if (!el.hasAttribute('aria-haspopup')) el.setAttribute('aria-haspopup', 'dialog');
     });
 
     // Sheets
-    root.querySelectorAll('[data-lb-sheet]').forEach((el) => {
-      if (!el._lbSheet) el._lbSheet = new Sheet(el);
+    within(root, '[data-lb-sheet]').forEach((el) => {
+      start(el, '_lbSheet', Sheet);
     });
 
     // Dropdowns
-    root.querySelectorAll('[data-lb-dropdown]').forEach((el) => {
-      if (!el._lbDropdown) el._lbDropdown = new Dropdown(el);
+    within(root, '[data-lb-dropdown]').forEach((el) => {
+      start(el, '_lbDropdown', Dropdown);
     });
 
     // Custom selects
-    root.querySelectorAll('[data-lb-select]').forEach((el) => {
-      if (!el._lbSelect) el._lbSelect = new Select(el);
+    within(root, '[data-lb-select]').forEach((el) => {
+      start(el, '_lbSelect', Select);
     });
 
     // Form validation
-    root.querySelectorAll('form[data-lb-validate]').forEach((el) => {
-      if (!el._lbForm) el._lbForm = new Form(el);
+    within(root, 'form[data-lb-validate]').forEach((el) => {
+      start(el, '_lbForm', Form);
     });
 
     // Show more
-    root.querySelectorAll('[data-lb-show-more]').forEach((el) => {
-      if (!el._lbShowMore) el._lbShowMore = new ShowMore(el);
+    within(root, '[data-lb-show-more]').forEach((el) => {
+      start(el, '_lbShowMore', ShowMore);
     });
 
     // Carousels
-    root.querySelectorAll('[data-lb-carousel]').forEach((el) => {
-      if (!el._lbCarousel) el._lbCarousel = new Carousel(el);
+    within(root, '[data-lb-carousel]').forEach((el) => {
+      start(el, '_lbCarousel', Carousel);
     });
 
     // Scroll reveal + count-up (after carousels, so loop clones are seen)
     Reveal.init(root);
 
     // Menus
-    root.querySelectorAll('[data-lb-menu]').forEach((el) => {
-      if (!el._lbMenu) el._lbMenu = new Menu(el);
+    within(root, '[data-lb-menu]').forEach((el) => {
+      start(el, '_lbMenu', Menu);
     });
 
     // Popovers
-    root.querySelectorAll('[data-lb-popover]').forEach((el) => {
-      if (!el._lbPopover) el._lbPopover = new Popover(el);
+    within(root, '[data-lb-popover]').forEach((el) => {
+      start(el, '_lbPopover', Popover);
     });
 
     // Tooltips
-    root.querySelectorAll('[data-lb-tooltip]').forEach((el) => {
-      if (!el._lbTooltip) el._lbTooltip = new Tooltip(el);
+    within(root, '[data-lb-tooltip]').forEach((el) => {
+      start(el, '_lbTooltip', Tooltip);
     });
 
     // Sliders
-    root.querySelectorAll('[data-lb-slider]').forEach((el) => {
-      if (!el._lbSlider) el._lbSlider = new Slider(el);
+    within(root, '[data-lb-slider]').forEach((el) => {
+      start(el, '_lbSlider', Slider);
     });
 
     // Media players — extracted to js/components/lb-media.js
@@ -10608,108 +10624,108 @@ const LB = (() => {
     // (self-registers via LB.register; swept here via the
     // _registered iterator at the end of init()).
 
-    root.querySelectorAll('[data-lb-rating]').forEach((el) => {
-      if (!el._lbRating) el._lbRating = new Rating(el);
+    within(root, '[data-lb-rating]').forEach((el) => {
+      start(el, '_lbRating', Rating);
     });
 
-    root.querySelectorAll('[data-lb-resizable]').forEach((el) => {
-      if (!el._lbResizable) el._lbResizable = new Resizable(el);
+    within(root, '[data-lb-resizable]').forEach((el) => {
+      start(el, '_lbResizable', Resizable);
     });
 
-    root.querySelectorAll('[data-lb-tree]').forEach((el) => {
-      if (!el._lbTree) el._lbTree = new Tree(el);
+    within(root, '[data-lb-tree]').forEach((el) => {
+      start(el, '_lbTree', Tree);
     });
 
-    root.querySelectorAll('[data-lb-sparkline]').forEach((el) => {
-      if (!el._lbSparkline) el._lbSparkline = new Sparkline(el);
+    within(root, '[data-lb-sparkline]').forEach((el) => {
+      start(el, '_lbSparkline', Sparkline);
     });
 
-    root.querySelectorAll('[data-lb-donut]').forEach((el) => {
-      if (!el._lbDonut) el._lbDonut = new Donut(el);
+    within(root, '[data-lb-donut]').forEach((el) => {
+      start(el, '_lbDonut', Donut);
     });
 
-    root.querySelectorAll('[data-lb-bar-chart]').forEach((el) => {
-      if (!el._lbBarChart) el._lbBarChart = new BarChart(el);
+    within(root, '[data-lb-bar-chart]').forEach((el) => {
+      start(el, '_lbBarChart', BarChart);
     });
 
-    root.querySelectorAll('[data-lb-line-chart]').forEach((el) => {
-      if (!el._lbLineChart) el._lbLineChart = new LineChart(el);
+    within(root, '[data-lb-line-chart]').forEach((el) => {
+      start(el, '_lbLineChart', LineChart);
     });
 
-    root.querySelectorAll('[data-lb-calendar]').forEach((el) => {
-      if (!el._lbCalendar) el._lbCalendar = new Calendar(el);
+    within(root, '[data-lb-calendar]').forEach((el) => {
+      start(el, '_lbCalendar', Calendar);
     });
 
-    root.querySelectorAll('[data-lb-color-picker]').forEach((el) => {
-      if (!el._lbColorPicker) el._lbColorPicker = new ColorPicker(el);
+    within(root, '[data-lb-color-picker]').forEach((el) => {
+      start(el, '_lbColorPicker', ColorPicker);
     });
 
-    root.querySelectorAll('[data-lb-code-block]').forEach((el) => {
-      if (!el._lbCodeBlock) el._lbCodeBlock = new CodeBlock(el);
+    within(root, '[data-lb-code-block]').forEach((el) => {
+      start(el, '_lbCodeBlock', CodeBlock);
     });
 
     // Pagination
-    root.querySelectorAll('[data-lb-pagination]').forEach((el) => {
-      if (!el._lbPagination) el._lbPagination = new Pagination(el);
+    within(root, '[data-lb-pagination]').forEach((el) => {
+      start(el, '_lbPagination', Pagination);
     });
 
     // DatePickers
-    root.querySelectorAll('[data-lb-datepicker]').forEach((el) => {
-      if (!el._lbDatePicker) el._lbDatePicker = new DatePicker(el);
+    within(root, '[data-lb-datepicker]').forEach((el) => {
+      start(el, '_lbDatePicker', DatePicker);
     });
 
     // Clearable inputs
-    root.querySelectorAll('[data-lb-clearable]').forEach((el) => {
+    within(root, '[data-lb-clearable]').forEach((el) => {
       // data-lb-clearable on a Rating means "clicking the same item
       // clears the value" — handled by the Rating class itself, not by
       // the text-input clear-button helper.
       if (el.hasAttribute('data-lb-rating')) return;
-      if (!el._lbClearable) el._lbClearable = new ClearableInput(el);
+      start(el, '_lbClearable', ClearableInput);
     });
 
     // Password inputs
-    root.querySelectorAll('[data-lb-password]').forEach((el) => {
-      if (!el._lbPassword) el._lbPassword = new PasswordInput(el);
+    within(root, '[data-lb-password]').forEach((el) => {
+      start(el, '_lbPassword', PasswordInput);
     });
 
     // Phone inputs
-    root.querySelectorAll('[data-lb-phone]').forEach((el) => {
-      if (!el._lbPhone) el._lbPhone = new PhoneInput(el);
+    within(root, '[data-lb-phone]').forEach((el) => {
+      start(el, '_lbPhone', PhoneInput);
     });
 
     // Tables
-    root.querySelectorAll('[data-lb-table]').forEach((el) => {
-      if (!el._lbTable) el._lbTable = new Table(el);
+    within(root, '[data-lb-table]').forEach((el) => {
+      start(el, '_lbTable', Table);
     });
 
     // Lists (standalone — consumer components may instantiate internally)
-    root.querySelectorAll('[data-lb-list]').forEach((el) => {
-      if (!el._lbList) el._lbList = new List(el);
+    within(root, '[data-lb-list]').forEach((el) => {
+      start(el, '_lbList', List);
     });
 
     // Segmented controls
-    root.querySelectorAll('[data-lb-segmented]').forEach((el) => {
-      if (!el._lbSegmented) el._lbSegmented = new Segmented(el);
+    within(root, '[data-lb-segmented]').forEach((el) => {
+      start(el, '_lbSegmented', Segmented);
     });
 
     // Command palettes (⌘K launchers)
-    root.querySelectorAll('[data-lb-cmdk]').forEach((el) => {
-      if (!el._lbCmdK) el._lbCmdK = new CommandPalette(el);
+    within(root, '[data-lb-cmdk]').forEach((el) => {
+      start(el, '_lbCmdK', CommandPalette);
     });
 
     // File uploaders
-    root.querySelectorAll('[data-lb-uploader]').forEach((el) => {
-      if (!el._lbUploader) el._lbUploader = new FileUploader(el);
+    within(root, '[data-lb-uploader]').forEach((el) => {
+      start(el, '_lbUploader', FileUploader);
     });
 
     // MultiSelect fields
-    root.querySelectorAll('[data-lb-multi-select]').forEach((el) => {
-      if (!el._lbMultiSelect) el._lbMultiSelect = new MultiSelect(el);
+    within(root, '[data-lb-multi-select]').forEach((el) => {
+      start(el, '_lbMultiSelect', MultiSelect);
     });
 
     // Number inputs (wrap + stepper buttons)
-    root.querySelectorAll('[data-lb-number]').forEach((el) => {
-      if (!el._lbNumber) el._lbNumber = new NumberInput(el);
+    within(root, '[data-lb-number]').forEach((el) => {
+      start(el, '_lbNumber', NumberInput);
     });
 
     // Simple behaviors
@@ -10729,8 +10745,8 @@ const LB = (() => {
     _registered.forEach(({ name, ClassRef, selector }) => {
       if (!selector) return;
       const propKey = '_lb' + name.charAt(0).toUpperCase() + name.slice(1);
-      root.querySelectorAll(selector).forEach((el) => {
-        if (!el[propKey]) el[propKey] = new ClassRef(el);
+      within(root, selector).forEach((el) => {
+        start(el, propKey, ClassRef);
       });
     });
   }
@@ -10770,7 +10786,7 @@ const LB = (() => {
   // Idempotent — checks for an existing frame parent before wrapping.
 
   function initCheckboxGlyphs(root = document) {
-    root.querySelectorAll('.lb-checkbox').forEach((input) => {
+    within(root, '.lb-checkbox').forEach((input) => {
       const parent = input.parentElement;
       if (parent && parent.classList.contains('lb-checkbox-frame')) return; // done
       const frame = document.createElement('span');
@@ -10814,7 +10830,7 @@ const LB = (() => {
 
   function initFieldHintIcons(root = document) {
     for (const { sel, icon } of FIELD_HINT_ICON_MAP) {
-      root.querySelectorAll(sel).forEach((el) => {
+      within(root, sel).forEach((el) => {
         if (el.querySelector(':scope > [data-lb-icon]')) return; // already done
         const span = document.createElement('span');
         span.setAttribute('data-lb-icon', icon);

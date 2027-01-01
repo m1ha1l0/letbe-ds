@@ -80,6 +80,9 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   script, so its arrow sits in the field and not somewhere else on the
   page.
 - **Description List:** a row with the `hidden` attribute is hidden.
+- **`LB.init(element)` also starts the element itself,** not only what is
+  inside it. A page that redraws one component, such as the header, no
+  longer has to create it by hand.
 
 ## [1.29.0] — 2026-12-31
 
