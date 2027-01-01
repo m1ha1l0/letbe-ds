@@ -2423,3 +2423,6 @@ Not released yet, built on existing tokens. Same format as item 57.
 - **Full-screen phone menu.** The space between the buttons and the icon row
   under them is 40 (`size/10x`), was 16. Update it if the library has this
   menu.
+- **Small banner with actions.** When text and buttons don't fit on one line,
+  the buttons sit under the text, right aligned. Wide enough: no change. In
+  the library: wrap on the small banner with actions, if it is easy to add.

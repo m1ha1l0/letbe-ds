@@ -1619,6 +1619,12 @@ button.lb-link { background: none; border: 0; padding: 0; text-align: start; }
 
 /* Small banner: tighten the button size and gaps */
 .lb-banner--s .lb-banner__actions { gap: var(--lb-size-1x); }
+/* Text and actions don't fit on one line: the actions go under the text,
+   which would otherwise shrink to a few letters per line. The text takes
+   the rest of the icon's line (icon 1rem + gap). */
+.lb-banner--s:has(> .lb-banner__actions) { flex-wrap: wrap; }
+.lb-banner--s:has(> .lb-banner__actions) > .lb-banner__body { flex-basis: auto; max-width: 100%; }
+.lb-banner--s:has(> .lb-banner__actions) > .lb-banner__icon + .lb-banner__body { max-width: calc(100% - 1rem - var(--lb-size-1x)); }
 
 /* ═══════════════════════════════════════════════════════════
    BREADCRUMB

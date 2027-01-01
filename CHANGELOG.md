@@ -83,6 +83,9 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 - **`LB.init(element)` also starts the element itself,** not only what is
   inside it. A page that redraws one component, such as the header, no
   longer has to create it by hand.
+- **Small banner with actions:** when text and buttons don't fit on one
+  line, the buttons go under the text. The text used to shrink instead,
+  down to a few letters per line in a narrow panel.
 
 ## [1.29.0] — 2026-12-31
 
