@@ -64,6 +64,9 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   when a later one was selected, and the arrow keys started from the top.
 - **Full-screen phone menu:** 40px instead of 16px between the buttons and
   the row of icons under them.
+- **Bar Chart labels no longer touch or overlap.** When the category
+  labels under the bars don't fit, every second one is drawn, or fewer.
+  The tooltip still names every bar.
 
 ## [1.29.0] — 2026-12-31
 

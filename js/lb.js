@@ -3235,6 +3235,20 @@ const LB = (() => {
     }
     return tip;
   }
+  // Rendered widths of a chart's text labels (font from the CSS class).
+  // Falls back to an estimate when the chart is not laid out yet.
+  function _chartTextWidths(svg, cls, texts) {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.innerHTML = texts.map((t) => `<text class="${cls}">${t}</text>`).join('');
+    svg.appendChild(g);
+    const out = texts.map((t, i) => {
+      let w = 0;
+      try { w = g.children[i].getBBox().width; } catch (e) { /* not rendered yet */ }
+      return w > 0 ? w : String(t).length * 7;
+    });
+    g.remove();
+    return out;
+  }
   // Keep the box inside the plot: never over the axis labels or the
   // legend, and never cut off by a card around the chart. It sits above
   // the pointer, under it when there is no room above, and beside it when
@@ -3437,11 +3451,12 @@ const LB = (() => {
         ? groupSize
         : (groupSize - gap * (seriesCount - 1)) / seriesCount);
 
+      const every = isHorz ? 1 : this._labelStep(slot);
       this.x.forEach((label, i) => {
         if (isHorz) {
           const y = pad.top + i * slot + slot / 2 + 4;
           parts.push(`<text x="${pad.left - 8}" y="${y}" text-anchor="end" class="lb-bar-chart__axis-label">${label}</text>`);
-        } else {
+        } else if (i % every === 0) {
           const x = pad.left + i * slot + slot / 2;
           parts.push(`<text x="${x}" y="${pad.top + innerH + 18}" text-anchor="middle" class="lb-bar-chart__axis-label">${label}</text>`);
         }
@@ -3578,6 +3593,20 @@ const LB = (() => {
       let longest = '';
       items.forEach((it) => { if (it.text.length > longest.length) longest = it.text; });
       return { items, longest };
+    }
+
+    // Draw every k-th category label under the bars: the smallest k that
+    // keeps 4px between neighbours. The tooltip still names every bar.
+    _labelStep(slot) {
+      const n = this.x.length;
+      const w = _chartTextWidths(this._svg, 'lb-bar-chart__axis-label', this.x);
+      let k = 1;
+      for (; k < n; k++) {
+        let fits = true;
+        for (let i = k; i < n && fits; i += k) fits = k * slot >= (w[i] + w[i - k]) / 2 + 4;
+        if (fits) break;
+      }
+      return k;
     }
 
     // Size of a value label as rendered (font from the CSS class). Falls
@@ -3846,15 +3875,8 @@ const LB = (() => {
     // back to an estimate when the chart is not laid out yet.
     _measureXLabels(idx, widths) {
       if (!idx.length) return;
-      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      g.innerHTML = idx.map((i) => `<text class="lb-line-chart__axis-label">${this.x[i]}</text>`).join('');
-      this._svg.appendChild(g);
-      idx.forEach((i, k) => {
-        let w = 0;
-        try { w = g.children[k].getBBox().width; } catch (e) { /* not rendered yet */ }
-        widths.set(i, w > 0 ? w : String(this.x[i]).length * 7);
-      });
-      g.remove();
+      const w = _chartTextWidths(this._svg, 'lb-line-chart__axis-label', idx.map((i) => this.x[i]));
+      idx.forEach((i, k) => widths.set(i, w[k]));
     }
 
     _valueExtent() {
