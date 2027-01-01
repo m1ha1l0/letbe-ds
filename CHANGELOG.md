@@ -103,6 +103,20 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   `lb-segmented-change`. In toggle mode it takes an array with the whole
   set. Without `silent` it acts like a click, as before. Items without
   `data-lb-value` can now be set by their text.
+- **New: other languages (`LB.labels`).** Every word the scripts put on a
+  page (button names, placeholders, messages, month names, what a screen
+  reader says) can now be set in one place: `LB.labels({ close: 'Chiudi',
+  remove: 'Rimuovi {name}' })`, right after `lb.js` and before the
+  components start. A value can be a function for plurals, and the country
+  list of the phone field is sorted in the page's language. Words left out
+  stay English, and attributes or options on a component still come first.
+  Without the call nothing changes. The new Languages page has all 228
+  words to copy.
+- **Small fixes found on the way.** The hidden label of the Calendar's month
+  view follows `data-lb-locale` (it was always English). The resize handle
+  of a table column without a name says "Resize column 2", not "Resize
+  column 2 column". A board card without a title is read as "Card", not
+  "undefined". A quote in a Donut label no longer breaks its markup.
 
 ## [1.29.0] — 2026-12-31
 

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- theme-preamble:v1 -->
+  <script>(function(){try{var t=localStorage.getItem('letbe-ds-dark-mode');if(t==='1')document.documentElement.setAttribute('data-theme','dark');else if(t==='0')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta data-lb-page="languages">
+  <title>Languages — letbe-ds</title>
+  <link rel="stylesheet" href="../tokens/theme.css">
+  <link rel="stylesheet" href="../tokens/fonts.css">
+  <link rel="stylesheet" href="../components/components.css">
+  <link rel="stylesheet" href="../components/theme-editor.css">
+  <link rel="stylesheet" href="../components/gallery.css">
+</head>
+<body data-lb-base="..">
+
+<main class="gallery-main">
+  <section class="gallery-section" id="languages">
+    <h1 class="gallery-section__title" style="font-size: var(--lb-t-heading-l-font-size); line-height: var(--lb-t-heading-l-line-height);">Languages</h1>
+    <p class="gallery-section__desc">The scripts put words on your page: button names, placeholders, messages, month names, and what a screen reader says. English is built in. <code class="lb-code">LB.labels()</code> replaces them, all in one place.</p>
+    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>a11y (built in):</strong> most of these words are never seen, only heard. A page in another language that leaves them in English has a screen reader read English words with the wrong voice. Set <code class="lb-code">lang</code> on <code class="lb-code">&lt;html&gt;</code> too.</p>
+    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> call <code class="lb-code">LB.labels({ … })</code> once, right after <code class="lb-code">lb.js</code> and before the components start. Words you leave out stay English. What you write on a component yourself (<code class="lb-code">data-lb-placeholder</code>, an <code class="lb-code">aria-label</code>, a constructor option) still comes first.</p>
+
+    <hr class="gallery-desc-divider">
+
+    <!-- ────────────────── Set the words ────────────────── -->
+    <h2 class="gallery-section__title">Set your words</h2>
+    <p class="gallery-section__desc">Keep the <code class="lb-code">{placeholders}</code>: they are filled in when the word is used, and can move to another place in the sentence.</p>
+    <pre data-lb-code-block data-lb-lang="html"><code>&lt;html lang="it"&gt;
+…
+&lt;script src="js/lb.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  LB.labels({
+    close: 'Chiudi',
+    clearInput: 'Cancella il testo',
+    remove: 'Rimuovi {name}',
+    position: '{n} di {count}',
+  });
+&lt;/script&gt;</code></pre>
+
+    <!-- ────────────────── Try it ────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Try it</h2>
+    <p class="gallery-section__desc">The same three components, built again with other words. Components that are already on the page keep the words they started with, so a site with a language menu sets them on load, or builds its parts again after the switch.</p>
+    <div class="gallery-row">
+      <div class="lb-segmented" data-lb-segmented role="radiogroup" aria-label="Language of the example" id="lang-pick">
+        <button type="button" class="lb-segmented__item" data-lb-value="en" aria-checked="true">English</button>
+        <button type="button" class="lb-segmented__item" data-lb-value="de" aria-checked="false">Deutsch</button>
+        <button type="button" class="lb-segmented__item" data-lb-value="it" aria-checked="false">Italiano</button>
+      </div>
+    </div>
+    <div id="lang-demo" class="gallery-row" style="margin-top: var(--lb-size-4x); align-items: flex-start; gap: var(--lb-size-6x);"></div>
+
+    <!-- ────────────────── Plurals ────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">One and many</h2>
+    <p class="gallery-section__desc">Where a word depends on a number, give a function. It gets the same values as the placeholders and can choose as many forms as the language has.</p>
+    <pre data-lb-code-block data-lb-lang="js"><code>const form = new Intl.PluralRules('pl');
+LB.labels({
+  events: ({ count }) =&gt; {
+    const words = { one: 'wydarzenie', few: 'wydarzenia', many: 'wydarzeń' };
+    return count + ' ' + words[form.select(count)];
+  },
+});</code></pre>
+
+    <!-- ────────────────── Dates and countries ────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Dates and countries</h2>
+    <p class="gallery-section__desc">The browser knows the names of months, days and countries, so you don't have to type them. <code class="lb-code">date</code> sets the order of day, month and year. The country list of the phone field is sorted in the page's language. The Calendar takes its dates from <code class="lb-code">data-lb-locale</code>.</p>
+    <pre data-lb-code-block data-lb-lang="js"><code>const lang = document.documentElement.lang;
+const names = (count, part, style, day) =&gt; Array.from({ length: count }, (_, i) =&gt;
+  new Intl.DateTimeFormat(lang, { [part]: style }).format(day(i)));
+const month = (i) =&gt; new Date(2023, i, 1);
+const weekday = (i) =&gt; new Date(2023, 0, 1 + i); // 1 January 2023 was a Sunday
+const countries = new Intl.DisplayNames(lang, { type: 'region' });
+
+LB.labels({
+  months: names(12, 'month', 'long', month),
+  monthsShort: names(12, 'month', 'short', month),
+  weekdays: names(7, 'weekday', 'long', weekday),
+  weekdaysShort: names(7, 'weekday', 'short', weekday),
+  date: '{day} {month} {year}',
+  country: ({ iso }) =&gt; countries.of(iso.toUpperCase()),
+});</code></pre>
+
+    <!-- ────────────────── All words ────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">All words</h2>
+    <p class="gallery-section__desc">Every word of the core and of the component files, as they are in this version. Copy the list, delete what your page doesn't use and translate the rest. Words of a component file (<code class="lb-code">js/components/*.js</code>) only exist on pages that load it.</p>
+    <pre data-lb-code-block data-lb-lang="js" data-lb-title="labels.js" id="lang-all" ><code style="max-height: 28rem; overflow: auto;"></code></pre>
+  </section>
+</main>
+
+<script src="../js/lb.js"></script>
+<script src="../js/components/lb-board.js"></script>
+<script src="../js/components/lb-chat.js"></script>
+<script src="../js/components/lb-chat-artifact.js"></script>
+<script src="../js/components/lb-chat-composer-popover.js"></script>
+<script src="../js/components/lb-header.js"></script>
+<script src="../js/components/lb-lightbox.js"></script>
+<script src="../js/components/lb-media.js"></script>
+<script src="../js/components/lb-selection.js"></script>
+<script src="../js/components/lb-shell.js"></script>
+<script src="../js/components/lb-timeline.js"></script>
+<script>
+(function () {
+  // All words, written as the call a page would make.
+  const line = (key, value) => {
+    if (typeof value === 'function') return '  ' + key + ': ' + value.toString().replace(/\n {4}/g, '\n') + ',';
+    return '  ' + key + ': ' + (Array.isArray(value) ? "['" + value.join("', '") + "']" : "'" + value.replace(/'/g, "\\'") + "'") + ',';
+  };
+  const all = LB.labels();
+  document.querySelector('#lang-all > code').textContent = 'LB.labels({\n' + Object.keys(all).map((k) => line(k, all[k])).join('\n') + '\n});';
+
+  // The example: the same markup, built again after each choice.
+  const names = (lang, count, part, style, day) => Array.from({ length: count }, (_, i) => new Intl.DateTimeFormat(lang, { [part]: style }).format(day(i)));
+  const dates = (lang) => ({
+    months: names(lang, 12, 'month', 'long', (i) => new Date(2023, i, 1)),
+    monthsShort: names(lang, 12, 'month', 'short', (i) => new Date(2023, i, 1)),
+    weekdays: names(lang, 7, 'weekday', 'long', (i) => new Date(2023, 0, 1 + i)),
+    weekdaysShort: names(lang, 7, 'weekday', 'short', (i) => new Date(2023, 0, 1 + i)),
+  });
+  const words = {
+    de: { ...dates('de'), select: 'Auswählen …', copy: 'Kopieren', save: 'Speichern', copied: 'Kopiert', copyCode: 'Code kopieren', saveFile: 'Als Datei speichern', previousMonth: 'Voriger Monat', nextMonth: 'Nächster Monat', month: 'Monat', year: 'Jahr', datePicker: 'Datum wählen', date: '{day}. {month} {year}', dateToday: '{date} (heute)' },
+    it: { ...dates('it'), select: 'Seleziona…', copy: 'Copia', save: 'Salva', copied: 'Copiato', copyCode: 'Copia il codice', saveFile: 'Salva come file', previousMonth: 'Mese precedente', nextMonth: 'Mese successivo', month: 'Mese', year: 'Anno', datePicker: 'Scegli una data', date: '{day} {month} {year}', dateToday: '{date} (oggi)' },
+  };
+  const back = Object.fromEntries(Object.keys(words.de).map((k) => [k, null])); // null: English again
+  const demo = document.getElementById('lang-demo');
+  const build = (lang) => {
+    LB.labels({ ...back, ...words[lang] });
+    demo.lang = lang;
+    demo.innerHTML = '<div data-lb-datepicker></div>'
+      + '<div style="flex: 1 1 16rem; min-width: 0; display: grid; gap: var(--lb-size-4x);">'
+      + '<div class="lb-select-field" data-lb-select data-lb-options=\'[{"value":"a","label":"A"},{"value":"b","label":"B"}]\'><div class="lb-select-wrap"></div></div>'
+      + '<pre data-lb-code-block data-lb-title="hello.txt"><code>hello</code></pre></div>';
+    LB.init(demo);
+  };
+  document.getElementById('lang-pick').addEventListener('lb-segmented-change', (e) => build(e.detail.value));
+  build('en');
+})();
+</script>
+<script src="../js/slot-engine.js"></script>
+<script src="../js/theme-editor.js"></script>
+<script src="../js/token-exporter.js"></script>
+<script src="../js/gallery-layout.js"></script>
+</body>
+</html>

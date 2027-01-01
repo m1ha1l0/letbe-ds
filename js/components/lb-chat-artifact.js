@@ -42,6 +42,14 @@
   }
 
   const LB = window.LB;
+  const L = LB.labels.text, Lh = LB.labels.html; // words: see LABELS in js/lb.js
+  LB.labels.add({
+    artifact: 'Artifact', artifacts: 'Artifacts', closeArtifact: 'Close artifact', version: 'Version',
+    preview: 'Preview', code: 'Code', copySource: 'Copy source', download: 'Download', share: 'Share',
+    noArtifact: 'No artifact selected.', noPreview: 'No preview available for this artifact.',
+    // {call} is the name of the method, set as code
+    noLivePreview: 'No live preview rendered. Call {call} to fill this slot, or switch to the Code tab to view the source.',
+  });
 
   // ─── HELPERS ───────────────────────────────────────────────
   function escapeHtml(s) {
@@ -145,29 +153,29 @@
         + '<div class="lb-artifact__title-row">'
         +   '<div class="lb-artifact__title-group">'
         +     '<span class="lb-artifact__icon" data-lb-artifact-icon data-lb-icon="file" aria-hidden="true"></span>'
-        +     '<div class="lb-artifact__title" data-lb-artifact-title>Artifact</div>'
+        +     '<div class="lb-artifact__title" data-lb-artifact-title>' + Lh('artifact') + '</div>'
         +   '</div>'
-        +   '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-artifact__close" data-lb-artifact-close aria-label="Close artifact">'
+        +   '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-artifact__close" data-lb-artifact-close aria-label="' + Lh('closeArtifact') + '">'
         +     '<span data-lb-icon="x" aria-hidden="true"></span>'
         +   '</button>'
         + '</div>'
         + '<div class="lb-artifact__toolbar">'
         +   '<div class="lb-tabs lb-artifact__tabs" data-lb-tabs>'
         +     '<div class="lb-tab-list" role="tablist">'
-        +       '<button type="button" class="lb-tab" data-lb-artifact-tab="preview" aria-selected="true">Preview</button>'
-        +       '<button type="button" class="lb-tab" data-lb-artifact-tab="code" aria-selected="false">Code</button>'
+        +       '<button type="button" class="lb-tab" data-lb-artifact-tab="preview" aria-selected="true">' + Lh('preview') + '</button>'
+        +       '<button type="button" class="lb-tab" data-lb-artifact-tab="code" aria-selected="false">' + Lh('code') + '</button>'
         +     '</div>'
         +   '</div>'
-        +   '<div class="lb-artifact__switcher lb-select-field" data-lb-artifact-switcher data-lb-select data-lb-size="small" data-lb-placeholder="Artifacts" hidden>'
+        +   '<div class="lb-artifact__switcher lb-select-field" data-lb-artifact-switcher data-lb-select data-lb-size="small" data-lb-placeholder="' + Lh('artifacts') + '" hidden>'
         +     '<div class="lb-select-wrap"></div>'
         +   '</div>'
-        +   '<div class="lb-artifact__versions lb-select-field" data-lb-artifact-versions data-lb-select data-lb-size="small" data-lb-placeholder="Version" hidden>'
+        +   '<div class="lb-artifact__versions lb-select-field" data-lb-artifact-versions data-lb-select data-lb-size="small" data-lb-placeholder="' + Lh('version') + '" hidden>'
         +     '<div class="lb-select-wrap"></div>'
         +   '</div>'
         +   '<div class="lb-artifact__actions">'
-        +     '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-artifact-copy aria-label="Copy source"><span data-lb-icon="copy" aria-hidden="true"></span></button>'
-        +     '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-artifact-download aria-label="Download"><span data-lb-icon="download" aria-hidden="true"></span></button>'
-        +     '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-artifact-share aria-label="Share"><span data-lb-icon="share-2" aria-hidden="true"></span></button>'
+        +     '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-artifact-copy aria-label="' + Lh('copySource') + '"><span data-lb-icon="copy" aria-hidden="true"></span></button>'
+        +     '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-artifact-download aria-label="' + Lh('download') + '"><span data-lb-icon="download" aria-hidden="true"></span></button>'
+        +     '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-artifact-share aria-label="' + Lh('share') + '"><span data-lb-icon="share-2" aria-hidden="true"></span></button>'
         +   '</div>'
         + '</div>';
 
@@ -213,7 +221,7 @@
       this._bodyEl.innerHTML = ''
         + '<div class="lb-tab-panel lb-artifact__panel lb-artifact__panel--preview" data-lb-artifact-tab-panel="preview">'
         +   '<div class="lb-artifact__preview-slot" data-lb-artifact-preview>'
-        +     '<div class="lb-artifact__empty">No preview available for this artifact.</div>'
+        +     '<div class="lb-artifact__empty">' + Lh('noPreview') + '</div>'
         +   '</div>'
         + '</div>'
         + '<div class="lb-tab-panel lb-artifact__panel lb-artifact__panel--code" data-lb-artifact-tab-panel="code" hidden>'
@@ -423,15 +431,14 @@
       } else {
         this._previewSlot.innerHTML = ''
           + '<div class="lb-artifact__empty">'
-          +   'No live preview rendered. Call <code class="lb-code">artifact.setPreviewHtml(...)</code> to fill this slot, '
-          +   'or switch to the Code tab to view the source.'
+          +   Lh('noLivePreview').replace('{call}', '<code class="lb-code">artifact.setPreviewHtml(...)</code>')
           + '</div>';
       }
     }
 
     _renderEmpty() {
-      this._titleEl.textContent = 'Artifact';
-      this._previewSlot.innerHTML = '<div class="lb-artifact__empty">No artifact selected.</div>';
+      this._titleEl.textContent = L('artifact');
+      this._previewSlot.innerHTML = '<div class="lb-artifact__empty">' + Lh('noArtifact') + '</div>';
       if (this._codeBlockEl && this._codeBlockEl._lbCodeBlock) {
         this._codeBlockEl._lbCodeBlock.setSource('', 'text');
       }

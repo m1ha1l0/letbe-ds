@@ -24,6 +24,109 @@ const LB = (() => {
   const SVG_ARROW_LEFT = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>';
   const SVG_ARROW_RIGHT = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
 
+  // ─── LABELS ────────────────────────────────────────────────
+  // Every word the scripts put on a page: button names, placeholders,
+  // messages, what a screen reader says. English is built in. A page in
+  // another language sets its own words once, right after this file and
+  // before the components start:
+  //
+  //   <script src="js/lb.js"></script>
+  //   <script>LB.labels({ close: 'Chiudi', remove: 'Rimuovi {name}' });</script>
+  //
+  // A value is text with {placeholders}, or a function that gets the same
+  // values as an object, for languages whose plural needs a choice:
+  //   selectedCount: ({ count }) => count === 1 ? '1 scelto' : `${count} scelti`
+  // months, monthsShort, weekdays and weekdaysShort are arrays (weekdays
+  // start on Sunday). What a page writes itself (data-lb-placeholder, an
+  // aria-label in the markup, a constructor option) still comes first.
+  // LB.labels() without a value returns all words as they are now.
+  const _labels = {
+    // Buttons and words used in several places
+    cancel: 'Cancel', confirm: 'Confirm', clear: 'Clear', search: 'Search…',
+    previous: 'Previous', next: 'Next', today: 'Today', month: 'Month', week: 'Week', list: 'List', year: 'Year',
+    copy: 'Copy', save: 'Save', open: 'Open', apply: 'Apply',
+    remove: 'Remove {name}', position: '{n} of {count}',
+    // Alert, toast, show more
+    alertTitle: 'Are you sure?', dismiss: 'Dismiss',
+    showMore: 'Show more', showLess: 'Show less', showFewer: 'Show fewer',
+    // Fields
+    clearInput: 'Clear input', showPassword: 'Show password', hidePassword: 'Hide password',
+    select: 'Select...', selectSome: 'Select…', options: 'Options',
+    fieldRequired: 'This field is required.', fieldEmail: 'Enter a valid email address.',
+    fieldUrl: 'Enter a valid URL.', fieldPhone: 'Enter a valid phone number.',
+    // Phone input. country gets { name, iso, code }
+    phoneNumber: 'Phone number', selectCountry: 'Select country, currently {name} {code}', country: '{name}',
+    searchCountry: 'Search country…', searchCountries: 'Search countries', noCountries: 'No countries found',
+    // File uploader
+    fileSize: 'File too large ({size} > {max})', fileType: 'Unsupported file type', fileMax: 'Maximum {count} files', uploading: 'Uploading {name}',
+    // Rating
+    rating: 'Rating: {value}', ratingOf: 'Rating: {value} of {count}', ratingOptions: 'Rating: {count} options',
+    stars: ({ count }) => `${count} ${count === 1 ? 'star' : 'stars'}`,
+    // Date and time
+    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    weekdays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    weekdaysShort: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+    date: '{month} {day}, {year}', monthYear: '{month} {year}', dateToday: '{date} (today)',
+    selectDate: 'Select date', selectDateRange: 'Select date range', selectTime: 'Select time',
+    selectWeek: 'Select week', selectMonth: 'Select month',
+    datePicker: 'Date picker', dateRangePicker: 'Date range picker', timePicker: 'Time picker',
+    previousMonth: 'Previous month', nextMonth: 'Next month', previousYear: 'Previous year', nextYear: 'Next year',
+    monthsIn: 'Months in {year}', hours: 'Hours', minutes: 'Minutes', amPm: 'AM or PM', am: 'AM', pm: 'PM',
+    // Calendar
+    calendarView: 'Calendar view', weekNumber: 'Week number {n}', weekN: 'Week {n}', weekShort: 'W{n}',
+    more: 'more', allDay: 'all day', allDayColumn: 'all-day', todayTag: 'today', now: 'Now', nowTag: 'NOW', noEvents: 'No events',
+    events: ({ count }) => `${count} event${count === 1 ? '' : 's'}`,
+    slotsAvailable: ({ count }) => `${count} slot${count === 1 ? '' : 's'} available`,
+    slot: 'Slot {start} – {end}', slotUnavailable: 'Slot {start} – {end} (unavailable)',
+    // Color picker
+    colorPicker: 'Color picker', openColorPicker: 'Open color picker', pickFromScreen: 'Pick a color from the screen',
+    presetColors: 'Preset colors', colorFormat: 'Color format', hue: 'Hue', alpha: 'Alpha',
+    saturationBrightness: 'Saturation and brightness',
+    saturationBrightnessValue: 'Saturation {saturation}%, brightness {brightness}%',
+    hexValue: 'Hex value', redValue: 'Red (0-255)', greenValue: 'Green (0-255)', blueValue: 'Blue (0-255)',
+    hueValue: 'Hue (0-360)', saturationValue: 'Saturation (%)', lightnessValue: 'Lightness (%)', alphaValue: 'Alpha (0-1)',
+    // Code block
+    copyCode: 'Copy code to clipboard', saveFile: 'Save as file', openInEditor: 'Open in editor',
+    applyChange: 'Apply this change', copied: 'Copied', codeSample: 'code sample',
+    // Pagination, carousel, command palette
+    pagination: 'Pagination', page: 'Page {n}', previousPage: 'Previous page', nextPage: 'Next page',
+    carousel: 'carousel', slide: 'slide',
+    searchCommands: 'Search commands', noCommands: 'No commands match',
+    commands: ({ count }) => count === 1 ? '1 command' : `${count} commands`,
+    // Resizing
+    resizePanel: 'Resize panel {n}', resizeColumn: 'Resize {name} column', resizeColumnNumber: 'Resize column {n}',
+    // Charts, read out by a screen reader
+    sparkline: 'Sparkline: {count} points, {trend} from {first} to {last}', sparklineEmpty: 'Sparkline (no data)',
+    trendRising: 'rising', trendFalling: 'falling', trendFlat: 'flat',
+    donutChart: 'Donut chart of {total}: {parts}', donutChartEmpty: 'Donut chart (no data)',
+    barChart: 'Bar chart over {count} categories — {series}', barChartEmpty: 'Bar chart (no data)',
+    lineChart: 'Line chart over {count} points — {series}', lineChartEmpty: 'Line chart (no data)',
+  };
+  const _labelsPage = {}; // what the page set
+  // One label, filled in. A word the page left out (or null) stays English.
+  function L(key, vars) {
+    const v = _labelsPage[key] ?? _labels[key];
+    if (typeof v === 'function') return String(v(vars || {}));
+    if (!vars) return v;
+    return String(v).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  }
+  // Short month names: the page's own, else the first 3 letters of its months.
+  const monthsShort = () => (_labelsPage.months && !_labelsPage.monthsShort ? L('months').map((m) => m.slice(0, 3)) : L('monthsShort'));
+  // The same, safe inside an HTML string, also between quotes.
+  const Lh = (key, vars) => _escapeHtml(String(L(key, vars)));
+  function labels(words) {
+    Object.assign(_labelsPage, words);
+    const all = {};
+    Object.keys(_labels).forEach((k) => { all[k] = _labelsPage[k] ?? _labels[k]; });
+    return all;
+  }
+  // For component files (js/components/*.js): add their own English words,
+  // read one, read one for an HTML string.
+  labels.add = (words) => { Object.keys(words).forEach((k) => { if (!(k in _labels)) _labels[k] = words[k]; }); };
+  labels.text = L;
+  labels.html = Lh;
+
   function onClickOutside(el, callback) {
     const handler = (e) => {
       if (!el.contains(e.target)) callback(e);
@@ -870,10 +973,10 @@ const LB = (() => {
   };
 
   function alertDialog(opts = {}) {
-    const title        = opts.title || 'Are you sure?';
+    const title        = opts.title || L('alertTitle');
     const message      = opts.message || '';
-    const confirmText  = opts.confirmText || 'Confirm';
-    const cancelText   = opts.cancelText || 'Cancel';
+    const confirmText  = opts.confirmText || L('confirm');
+    const cancelText   = opts.cancelText || L('cancel');
     const danger       = opts.danger === true;
     const iconOpt      = opts.icon === undefined ? (danger ? 'circle-alert' : false) : opts.icon;
 
@@ -1152,7 +1255,7 @@ const LB = (() => {
         btn.type = 'button';
         // xs ghost icon button with the x icon (was a typed "×").
         btn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-dropdown-wrap__clear';
-        btn.setAttribute('aria-label', 'Clear');
+        btn.setAttribute('aria-label', L('clear'));
         btn.tabIndex = -1;
         btn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_CLEAR + '</span>';
         const chev = this.wrap.querySelector('.lb-dropdown-wrap__chevron');
@@ -1416,7 +1519,7 @@ const LB = (() => {
     constructor(el, options = {}) {
       this.field = el;
       this.size = options.size || el.dataset.lbSize || 'medium';
-      this.placeholder = options.placeholder || el.dataset.lbPlaceholder || 'Select...';
+      this.placeholder = options.placeholder || el.dataset.lbPlaceholder || L('select');
       this.onChange = options.onChange || null;
       // Form integration: a name renders a hidden input that submits the
       // value like a native select; required is announced on the combobox.
@@ -2429,7 +2532,7 @@ const LB = (() => {
         const baseIcon = this._iconForIndex(i);
         input.setAttribute('aria-label', this.mode === 'select'
           ? this._humanLabel(baseIcon)
-          : `${i} ${i === 1 ? 'star' : 'stars'}`);
+          : L('stars', { count: i }));
         if (i === this.value) input.checked = true;
         if (this.readonly || this.disabled) input.disabled = true;
 
@@ -2491,14 +2594,15 @@ const LB = (() => {
 
     _setAriaLabel() {
       const existing = this.el.getAttribute('aria-label');
-      if (existing && !/^Rating:/.test(existing)) return;
+      if (existing && existing !== this._ownLabel && !/^Rating:/.test(existing)) return;
       let label;
       if (this.mode === 'select') {
         const sel = this.value > 0 ? this._iconForIndex(this.value) : null;
-        label = sel ? `Rating: ${this._humanLabel(sel)}` : `Rating: ${this.count} options`;
+        label = sel ? L('rating', { value: this._humanLabel(sel) }) : L('ratingOptions', { count: this.count });
       } else {
-        label = `Rating: ${this.value} of ${this.count}`;
+        label = L('ratingOf', { value: this.value, count: this.count });
       }
+      this._ownLabel = label;
       this.el.setAttribute('aria-label', label);
     }
 
@@ -2584,7 +2688,7 @@ const LB = (() => {
       handle.setAttribute('aria-orientation',
         this.direction === 'horizontal' ? 'vertical' : 'horizontal');
       handle.setAttribute('tabindex', '0');
-      handle.setAttribute('aria-label', `Resize panel ${index}`);
+      handle.setAttribute('aria-label', L('resizePanel', { n: index }));
       handle.dataset.handleIndex = index;
       // Drag via shared LB.pointerDrag util — handles primary-button
       // filter, preventDefault, setPointerCapture, dragging-class on
@@ -3035,11 +3139,11 @@ const LB = (() => {
     }
 
     _a11ySummary() {
-      if (!this.data.length) return 'Sparkline (no data)';
+      if (!this.data.length) return L('sparklineEmpty');
       const first = this.data[0];
       const last = this.data[this.data.length - 1];
-      const trend = last > first ? 'rising' : last < first ? 'falling' : 'flat';
-      return `Sparkline: ${this.data.length} points, ${trend} from ${first} to ${last}`;
+      const trend = L(last > first ? 'trendRising' : last < first ? 'trendFalling' : 'trendFlat');
+      return L('sparkline', { count: this.data.length, trend, first, last });
     }
 
     setData(arr) {
@@ -3119,7 +3223,7 @@ const LB = (() => {
         });
       }
 
-      const svg = `<svg viewBox="0 0 100 100" role="img" aria-label="${this._a11ySummary(total)}">${trackSvg}${segs}</svg>`;
+      const svg = `<svg viewBox="0 0 100 100" role="img" aria-label="${_escapeHtml(this._a11ySummary(total))}">${trackSvg}${segs}</svg>`;
       // Preserve a center slot if it already exists in the DOM.
       const existingCenter = this.el.querySelector(':scope > .lb-donut__center');
       this.el.innerHTML = svg;
@@ -3127,9 +3231,9 @@ const LB = (() => {
     }
 
     _a11ySummary(total) {
-      if (!this.data.length) return 'Donut chart (no data)';
+      if (!this.data.length) return L('donutChartEmpty');
       const parts = this.data.map((d) => `${d.label || ''}: ${d.value}`).join(', ');
-      return `Donut chart of ${total}: ${parts}`;
+      return L('donutChart', { total, parts });
     }
 
     setData(data) {
@@ -3666,9 +3770,9 @@ const LB = (() => {
     }
 
     _a11ySummary() {
-      if (!this.series.length) return 'Bar chart (no data)';
-      const summary = this.series.map((s) => `${s.name || ''}: ${(s.data || []).join(', ')}`).join(' | ');
-      return `Bar chart over ${this.x.length} categories — ${summary}`;
+      if (!this.series.length) return L('barChartEmpty');
+      const series = this.series.map((s) => `${s.name || ''}: ${(s.data || []).join(', ')}`).join(' | ');
+      return L('barChart', { count: this.x.length, series });
     }
 
     setData(cfg) {
@@ -3948,8 +4052,8 @@ const LB = (() => {
     _hideTooltip() { this._tooltip.dataset.visible = 'false'; }
 
     _a11ySummary() {
-      if (!this.series.length) return 'Line chart (no data)';
-      return `Line chart over ${this.x.length} points — ${this.series.map((s) => s.name || '').filter(Boolean).join(', ')}`;
+      if (!this.series.length) return L('lineChartEmpty');
+      return L('lineChart', { count: this.x.length, series: this.series.map((s) => s.name || '').filter(Boolean).join(', ') });
     }
 
     setData(cfg) {
@@ -4235,7 +4339,7 @@ const LB = (() => {
       let weekBadge = '';
       if (this.weekNumbers && (this.view === 'week' || this.view === 'list')) {
         const w = Calendar.isoWeek(this.date);
-        weekBadge = `<span class="lb-calendar__week-badge" aria-label="Week number ${w}">W${w}</span>`;
+        weekBadge = `<span class="lb-calendar__week-badge" aria-label="${Lh('weekNumber', { n: w })}">${Lh('weekShort', { n: w })}</span>`;
       }
 
       return `
@@ -4245,17 +4349,17 @@ const LB = (() => {
             ${weekBadge}
           </div>
           <div class="lb-calendar__controls">
-            <div class="lb-segmented lb-segmented--sm" data-lb-segmented role="radiogroup" aria-label="Calendar view">
-              <button type="button" class="lb-segmented__item" data-lb-value="month" aria-checked="${this.view === 'month'}">Month</button>
-              <button type="button" class="lb-segmented__item" data-lb-value="week" aria-checked="${this.view === 'week'}">Week</button>
-              <button type="button" class="lb-segmented__item" data-lb-value="list" aria-checked="${this.view === 'list'}">List</button>
+            <div class="lb-segmented lb-segmented--sm" data-lb-segmented role="radiogroup" aria-label="${Lh('calendarView')}">
+              <button type="button" class="lb-segmented__item" data-lb-value="month" aria-checked="${this.view === 'month'}">${Lh('month')}</button>
+              <button type="button" class="lb-segmented__item" data-lb-value="week" aria-checked="${this.view === 'week'}">${Lh('week')}</button>
+              <button type="button" class="lb-segmented__item" data-lb-value="list" aria-checked="${this.view === 'list'}">${Lh('list')}</button>
             </div>
             <div class="lb-calendar__nav">
-              <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-cal-prev aria-label="Previous">
+              <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-cal-prev aria-label="${Lh('previous')}">
                 <span data-lb-icon="chevron-left" aria-hidden="true"></span>
               </button>
-              <button type="button" class="lb-btn lb-btn--secondary lb-btn--small" data-lb-cal-today>Today</button>
-              <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-cal-next aria-label="Next">
+              <button type="button" class="lb-btn lb-btn--secondary lb-btn--small" data-lb-cal-today>${Lh('today')}</button>
+              <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-cal-next aria-label="${Lh('next')}">
                 <span data-lb-icon="chevron-right" aria-hidden="true"></span>
               </button>
             </div>
@@ -4336,11 +4440,11 @@ const LB = (() => {
       }
 
       // Week column (W19 etc) — first cell of each row carries the ISO week.
-      const weekColumn = this.weekNumbers ? `<div class="lb-calendar__weekcol-spacer" role="columnheader"><span class="lb-visually-hidden">Week</span></div>` : '';
+      const weekColumn = this.weekNumbers ? `<div class="lb-calendar__weekcol-spacer" role="columnheader"><span class="lb-visually-hidden">${Lh('week')}</span></div>` : '';
 
       const rows = weeks.map(days => {
         const weekNumberCell = this.weekNumbers
-          ? `<div class="lb-calendar__weeknum" role="rowheader" aria-label="Week ${Calendar.isoWeek(days[0])}">W${Calendar.isoWeek(days[0])}</div>`
+          ? `<div class="lb-calendar__weeknum" role="rowheader" aria-label="${Lh('weekN', { n: Calendar.isoWeek(days[0]) })}">${Lh('weekShort', { n: Calendar.isoWeek(days[0]) })}</div>`
           : '';
         const cells = days.map(date => this._renderMonthCell(date, month, today, buckets)).join('');
         return `<div class="lb-calendar__row" role="row">${weekNumberCell}${cells}</div>`;
@@ -4349,7 +4453,7 @@ const LB = (() => {
       // The month view is a div-built grid — the gridcell cells need the
       // full role ancestry (grid > row > cell) or they dangle.
       return `
-        <div class="lb-calendar__month" role="grid" aria-label="${focal.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}">
+        <div class="lb-calendar__month" role="grid" aria-label="${focal.toLocaleDateString(this.locale, { month: 'long', year: 'numeric' })}">
           <div class="lb-calendar__weekday-row" role="row">
             ${weekColumn}
             ${weekdayRow}
@@ -4390,7 +4494,7 @@ const LB = (() => {
       }).join('');
 
       const overflowEl = overflow > 0
-        ? `<button type="button" class="lb-link lb-link--subtle lb-link--small lb-calendar__more" data-lb-cal-more="${date.toISOString()}" aria-haspopup="dialog" aria-expanded="false">+${overflow}<span class="lb-calendar__more-word"> more</span></button>`
+        ? `<button type="button" class="lb-link lb-link--subtle lb-link--small lb-calendar__more" data-lb-cal-more="${date.toISOString()}" aria-haspopup="dialog" aria-expanded="false">+${overflow}<span class="lb-calendar__more-word"> ${Lh('more')}</span></button>`
         : '';
 
       const aria = isToday ? ' aria-current="date"' : '';
@@ -4409,7 +4513,7 @@ const LB = (() => {
           return this._isSameDay(slStart, date) ? n + 1 : n;
         }, 0);
         if (count > 0) {
-          bookingBadge = `<span class="lb-counter lb-counter--small" aria-label="${count} slot${count === 1 ? '' : 's'} available">${count}</span>`;
+          bookingBadge = `<span class="lb-counter lb-counter--small" aria-label="${Lh('slotsAvailable', { count })}">${count}</span>`;
         }
       }
 
@@ -4671,7 +4775,7 @@ const LB = (() => {
               <button type="button" class="${cls}"
                       style="top: ${top.toFixed(2)}%; height: ${Math.max(height, 3).toFixed(2)}%;"
                       data-lb-cal-slot-id="${slot.id || ''}"${disabled}
-                      aria-label="Slot ${timeFmt.format(slStart)} – ${timeFmt.format(slEnd)}${slot.available === false ? ' (unavailable)' : ''}">
+                      aria-label="${Lh(slot.available === false ? 'slotUnavailable' : 'slot', { start: timeFmt.format(slStart), end: timeFmt.format(slEnd) })}">
                 <span class="lb-calendar__week-slot-time">${timeFmt.format(slStart)}</span>
               </button>
             `;
@@ -4703,8 +4807,8 @@ const LB = (() => {
             nowLine = `
               <div class="lb-calendar__week-now"
                    style="top: ${top.toFixed(2)}%; grid-column: ${todayIdx + 2};"
-                   aria-label="Now">
-                <span class="lb-calendar__week-now-label">NOW</span>
+                   aria-label="${Lh('now')}">
+                <span class="lb-calendar__week-now-label">${Lh('nowTag')}</span>
               </div>
             `;
           }
@@ -4722,7 +4826,7 @@ const LB = (() => {
             ${dayHeader}
           </div>
           <div class="lb-calendar__week-allday-row">
-            <div class="lb-calendar__week-allday-label">all-day</div>
+            <div class="lb-calendar__week-allday-label">${Lh('allDayColumn')}</div>
             ${allDayBars}
           </div>
           <div class="lb-calendar__week-scroll" data-lb-cal-week-scroll>
@@ -4812,13 +4916,13 @@ const LB = (() => {
           : 'lb-accordion__chevron';
 
         const todayPill = isToday
-          ? `<span class="lb-calendar__list-today">today</span>`
+          ? `<span class="lb-calendar__list-today">${Lh('todayTag')}</span>`
           : '';
         const badgeCls = isPast
           ? 'lb-counter lb-counter--subtle'
           : 'lb-counter';
         const badge = dayEvents.length > 0
-          ? `<span class="${badgeCls}" aria-label="${dayEvents.length} event${dayEvents.length === 1 ? '' : 's'}">${dayEvents.length}</span>`
+          ? `<span class="${badgeCls}" aria-label="${Lh('events', { count: dayEvents.length })}">${dayEvents.length}</span>`
           : '';
 
         const rows = dayEvents.length
@@ -4827,7 +4931,7 @@ const LB = (() => {
               const evStart = new Date(ev.start);
               const evEnd   = new Date(ev.end || ev.start);
               const timeText = ev.allDay
-                ? 'all day'
+                ? Lh('allDay')
                 : `${timeFmt.format(evStart)}${evEnd > evStart ? ' – ' + timeFmt.format(evEnd) : ''}`;
               return `
                 <button type="button" class="lb-calendar__list-row${isPast ? ' lb-calendar__list-row--past' : ''}"
@@ -4840,7 +4944,7 @@ const LB = (() => {
                 </button>
               `;
             }).join('')
-          : `<div class="lb-calendar__list-empty${isPast ? ' lb-calendar__list-empty--past' : ''}">No events</div>`;
+          : `<div class="lb-calendar__list-empty${isPast ? ' lb-calendar__list-empty--past' : ''}">${Lh('noEvents')}</div>`;
 
         return `
           <div class="lb-accordion__item lb-calendar__list-item" data-lb-id="day-${key}">
@@ -5043,7 +5147,7 @@ const LB = (() => {
           ${dayEvents.map(ev => {
             const cat = (ev.category != null) ? `--lb-data-${ev.category}` : '--lb-data-1';
             const evStart = new Date(ev.start);
-            const time = ev.allDay ? 'all day' : timeFmt.format(evStart);
+            const time = ev.allDay ? Lh('allDay') : timeFmt.format(evStart);
             return `
               <button type="button" class="lb-calendar__more-pop-row"
                       style="--lb-cal-event-color: var(${cat});"
@@ -5138,7 +5242,7 @@ const LB = (() => {
     _renderPopover() {
       this.el.classList.add('lb-color-picker--popover');
       this.el.innerHTML = `
-        <button type="button" class="lb-color-picker__trigger" aria-haspopup="dialog" aria-expanded="false" aria-label="Open color picker">
+        <button type="button" class="lb-color-picker__trigger" aria-haspopup="dialog" aria-expanded="false" aria-label="${Lh('openColorPicker')}">
           <span class="lb-color-picker__trigger-swatch"></span>
           <span class="lb-color-picker__trigger-label"></span>
         </button>
@@ -5153,7 +5257,7 @@ const LB = (() => {
       this._floater = document.createElement('div');
       this._floater.className = 'lb-color-picker__popover lb-color-picker__popover--floating';
       this._floater.setAttribute('role', 'dialog');
-      this._floater.setAttribute('aria-label', 'Color picker');
+      this._floater.setAttribute('aria-label', L('colorPicker'));
       this._floater.style.display = 'none';
       this._renderInline(this._floater);
 
@@ -5207,13 +5311,13 @@ const LB = (() => {
     _renderInline(host) {
       const surfaceId = `lb-cp-${++ColorPicker._counter}`;
       const alphaSlider = this.alpha
-        ? `<div class="lb-color-picker__alpha" role="slider" tabindex="0" aria-label="Alpha" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(this._a * 100)}"><div class="lb-color-picker__alpha-thumb"></div></div>`
+        ? `<div class="lb-color-picker__alpha" role="slider" tabindex="0" aria-label="${Lh('alpha')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(this._a * 100)}"><div class="lb-color-picker__alpha-thumb"></div></div>`
         : '';
       const eyedropperBtn = (typeof window !== 'undefined' && window.EyeDropper)
-        ? `<button type="button" class="lb-icon-btn lb-icon-btn--secondary lb-icon-btn--small lb-color-picker__eyedropper" aria-label="Pick a color from the screen"><span data-lb-icon="pipette" aria-hidden="true"></span></button>`
+        ? `<button type="button" class="lb-icon-btn lb-icon-btn--secondary lb-icon-btn--small lb-color-picker__eyedropper" aria-label="${Lh('pickFromScreen')}"><span data-lb-icon="pipette" aria-hidden="true"></span></button>`
         : '';
       const presets = this.presets.length
-        ? `<div class="lb-color-picker__presets" role="listbox" aria-label="Preset colors">
+        ? `<div class="lb-color-picker__presets" role="listbox" aria-label="${Lh('presetColors')}">
             ${this.presets.map(p => `<button type="button" class="lb-color-picker__preset" role="option" aria-label="${p}" data-color="${p}" style="background:${p};"></button>`).join('')}
           </div>`
         : '';
@@ -5222,18 +5326,18 @@ const LB = (() => {
       const body = document.createElement('div');
       body.className = 'lb-color-picker__body';
       body.innerHTML = `
-        <div class="lb-color-picker__surface" id="${surfaceId}" role="slider" tabindex="0" aria-label="Saturation and brightness" aria-valuetext="">
+        <div class="lb-color-picker__surface" id="${surfaceId}" role="slider" tabindex="0" aria-label="${Lh('saturationBrightness')}" aria-valuetext="">
           <div class="lb-color-picker__cursor"></div>
         </div>
         <div class="lb-color-picker__sliders">
           <div class="lb-color-picker__rgb-stack">
-            <div class="lb-color-picker__hue" role="slider" tabindex="0" aria-label="Hue" aria-valuemin="0" aria-valuemax="360" aria-valuenow="${Math.round(this._h)}"><div class="lb-color-picker__hue-thumb"></div></div>
+            <div class="lb-color-picker__hue" role="slider" tabindex="0" aria-label="${Lh('hue')}" aria-valuemin="0" aria-valuemax="360" aria-valuenow="${Math.round(this._h)}"><div class="lb-color-picker__hue-thumb"></div></div>
             ${alphaSlider}
           </div>
           ${eyedropperBtn}
         </div>
         <div class="lb-color-picker__output">
-          <div class="lb-segmented lb-segmented--sm lb-color-picker__format" data-lb-segmented role="radiogroup" aria-label="Color format">
+          <div class="lb-segmented lb-segmented--sm lb-color-picker__format" data-lb-segmented role="radiogroup" aria-label="${Lh('colorFormat')}">
             <button type="button" class="lb-segmented__item lb-color-picker__format-btn" data-lb-value="hex" data-fmt="hex" aria-checked="true">HEX</button>
             <button type="button" class="lb-segmented__item lb-color-picker__format-btn" data-lb-value="rgb" data-fmt="rgb" aria-checked="false">RGB</button>
             <button type="button" class="lb-segmented__item lb-color-picker__format-btn" data-lb-value="hsl" data-fmt="hsl" aria-checked="false">HSL</button>
@@ -5284,7 +5388,7 @@ const LB = (() => {
     // so they get the system's field chrome for free.
     _renderInputs() {
       const A = this.alpha
-        ? `<input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="Alpha (0-1)" min="0" max="1" step="0.01" data-cmp="a">`
+        ? `<input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="${Lh('alphaValue')}" min="0" max="1" step="0.01" data-cmp="a">`
         : '';
       const labelRow = (labels) => `<div class="lb-color-picker__input-labels">${labels.map(l => `<span>${l}</span>`).join('')}${this.alpha ? '<span>A</span>' : ''}</div>`;
 
@@ -5292,23 +5396,23 @@ const LB = (() => {
       if (this._format === 'hex') {
         html = `
           <div class="lb-input-wrap lb-color-picker__hex-wrap">
-            <input class="lb-input lb-input--small lb-color-picker__hex" type="text" aria-label="Hex value" autocomplete="off" spellcheck="false" maxlength="9" data-cmp="hex">
+            <input class="lb-input lb-input--small lb-color-picker__hex" type="text" aria-label="${Lh('hexValue')}" autocomplete="off" spellcheck="false" maxlength="9" data-cmp="hex">
           </div>`;
       } else if (this._format === 'rgb') {
         html = `
           <div class="lb-color-picker__num-row">
-            <input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="Red (0-255)" min="0" max="255" step="1" data-cmp="r">
-            <input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="Green (0-255)" min="0" max="255" step="1" data-cmp="g">
-            <input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="Blue (0-255)" min="0" max="255" step="1" data-cmp="b">
+            <input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="${Lh('redValue')}" min="0" max="255" step="1" data-cmp="r">
+            <input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="${Lh('greenValue')}" min="0" max="255" step="1" data-cmp="g">
+            <input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="${Lh('blueValue')}" min="0" max="255" step="1" data-cmp="b">
             ${A}
           </div>
           ${labelRow(['R','G','B'])}`;
       } else { // hsl
         html = `
           <div class="lb-color-picker__num-row">
-            <input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="Hue (0-360)" min="0" max="360" step="1" data-cmp="h">
-            <input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="Saturation (%)" min="0" max="100" step="1" data-cmp="s">
-            <input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="Lightness (%)" min="0" max="100" step="1" data-cmp="l">
+            <input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="${Lh('hueValue')}" min="0" max="360" step="1" data-cmp="h">
+            <input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="${Lh('saturationValue')}" min="0" max="100" step="1" data-cmp="s">
+            <input class="lb-input lb-input--small lb-color-picker__num" type="number" aria-label="${Lh('lightnessValue')}" min="0" max="100" step="1" data-cmp="l">
             ${A}
           </div>
           ${labelRow(['H','S','L'])}`;
@@ -5457,7 +5561,7 @@ const LB = (() => {
         linear-gradient(to right, #fff, transparent),
         ${baseHue}
       `;
-      this._surface.setAttribute('aria-valuetext', `Saturation ${Math.round(this._s * 100)}%, brightness ${Math.round(this._v * 100)}%`);
+      this._surface.setAttribute('aria-valuetext', L('saturationBrightnessValue', { saturation: Math.round(this._s * 100), brightness: Math.round(this._v * 100) }));
       this._cursor.style.left = `${this._s * 100}%`;
       this._cursor.style.top = `${(1 - this._v) * 100}%`;
       this._cursor.style.background = hex;
@@ -5744,10 +5848,10 @@ const LB = (() => {
     // us — same trap that bit Rating).
     _actionsHtml() {
       const buttons = [];
-      if (!this.noCopy)   buttons.push(this._buttonHtml('copy',  'Copy',  'Copy code to clipboard'));
-      if (!this.noSave)   buttons.push(this._buttonHtml('save',  'Save',  'Save as file'));
-      if (this.showOpen)  buttons.push(this._buttonHtml('open',  'Open',  'Open in editor'));
-      if (this.showApply) buttons.push(this._buttonHtml('apply', 'Apply', 'Apply this change', true));
+      if (!this.noCopy)   buttons.push(this._buttonHtml('copy',  L('copy'),  L('copyCode')));
+      if (!this.noSave)   buttons.push(this._buttonHtml('save',  L('save'),  L('saveFile')));
+      if (this.showOpen)  buttons.push(this._buttonHtml('open',  L('open'),  L('openInEditor')));
+      if (this.showApply) buttons.push(this._buttonHtml('apply', L('apply'), L('applyChange'), true));
       if (!buttons.length) return '';
       return '<div class="lb-code-block__actions">' + buttons.join('') + '</div>';
     }
@@ -5762,7 +5866,7 @@ const LB = (() => {
         (primary ? ' lb-code-block__action--primary' : '');
       return '<button type="button" class="' + cls + '" data-lb-code-action="' + action + '" aria-label="' + _escapeHtml(aria) + '">'
         + '<span class="lb-btn__icon lb-code-block__action-icon" data-lb-code-action-icon aria-hidden="true"></span>'
-        + '<span class="lb-code-block__action-label">' + label + '</span>'
+        + '<span class="lb-code-block__action-label">' + _escapeHtml(label) + '</span>'
         + '</button>';
     }
 
@@ -5773,7 +5877,7 @@ const LB = (() => {
       const codeEl = this.el.querySelector('code');
       if (codeEl && !this.wrap && !codeEl.hasAttribute('tabindex')) {
         codeEl.setAttribute('tabindex', '0');
-        codeEl.setAttribute('aria-label', (this.el.dataset.lbTitle ? this.el.dataset.lbTitle + ' — ' : '') + 'code sample');
+        codeEl.setAttribute('aria-label', (this.el.dataset.lbTitle ? this.el.dataset.lbTitle + ' — ' : '') + L('codeSample'));
       }
       const setup = {
         copy:  { svg: SVG_COPY,     fn: () => this.copy() },
@@ -5840,12 +5944,12 @@ const LB = (() => {
       const iconEl = btn.querySelector('[data-lb-code-action-icon]');
       const label  = btn.querySelector('.lb-code-block__action-label');
       if (iconEl) iconEl.innerHTML = SVG_CHECK;
-      if (label)  label.textContent = 'Copied';
+      if (label)  label.textContent = L('copied');
       clearTimeout(this._copiedT);
       this._copiedT = setTimeout(() => {
         btn.classList.remove('lb-code-block__copy--copied');
         if (iconEl) iconEl.innerHTML = SVG_COPY;
-        if (label)  label.textContent = 'Copy';
+        if (label)  label.textContent = L('copy');
       }, 1500);
     }
 
@@ -5951,10 +6055,10 @@ const LB = (() => {
 
     render() {
       this.el.innerHTML = '';
-      this.el.setAttribute('aria-label', 'Pagination');
+      this.el.setAttribute('aria-label', L('pagination'));
 
       // Prev button
-      const prev = this._btn(SVG_ARROW_LEFT, 'Previous page', this.currentPage <= 1);
+      const prev = this._btn(SVG_ARROW_LEFT, L('previousPage'), this.currentPage <= 1);
       prev.classList.add('lb-pagination__btn--prev');
       prev.addEventListener('click', () => this.goTo(this.currentPage - 1));
       this.el.appendChild(prev);
@@ -5969,7 +6073,7 @@ const LB = (() => {
           ellipsis.setAttribute('aria-hidden', 'true');
           this.el.appendChild(ellipsis);
         } else {
-          const btn = this._btn(p, `Page ${p}`, false);
+          const btn = this._btn(p, L('page', { n: p }), false);
           if (p === this.currentPage) {
             btn.classList.add('lb-pagination__btn--active');
             btn.setAttribute('aria-current', 'page');
@@ -5980,7 +6084,7 @@ const LB = (() => {
       });
 
       // Next button
-      const next = this._btn(SVG_ARROW_RIGHT, 'Next page', this.currentPage >= this.totalPages);
+      const next = this._btn(SVG_ARROW_RIGHT, L('nextPage'), this.currentPage >= this.totalPages);
       next.classList.add('lb-pagination__btn--next');
       next.addEventListener('click', () => this.goTo(this.currentPage + 1));
       this.el.appendChild(next);
@@ -6023,13 +6127,10 @@ const LB = (() => {
 
   // ─── DATEPICKER ────────────────────────────────────────────
 
-  const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  const DAY_SHORT = ['Su','Mo','Tu','We','Th','Fr','Sa'];
-
   function startOfDay(d) { const c = new Date(d); c.setHours(0,0,0,0); return c; }
   function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
-  function fmtDate(d) { return `${MONTH_NAMES[d.getMonth()].slice(0,3)} ${d.getDate()}, ${d.getFullYear()}`; }
+  // "Jan 5, 2027", and with full month names "January 5, 2027" for screen readers.
+  function fmtDate(d, names = monthsShort()) { return L('date', { month: names[d.getMonth()], day: d.getDate(), year: d.getFullYear() }); }
 
   class DatePicker {
     constructor(el, options = {}) {
@@ -6041,7 +6142,7 @@ const LB = (() => {
       this.onRangeChange = options.onRangeChange || null;
       this.minDate = options.minDate ? startOfDay(options.minDate) : null;
       this.maxDate = options.maxDate ? startOfDay(options.maxDate) : null;
-      this.formatDate = options.formatDate || fmtDate;
+      this.formatDate = options.formatDate || ((d) => fmtDate(d));
       // Time-mode-only options. timeFormat: '24h' (default, 00:00–23:59) |
       // '12h' (1:00 AM – 12:59 PM with AM/PM column). step: minute granularity
       // for the minutes selector (5 min default — 00, 05, 10, ... 55).
@@ -6051,11 +6152,11 @@ const LB = (() => {
       // Selection in week mode highlights that whole week.
       this.weekStart = options.weekStart ?? parseInt(el.dataset.lbWeekStart || '1', 10);
       this.placeholder = options.placeholder || el.dataset.lbPlaceholder
-        || (this.mode === 'range' ? 'Select date range'
-          : this.mode === 'time'  ? 'Select time'
-          : this.mode === 'week'  ? 'Select week'
-          : this.mode === 'month' ? 'Select month'
-          : 'Select date');
+        || L(this.mode === 'range' ? 'selectDateRange'
+          : this.mode === 'time'  ? 'selectTime'
+          : this.mode === 'week'  ? 'selectWeek'
+          : this.mode === 'month' ? 'selectMonth'
+          : 'selectDate');
       this.label = options.label || el.dataset.lbLabel || '';
       this.hint = options.hint || el.dataset.lbHint || '';
       this.error = options.error || el.dataset.lbError || '';
@@ -6105,11 +6206,13 @@ const LB = (() => {
         this.el.appendChild(this._gridRoot);
       }
       this._gridRoot.setAttribute('role', 'application');
-      this._gridRoot.setAttribute('aria-label',
-        this.mode === 'time'  ? 'Time picker' :
-        this.mode === 'range' ? 'Date range picker' :
-                                'Date picker');
+      this._gridRoot.setAttribute('aria-label', this._name());
       this._renderContent();
+    }
+
+    // What a screen reader calls the picker.
+    _name() {
+      return L(this.mode === 'time' ? 'timePicker' : this.mode === 'range' ? 'dateRangePicker' : 'datePicker');
     }
 
     // Branch on mode — date variants render the calendar grid; time
@@ -6228,10 +6331,7 @@ const LB = (() => {
         this.popover = document.createElement('div');
         this.popover.className = 'lb-datepicker-popover';
         this.popover.setAttribute('role', 'dialog');
-        this.popover.setAttribute('aria-label',
-          this.mode === 'time'  ? 'Time picker' :
-          this.mode === 'range' ? 'Date range picker' :
-                                  'Date picker');
+        this.popover.setAttribute('aria-label', this._name());
         this.el.appendChild(this.popover);
       }
 
@@ -6405,7 +6505,7 @@ const LB = (() => {
       prevBtn.type = 'button';
       prevBtn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-datepicker__nav-btn';
       prevBtn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_ARROW_LEFT + '</span>';
-      prevBtn.setAttribute('aria-label', 'Previous month');
+      prevBtn.setAttribute('aria-label', L('previousMonth'));
       prevBtn.addEventListener('click', () => this._shiftMonth(-1));
 
       const selects = document.createElement('div');
@@ -6415,8 +6515,8 @@ const LB = (() => {
       // calendar header compact and match the fmtDate output. Full month
       // names are still used for the table's aria-label and per-day cell
       // labels, so screen readers always announce the unabbreviated month.
-      const monthOptions = MONTH_NAMES.map((name, i) => ({ value: i, label: name.slice(0, 3) }));
-      const monthSel = this._buildMiniSelect('Month', monthOptions, month, (val) => {
+      const monthOptions = monthsShort().map((name, i) => ({ value: i, label: name }));
+      const monthSel = this._buildMiniSelect(L('month'), monthOptions, month, (val) => {
         this._viewMonth = val; this._renderGrid();
       });
 
@@ -6434,7 +6534,7 @@ const LB = (() => {
       const thisYear = new Date().getFullYear();
       const yearOptions = [];
       for (let y = thisYear + 10; y >= 1920; y--) yearOptions.push({ value: y, label: String(y) });
-      const yearSel = this._buildMiniSelect('Year', yearOptions, year, (val) => {
+      const yearSel = this._buildMiniSelect(L('year'), yearOptions, year, (val) => {
         this._viewYear = val; this._renderGrid();
       });
 
@@ -6444,7 +6544,7 @@ const LB = (() => {
       nextBtn.type = 'button';
       nextBtn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-datepicker__nav-btn';
       nextBtn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_ARROW_RIGHT + '</span>';
-      nextBtn.setAttribute('aria-label', 'Next month');
+      nextBtn.setAttribute('aria-label', L('nextMonth'));
       nextBtn.addEventListener('click', () => this._shiftMonth(1));
 
       header.append(prevBtn, selects, nextBtn);
@@ -6454,16 +6554,16 @@ const LB = (() => {
       const table = document.createElement('table');
       table.className = 'lb-datepicker__table';
       table.setAttribute('role', 'grid');
-      table.setAttribute('aria-label', `${MONTH_NAMES[month]} ${year}`);
+      table.setAttribute('aria-label', L('monthYear', { month: L('months')[month], year }));
 
       // Weekday headers
       const thead = document.createElement('thead');
       const headRow = document.createElement('tr');
-      DAY_SHORT.forEach((short, i) => {
+      L('weekdaysShort').forEach((short, i) => {
         const th = document.createElement('th');
         th.className = 'lb-datepicker__weekday';
         th.setAttribute('scope', 'col');
-        th.setAttribute('abbr', DAY_NAMES[i]);
+        th.setAttribute('abbr', L('weekdays')[i]);
         th.textContent = short;
         headRow.appendChild(th);
       });
@@ -6494,7 +6594,7 @@ const LB = (() => {
           btn.className = 'lb-datepicker__day';
           btn.textContent = cellDate.getDate();
 
-          const dateLabel = `${MONTH_NAMES[cellDate.getMonth()]} ${cellDate.getDate()}, ${cellDate.getFullYear()}`;
+          const dateLabel = fmtDate(cellDate, L('months'));
           const isToday = sameDay(cellDate, today);
 
           if (dayNum < 1 || dayNum > daysInMonth) {
@@ -6502,7 +6602,7 @@ const LB = (() => {
             btn.tabIndex = -1;
             btn.setAttribute('aria-label', dateLabel);
           } else {
-            btn.setAttribute('aria-label', isToday ? `${dateLabel} (today)` : dateLabel);
+            btn.setAttribute('aria-label', isToday ? L('dateToday', { date: dateLabel }) : dateLabel);
 
             if (isToday) btn.classList.add('lb-datepicker__day--today');
 
@@ -6570,7 +6670,7 @@ const LB = (() => {
       prevBtn.type = 'button';
       prevBtn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-datepicker__nav-btn';
       prevBtn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_ARROW_LEFT + '</span>';
-      prevBtn.setAttribute('aria-label', 'Previous year');
+      prevBtn.setAttribute('aria-label', L('previousYear'));
       prevBtn.addEventListener('click', () => { this._viewYear--; this._renderMonthGrid(); });
 
       // Year select — same range + DESCENDING order as the single/range
@@ -6582,7 +6682,7 @@ const LB = (() => {
       const thisYear = new Date().getFullYear();
       const yearOptions = [];
       for (let y = thisYear + 10; y >= 1920; y--) yearOptions.push({ value: y, label: String(y) });
-      const yearSel = this._buildMiniSelect('Year', yearOptions, this._viewYear, (val) => {
+      const yearSel = this._buildMiniSelect(L('year'), yearOptions, this._viewYear, (val) => {
         this._viewYear = val; this._renderMonthGrid();
       });
       yearSel.classList.add('lb-datepicker__year-select');
@@ -6591,7 +6691,7 @@ const LB = (() => {
       nextBtn.type = 'button';
       nextBtn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-datepicker__nav-btn';
       nextBtn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_ARROW_RIGHT + '</span>';
-      nextBtn.setAttribute('aria-label', 'Next year');
+      nextBtn.setAttribute('aria-label', L('nextYear'));
       nextBtn.addEventListener('click', () => { this._viewYear++; this._renderMonthGrid(); });
 
       header.append(prevBtn, yearSel, nextBtn);
@@ -6601,7 +6701,7 @@ const LB = (() => {
       const grid = document.createElement('div');
       grid.className = 'lb-datepicker__months';
       grid.setAttribute('role', 'group');
-      grid.setAttribute('aria-label', `Months in ${this._viewYear}`);
+      grid.setAttribute('aria-label', L('monthsIn', { year: this._viewYear }));
 
       const today = new Date();
       const todayMonthKey = `${today.getFullYear()}-${today.getMonth()}`;
@@ -6616,8 +6716,8 @@ const LB = (() => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'lb-datepicker__month-cell';
-        btn.textContent = MONTH_NAMES[m].slice(0, 3);   // short label "Jan"
-        btn.setAttribute('aria-label', `${MONTH_NAMES[m]} ${this._viewYear}`);
+        btn.textContent = monthsShort()[m];
+        btn.setAttribute('aria-label', L('monthYear', { month: L('months')[m], year: this._viewYear }));
 
         if (cellKey === todayMonthKey) btn.classList.add('lb-datepicker__month-cell--today');
         const selected = cellKey === selectedMonthKey;
@@ -6693,7 +6793,7 @@ const LB = (() => {
       const hour12 = ((this._timeHours + 11) % 12) + 1;
       const selectedHour = is12h ? hour12 : this._timeHours;
 
-      const hoursSel = this._buildMiniSelect('Hours', hourOptions, selectedHour, (val) => {
+      const hoursSel = this._buildMiniSelect(L('hours'), hourOptions, selectedHour, (val) => {
         if (is12h) {
           // val is 1..12; combine with current period to get 0..23
           const isPM = this._period === 'PM';
@@ -6709,7 +6809,7 @@ const LB = (() => {
       colon.setAttribute('aria-hidden', 'true');
       colon.textContent = ':';
 
-      const minutesSel = this._buildMiniSelect('Minutes', minuteOptions, this._timeMinutes, (val) => {
+      const minutesSel = this._buildMiniSelect(L('minutes'), minuteOptions, this._timeMinutes, (val) => {
         this._timeMinutes = val;
         this._onTimeChange();
       });
@@ -6719,8 +6819,8 @@ const LB = (() => {
       if (is12h) {
         this._period = period24;
         const periodSel = this._buildMiniSelect(
-          'AM or PM',
-          [{ value: 'AM', label: 'AM' }, { value: 'PM', label: 'PM' }],
+          L('amPm'),
+          [{ value: 'AM', label: L('am') }, { value: 'PM', label: L('pm') }],
           period24,
           (val) => {
             this._period = val;
@@ -6756,7 +6856,7 @@ const LB = (() => {
     _formatTime(h, m) {
       const mm = String(m).padStart(2, '0');
       if (this.timeFormat === '12h') {
-        const period = h >= 12 ? 'PM' : 'AM';
+        const period = L(h >= 12 ? 'pm' : 'am');
         const h12 = ((h + 11) % 12) + 1;
         return `${h12}:${mm} ${period}`;
       }
@@ -7033,10 +7133,10 @@ const LB = (() => {
     constructor(el, options = {}) {
       this.form = el;
       this.messages = Object.assign({
-        required: 'This field is required.',
-        email: 'Enter a valid email address.',
-        url: 'Enter a valid URL.',
-        phone: 'Enter a valid phone number.',
+        required: L('fieldRequired'),
+        email: L('fieldEmail'),
+        url: L('fieldUrl'),
+        phone: L('fieldPhone'),
       }, options.messages || {});
       this.onValid = options.onValid || null;
       // DS errors replace the browser's own bubbles
@@ -7291,11 +7391,11 @@ const LB = (() => {
       this._clones = [];
 
       if (!el.hasAttribute('role')) el.setAttribute('role', 'region');
-      el.setAttribute('aria-roledescription', 'carousel');
+      el.setAttribute('aria-roledescription', L('carousel'));
       this.items.forEach((it, i) => {
         it.setAttribute('role', 'group');
-        it.setAttribute('aria-roledescription', 'slide');
-        if (!it.hasAttribute('aria-label') && !it.hasAttribute('aria-labelledby')) it.setAttribute('aria-label', `${i + 1} of ${this.N}`);
+        it.setAttribute('aria-roledescription', L('slide'));
+        if (!it.hasAttribute('aria-label') && !it.hasAttribute('aria-labelledby')) it.setAttribute('aria-label', L('position', { n: i + 1, count: this.N }));
       });
       this.status = el.querySelector('.lb-carousel__status');
       if (!this.status) {
@@ -7419,7 +7519,7 @@ const LB = (() => {
       const atEnd = !this.loop && (this.index >= this.N - 1 || this._x(this.index) >= this.vp.scrollWidth - this.vp.clientWidth - 2);
       if (this.prevBtn) this.prevBtn.disabled = atStart;
       if (this.nextBtn) this.nextBtn.disabled = atEnd;
-      const text = `${this.index + 1} of ${this.N}`;
+      const text = L('position', { n: this.index + 1, count: this.N });
       if (this.status.textContent !== text) this.status.textContent = text;
       if (announce) this.el.dispatchEvent(new CustomEvent('lb-carousel-change', { bubbles: true, detail: { index: this.index, count: this.N } }));
     }
@@ -7689,8 +7789,8 @@ const LB = (() => {
       if (this.button) {
         this.button.hidden = this._collapsed && hiddenCount === 0;
         const label = this._collapsed
-          ? (this.button.getAttribute('data-lb-label-more') || 'Show more')
-          : (this.button.getAttribute('data-lb-label-less') || 'Show fewer');
+          ? (this.button.getAttribute('data-lb-label-more') || L('showMore'))
+          : (this.button.getAttribute('data-lb-label-less') || L('showFewer'));
         const labelEl = this.button.querySelector('.lb-btn__label');
         (labelEl || this.button).textContent = label;
         this.button.setAttribute('aria-expanded', String(!this._collapsed));
@@ -7813,10 +7913,10 @@ const LB = (() => {
             ${title ? `<strong class="lb-toast__title">${title}</strong>` : ''}
             ${message ? `<div class="lb-toast__message"${clamp ? ` id="${id}-message"` : ''}>${message}</div>` : ''}
           </div>
-          ${clamp ? `<button type="button" class="lb-link lb-link--small lb-link--subtle lb-toast__more" aria-expanded="false" aria-controls="${id}-message" hidden>Show more</button>` : ''}
+          ${clamp ? `<button type="button" class="lb-link lb-link--small lb-link--subtle lb-toast__more" aria-expanded="false" aria-controls="${id}-message" hidden>${Lh('showMore')}</button>` : ''}
           ${action ? `<button type="button" class="lb-btn lb-btn--secondary lb-btn--small lb-toast__action">${_escapeHtml(String(action.label ?? ''))}</button>` : ''}
         </div>
-        <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-toast__close" aria-label="Dismiss"><span class="lb-icon-btn__icon" aria-hidden="true">${SVG_CLOSE}</span></button>
+        <button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-toast__close" aria-label="${Lh('dismiss')}"><span class="lb-icon-btn__icon" aria-hidden="true">${SVG_CLOSE}</span></button>
       `;
       if (iconName) initIcons(toast);
       // Show more / Show less: opens and closes a cut message.
@@ -7825,7 +7925,7 @@ const LB = (() => {
         moreBtn.addEventListener('click', () => {
           const open = toast.classList.toggle('lb-toast--expanded');
           moreBtn.setAttribute('aria-expanded', String(open));
-          moreBtn.textContent = open ? 'Show less' : 'Show more';
+          moreBtn.textContent = L(open ? 'showLess' : 'showMore');
         });
       }
 
@@ -8051,7 +8151,7 @@ const LB = (() => {
       this.btn = document.createElement('button');
       this.btn.type = 'button';
       this.btn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-input-wrap__action lb-input-wrap__action--hidden';
-      this.btn.setAttribute('aria-label', 'Clear input');
+      this.btn.setAttribute('aria-label', L('clearInput'));
       this.btn.tabIndex = -1;
       this.btn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_CLEAR + '</span>';
       this.wrap.appendChild(this.btn);
@@ -8109,7 +8209,7 @@ const LB = (() => {
       // xs ghost icon button. Unlike the clear X it stays in the Tab
       // order, so keyboard users can check what they typed.
       this.btn.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-input-wrap__action';
-      this.btn.setAttribute('aria-label', 'Show password');
+      this.btn.setAttribute('aria-label', L('showPassword'));
       this.btn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_EYE + '</span>';
       this.wrap.appendChild(this.btn);
 
@@ -8120,7 +8220,7 @@ const LB = (() => {
       this._visible = !this._visible;
       this.input.type = this._visible ? 'text' : 'password';
       this.btn.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + (this._visible ? SVG_EYE_OFF : SVG_EYE) + '</span>';
-      this.btn.setAttribute('aria-label', this._visible ? 'Hide password' : 'Show password');
+      this.btn.setAttribute('aria-label', L(this._visible ? 'hidePassword' : 'showPassword'));
       this.input.dispatchEvent(new CustomEvent('lb-password-toggle', { bubbles: true, detail: { visible: this._visible } }));
     }
   }
@@ -8450,7 +8550,13 @@ const LB = (() => {
   class PhoneInput {
     constructor(el, opts = {}) {
       this.el = el;
+      // The country names in the page's language, if it set any, in the
+      // order of that language.
       this.countries = PHONE_COUNTRIES;
+      if (_labelsPage.country) {
+        this.countries = PHONE_COUNTRIES.map((c) => ({ ...c, name: L('country', c) }))
+          .sort((a, b) => a.name.localeCompare(b.name, document.documentElement.lang || undefined));
+      }
       this.open = false;
       this.activeIdx = -1;
 
@@ -8505,7 +8611,7 @@ const LB = (() => {
       this.trigger.setAttribute('role', 'combobox');
       this.trigger.setAttribute('aria-haspopup', 'listbox');
       this.trigger.setAttribute('aria-expanded', 'false');
-      this.trigger.setAttribute('aria-label', `Select country, currently ${c.name} ${c.code}`);
+      this.trigger.setAttribute('aria-label', L('selectCountry', c));
 
       this.flagImg = document.createElement('img');
       this.flagImg.className = 'lb-phone__flag';
@@ -8537,7 +8643,7 @@ const LB = (() => {
         this.input = document.createElement('input');
         this.input.type = 'tel';
         this.input.className = 'lb-phone__input';
-        this.input.placeholder = opts.placeholder || 'Phone number';
+        this.input.placeholder = opts.placeholder || L('phoneNumber');
       }
       this.input.setAttribute('inputmode', 'numeric');
 
@@ -8573,8 +8679,8 @@ const LB = (() => {
       this.searchInput = document.createElement('input');
       this.searchInput.type = 'search';
       this.searchInput.className = 'lb-input lb-input--medium lb-input--has-start lb-list__search';
-      this.searchInput.placeholder = 'Search country…';
-      this.searchInput.setAttribute('aria-label', 'Search countries');
+      this.searchInput.placeholder = L('searchCountry');
+      this.searchInput.setAttribute('aria-label', L('searchCountries'));
       this.searchInput.setAttribute('autocomplete', 'off');
 
       inputWrap.append(searchIcon, this.searchInput);
@@ -8588,7 +8694,7 @@ const LB = (() => {
       const noResults = document.createElement('div');
       noResults.className = 'lb-list__no-results';
       noResults.hidden = true;
-      noResults.textContent = 'No countries found';
+      noResults.textContent = L('noCountries');
 
       this.dropdown.append(searchWrap, this.optionsList, noResults);
 
@@ -8740,7 +8846,7 @@ const LB = (() => {
       this.selected = country;
       this.flagImg.src = flagUrl(country.iso);
       this.codeSpan.textContent = country.code;
-      this.trigger.setAttribute('aria-label', `Select country, currently ${country.name} ${country.code}`);
+      this.trigger.setAttribute('aria-label', L('selectCountry', country));
     }
 
     _select(country) {
@@ -8954,7 +9060,7 @@ const LB = (() => {
     constructor(el, options = {}) {
       this.field = el;
       this.size = options.size || el.dataset.lbSize || 'medium';
-      this.placeholder = options.placeholder || el.dataset.lbPlaceholder || 'Select…';
+      this.placeholder = options.placeholder || el.dataset.lbPlaceholder || L('selectSome');
       this.filterable = el.hasAttribute('data-lb-filterable') || options.filterable === true;
       this.sortSelected = el.hasAttribute('data-lb-sort-selected') || options.sortSelected === true;
       this._options = [];
@@ -8985,7 +9091,7 @@ const LB = (() => {
           if (!lab.id) lab.id = `${this.field.id}-label`;
           this.trigger.setAttribute('aria-labelledby', lab.id);
         } else {
-          this.trigger.setAttribute('aria-label', this.placeholder || 'Multi select');
+          this.trigger.setAttribute('aria-label', this.placeholder);
         }
       }
       this.trigger.setAttribute('aria-haspopup', 'listbox');
@@ -9075,7 +9181,7 @@ const LB = (() => {
         const search = document.createElement('input');
         search.type = 'search';
         search.className = 'lb-list__search';
-        search.placeholder = 'Search…';
+        search.placeholder = L('search');
         search.autocomplete = 'off';
         searchWrap.appendChild(search);
         this._list.appendChild(searchWrap);
@@ -9170,7 +9276,7 @@ const LB = (() => {
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-chip__remove';
-        remove.setAttribute('aria-label', `Remove ${opt.label}`);
+        remove.setAttribute('aria-label', L('remove', { name: opt.label }));
         remove.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_PILL_X + '</span>';
         remove.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -9360,7 +9466,7 @@ const LB = (() => {
 
     _validate(file) {
       if (this.maxSize && file.size > this.maxSize) {
-        return `File too large (${this._formatSize(file.size)} > ${this._formatSize(this.maxSize)})`;
+        return L('fileSize', { size: this._formatSize(file.size), max: this._formatSize(this.maxSize) });
       }
       if (this.accept) {
         const types = this.accept.split(',').map((s) => s.trim()).filter(Boolean);
@@ -9373,10 +9479,10 @@ const LB = (() => {
           }
           return file.type === t;
         });
-        if (!ok) return `Unsupported file type`;
+        if (!ok) return L('fileType');
       }
       if (this.maxFiles && this._files.length >= this.maxFiles) {
-        return `Maximum ${this.maxFiles} files`;
+        return L('fileMax', { count: this.maxFiles });
       }
       return null;
     }
@@ -9412,7 +9518,7 @@ const LB = (() => {
       progress.className = 'lb-progress lb-progress--small';
       progress.max = 100;
       progress.value = 0;
-      progress.setAttribute('aria-label', `Uploading ${file.name}`);
+      progress.setAttribute('aria-label', L('uploading', { name: file.name }));
       progressWrap.appendChild(progress);
       if (status !== 'pending' && status !== 'uploading') {
         progressWrap.style.display = 'none';
@@ -9422,7 +9528,7 @@ const LB = (() => {
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small lb-uploader__remove';
-      remove.setAttribute('aria-label', `Remove ${file.name}`);
+      remove.setAttribute('aria-label', L('remove', { name: file.name }));
       remove.innerHTML = '<span class="lb-icon-btn__icon" aria-hidden="true">' + SVG_CLOSE + '</span>';
       remove.addEventListener('click', () => this.remove(id));
 
@@ -9557,7 +9663,7 @@ const LB = (() => {
         this.search.setAttribute('aria-autocomplete', 'list');
         this.search.setAttribute('aria-controls', listId);
         if (!this.search.hasAttribute('aria-label')) {
-          this.search.setAttribute('aria-label', 'Search commands');
+          this.search.setAttribute('aria-label', L('searchCommands'));
         }
 
         // Filter on typing; hide empty group labels.
@@ -9629,8 +9735,8 @@ const LB = (() => {
       if (this._countAnnouncer) {
         const visibleCount = listInst._visibleEnabled().length;
         const msg = visibleCount === 0
-          ? 'No commands match'
-          : visibleCount === 1 ? '1 command' : `${visibleCount} commands`;
+          ? L('noCommands')
+          : L('commands', { count: visibleCount });
         this._countAnnouncer.textContent = msg;
       }
     }
@@ -9865,7 +9971,7 @@ const LB = (() => {
       if (this.itemsRoot !== this.el) {
         if (!this.itemsRoot.hasAttribute('aria-label') && !this.itemsRoot.hasAttribute('aria-labelledby')) {
           const hostLabel = this.el.getAttribute('aria-label');
-          this.itemsRoot.setAttribute('aria-label', hostLabel || 'Options');
+          this.itemsRoot.setAttribute('aria-label', hostLabel || L('options'));
         }
         if (!this.itemsRoot.hasAttribute('tabindex')) this.itemsRoot.setAttribute('tabindex', '0');
       }
@@ -10428,7 +10534,8 @@ const LB = (() => {
         handle.setAttribute('role', 'separator');
         handle.setAttribute('aria-orientation', 'vertical');
         handle.setAttribute('tabindex', '0');
-        handle.setAttribute('aria-label', 'Resize ' + (th.textContent.trim() || 'column ' + (index + 1)) + ' column');
+        const heading = th.textContent.trim();
+        handle.setAttribute('aria-label', heading ? L('resizeColumn', { name: heading }) : L('resizeColumnNumber', { n: index + 1 }));
         // A focusable separator must expose its value from the start —
         // not only after the first interaction.
         handle.setAttribute('aria-valuemin', String(TABLE_RESIZE_MIN));
@@ -10867,6 +10974,7 @@ const LB = (() => {
   return {
     init,
     register,
+    labels,
     Accordion,
     Tabs,
     Modal,

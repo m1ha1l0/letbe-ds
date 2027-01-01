@@ -58,6 +58,7 @@
     return;
   }
   const LB = window.LB;
+  LB.labels.add({ navigation: 'Navigation', resizeSidebar: 'Resize sidebar' });
 
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   const MIN_W = 14; // rem — verified resize clamp convention
@@ -258,7 +259,7 @@
       this._scrim.hidden = false;
       this._sidebar.setAttribute('role', 'dialog');
       this._sidebar.setAttribute('aria-modal', 'true');
-      if (!this._sidebar.hasAttribute('aria-label')) this._sidebar.setAttribute('aria-label', 'Navigation');
+      if (!this._sidebar.hasAttribute('aria-label')) this._sidebar.setAttribute('aria-label', LB.labels.text('navigation'));
       LB.lockScroll(this);
       this._toggles.forEach((b) => b.setAttribute('aria-expanded', 'true'));
       this._drawerOpen = true;
@@ -382,7 +383,7 @@
       handle.className = 'lb-shell__resize';
       handle.setAttribute('role', 'separator');
       handle.setAttribute('aria-orientation', 'vertical');
-      handle.setAttribute('aria-label', 'Resize sidebar');
+      handle.setAttribute('aria-label', LB.labels.text('resizeSidebar'));
       handle.setAttribute('tabindex', '0');
       handle.setAttribute('aria-valuemin', String(MIN_W));
       handle.setAttribute('aria-valuemax', String(MAX_W));

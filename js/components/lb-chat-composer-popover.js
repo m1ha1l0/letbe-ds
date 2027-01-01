@@ -53,6 +53,11 @@
   }
 
   const LB = window.LB;
+  const L = LB.labels.text, Lh = LB.labels.html; // words: see LABELS in js/lb.js
+  LB.labels.add({
+    askSelection: 'Ask about this selection…', composeSelection: 'Compose message about selection',
+    send: 'Send', stop: 'Stop',
+  });
 
   if (!LB.Composer) {
     console.error('[lb-chat-composer-popover] LB.Composer is not defined — load js/components/lb-chat.js first');
@@ -91,15 +96,15 @@
   // footer (tools + model). Footer only present when tools/models are
   // configured — left empty otherwise so the popover stays slim.
   function buildComposerMarkup(opts) {
-    const placeholder = opts.placeholder || 'Ask about this selection…';
+    const placeholder = opts.placeholder || L('askSelection');
     let html = ''
       + '<div class="lb-composer lb-composer--popover" data-lb-composer>'
       +   '<div class="lb-composer__chips lb-composer__chips--empty" data-lb-composer-chips></div>'
       +   '<div class="lb-composer__row">'
       +     '<textarea data-lb-composer-input placeholder="' + escapeAttr(placeholder) + '" rows="1"></textarea>'
       +     '<div class="lb-composer__actions">'
-      +       '<button type="button" class="lb-icon-btn lb-icon-btn--primary lb-icon-btn--small" data-lb-composer-send aria-label="Send"><span data-lb-icon="send" aria-hidden="true"></span></button>'
-      +       '<button type="button" class="lb-icon-btn lb-icon-btn--secondary lb-icon-btn--small" data-lb-composer-stop aria-label="Stop" hidden><span data-lb-icon="square-rounded" aria-hidden="true"></span></button>'
+      +       '<button type="button" class="lb-icon-btn lb-icon-btn--primary lb-icon-btn--small" data-lb-composer-send aria-label="' + Lh('send') + '"><span data-lb-icon="send" aria-hidden="true"></span></button>'
+      +       '<button type="button" class="lb-icon-btn lb-icon-btn--secondary lb-icon-btn--small" data-lb-composer-stop aria-label="' + Lh('stop') + '" hidden><span data-lb-icon="square-rounded" aria-hidden="true"></span></button>'
       +     '</div>'
       +   '</div>';
     // Footer only present if we have tools or models.
@@ -137,7 +142,7 @@
     surface.className = 'lb-popover lb-composer-popover-surface';
     surface.setAttribute('role', 'dialog');
     surface.setAttribute('aria-modal', 'false');
-    surface.setAttribute('aria-label', opts.ariaLabel || 'Compose message about selection');
+    surface.setAttribute('aria-label', opts.ariaLabel || L('composeSelection'));
     surface.style.position = 'fixed';
 
     // Build the inner composer.

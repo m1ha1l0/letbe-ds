@@ -51,6 +51,8 @@
 (function () {
   'use strict';
   if (!window.LB) { console.warn('[letbe-ds] lb-lightbox.js needs js/lb.js loaded first.'); return; }
+  const L = LB.labels.text, Lh = LB.labels.html; // words: see LABELS in js/lb.js
+  LB.labels.add({ close: 'Close', previousImage: 'Previous image', nextImage: 'Next image' });
 
   const SEL = 'a[data-lb-lightbox]';
   const IMG_RE = /\.(avif|webp|jpe?g|png|gif|svg)(\?.*)?$/i;
@@ -88,14 +90,14 @@
                 '<h3 class="lb-modal__title" id="lb-lightbox-title"></h3>' +
                 '<p class="lb-lightbox__sub"></p>' +
               '</div>' +
-              '<button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium lb-modal__close" type="button" aria-label="Close"><span data-lb-icon="x"></span></button>' +
+              '<button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium lb-modal__close" type="button" aria-label="' + Lh('close') + '"><span data-lb-icon="x"></span></button>' +
             '</div>' +
             '<div class="lb-modal__body lb-lightbox__body"><img class="lb-lightbox__img" alt=""><video class="lb-lightbox__video" muted loop playsinline controls preload="metadata" hidden></video></div>' +
             '<div class="lb-modal__footer lb-lightbox__footer">' +
               '<span class="lb-lightbox__count" aria-live="polite"></span>' +
               '<span class="lb-lightbox__nav">' +
-                '<button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium" type="button" data-lb-lightbox-prev aria-label="Previous image"><span data-lb-icon="chevron-left"></span></button>' +
-                '<button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium" type="button" data-lb-lightbox-next aria-label="Next image"><span data-lb-icon="chevron-right"></span></button>' +
+                '<button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium" type="button" data-lb-lightbox-prev aria-label="' + Lh('previousImage') + '"><span data-lb-icon="chevron-left"></span></button>' +
+                '<button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium" type="button" data-lb-lightbox-next aria-label="' + Lh('nextImage') + '"><span data-lb-icon="chevron-right"></span></button>' +
               '</span>' +
             '</div>' +
           '</div>' +
@@ -274,7 +276,7 @@
       this._title.textContent = it.head;
       this._sub.textContent = it.sub;
       this._sub.hidden = !it.sub;
-      this._count.textContent = `${this._index + 1} of ${this._items.length}`;
+      this._count.textContent = L('position', { n: this._index + 1, count: this._items.length });
     }
 
     // Placement without the size glide (first image of an opening, refit

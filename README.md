@@ -121,6 +121,21 @@ glyph in an icon, no behaviour — until you run `LB.init(container)` on it
 added under `document.body` is initialised for you; it returns a function
 that stops observing.
 
+**In another language.** Every word the scripts put on a page (button names,
+placeholders, messages, month names, screen reader text) is English until you
+replace it. Call `LB.labels()` once, right after `lb.js` and before the
+components start:
+
+```html
+<script src="js/lb.js"></script>
+<script>
+  LB.labels({ close: 'Chiudi', remove: 'Rimuovi {name}', position: '{n} di {count}' });
+</script>
+```
+
+Words you leave out stay English. The [Languages](https://letbe.design/languages/)
+page has the full list to copy, and shows plurals, dates and countries.
+
 **With React, or any framework that renders the DOM.** Load `lb.js` with a
 `<script src>` tag rather than importing it into your bundle: that tag is
 how it finds `assets/icons/` (otherwise call `LB.setIconBasePath`). After

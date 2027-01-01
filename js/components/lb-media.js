@@ -24,6 +24,18 @@
   }
 
   const LB = window.LB;
+  const L = LB.labels.text, Lh = LB.labels.html; // words: see LABELS in js/lb.js
+  LB.labels.add({
+    videoPlayer: 'Video player', audioPlayer: 'Audio player',
+    play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute', fullscreen: 'Fullscreen', exitFullscreen: 'Exit fullscreen',
+    playbackSpeed: 'Playback speed {rate}x (click to change)', captionsOff: 'Off', track: 'Track {n}',
+    playlist: 'Playlist', closePlaylist: 'Close playlist',
+    // Where the seek slider is, in words: "1 minute 5 seconds"
+    spokenTime: ({ hours, minutes, seconds }) => [[hours, 'hour'], [minutes, 'minute'], [seconds, 'second']]
+      .filter(([n, unit]) => n || (unit === 'second' && !hours && !minutes))
+      .map(([n, unit]) => n + ' ' + unit + (n === 1 ? '' : 's')).join(' '),
+    spokenTimeOf: '{time} of {total}',
+  });
   const fmtTime = LB.fmtTime;
   const pointerDrag = LB.pointerDrag;
 
@@ -54,13 +66,7 @@
   // seconds"), so assistive tech reads a time, not the range's percent.
   function spokenTime(s) {
     s = isFinite(s) && s > 0 ? Math.floor(s) : 0;
-    const h = Math.floor(s / 3600), min = Math.floor((s % 3600) / 60), sec = s % 60;
-    const part = (n, unit) => n + ' ' + unit + (n === 1 ? '' : 's');
-    const out = [];
-    if (h) out.push(part(h, 'hour'));
-    if (min) out.push(part(min, 'minute'));
-    if (sec || !out.length) out.push(part(sec, 'second'));
-    return out.join(' ');
+    return L('spokenTime', { hours: Math.floor(s / 3600), minutes: Math.floor((s % 3600) / 60), seconds: s % 60 });
   }
   let uid = 0;
 
@@ -165,7 +171,7 @@
           if (!this.title.id) this.title.id = 'lb-media-title-' + (++uid);
           el.setAttribute('aria-labelledby', this.title.id);
         } else {
-          el.setAttribute('aria-label', this.isVideo ? 'Video player' : 'Audio player');
+          el.setAttribute('aria-label', L(this.isVideo ? 'videoPlayer' : 'audioPlayer'));
         }
       }
 
@@ -757,7 +763,7 @@
       const m = this.media;
       const dur = isFinite(m.duration) ? m.duration : 0;
       const cur = this._scrubbing && dur ? (parseFloat(this.seek.value) / 100) * dur : m.currentTime;
-      this.seek.setAttribute('aria-valuetext', spokenTime(cur) + (full && dur ? ' of ' + spokenTime(dur) : ''));
+      this.seek.setAttribute('aria-valuetext', full && dur ? L('spokenTimeOf', { time: spokenTime(cur), total: spokenTime(dur) }) : spokenTime(cur));
     }
 
     // ── public API ──
@@ -875,10 +881,10 @@
     _populateCaptionsMenu() {
       if (!this.captionsList) return;
       const tracks = this.media.textTracks;
-      let html = '<li><button type="button" class="lb-list__item" data-lb-id="off"><span class="lb-list__icon" aria-hidden="true" data-lb-icon="x"></span><span class="lb-list__label">Off</span></button></li>';
+      let html = '<li><button type="button" class="lb-list__item" data-lb-id="off"><span class="lb-list__icon" aria-hidden="true" data-lb-icon="x"></span><span class="lb-list__label">' + Lh('captionsOff') + '</span></button></li>';
       for (let k = 0; k < tracks.length; k++) {
         if (tracks[k].kind !== 'subtitles' && tracks[k].kind !== 'captions') continue;
-        const label = tracks[k].label || tracks[k].language || ('Track ' + (k + 1));
+        const label = tracks[k].label || tracks[k].language || Lh('track', { n: k + 1 });
         html += '<li><button type="button" class="lb-list__item" data-lb-id="track-' + k + '"><span class="lb-list__icon" aria-hidden="true" data-lb-icon="captions"></span><span class="lb-list__label">' + label + '</span></button></li>';
       }
       this.captionsList.innerHTML = html;
@@ -1162,11 +1168,11 @@
       const head = document.createElement('div');
       head.className = 'lb-media__playlist-panel-head';
       const title = document.createElement('span');
-      title.textContent = 'Playlist';
+      title.textContent = L('playlist');
       const close = document.createElement('button');
       close.type = 'button';
       close.className = 'lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small';
-      close.setAttribute('aria-label', 'Close playlist');
+      close.setAttribute('aria-label', L('closePlaylist'));
       const closeIcon = document.createElement('span');
       closeIcon.setAttribute('data-lb-icon', 'x');
       close.appendChild(closeIcon);
@@ -1206,7 +1212,7 @@
       }
       if (this.fsBtn) {
         this._setIcon(this.fsBtn, fs ? 'minimize' : 'maximize');
-        this.fsBtn.setAttribute('aria-label', fs ? 'Exit fullscreen' : 'Fullscreen');
+        this.fsBtn.setAttribute('aria-label', L(fs ? 'exitFullscreen' : 'fullscreen'));
       }
     }
 
@@ -1222,7 +1228,7 @@
       if (!this.speedBtn) return;
       const r = this.media.playbackRate;
       this.speedBtn.textContent = r + '×'; // e.g. "1×" / "1.25×"
-      this.speedBtn.setAttribute('aria-label', 'Playback speed ' + r + 'x (click to change)');
+      this.speedBtn.setAttribute('aria-label', L('playbackSpeed', { rate: r }));
     }
     _liveTracks() {
       return this.playlist ? Array.from(this.playlist.querySelectorAll('[data-lb-media-track]')) : [];
@@ -1270,7 +1276,7 @@
     _reflectPlay(playing) {
       this.el.classList.toggle('lb-media--playing', playing);
       if (!this.playBtn) return;
-      this.playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      this.playBtn.setAttribute('aria-label', L(playing ? 'pause' : 'play'));
       this._setIcon(this.playBtn, playing ? 'pause' : 'play');
     }
 
@@ -1351,7 +1357,7 @@
       if (this.volInput) this.volInput.value = level;
       if (this.volFill) this.volFill.style.width = (level * 100) + '%';
       if (this.muteBtn) {
-        this.muteBtn.setAttribute('aria-label', (m.muted || m.volume === 0) ? 'Unmute' : 'Mute');
+        this.muteBtn.setAttribute('aria-label', L(m.muted || m.volume === 0 ? 'unmute' : 'mute'));
         this._setIcon(this.muteBtn, (m.muted || m.volume === 0) ? 'volume-x' : 'volume-2');
       }
       this.el.classList.toggle('lb-media--muted', m.muted || m.volume === 0);

@@ -77,7 +77,7 @@ Theming: layer your own stylesheet after `theme.css` and re-declare token
 values — the whole system re-themes, both modes, zero forks. Text on
 saturated fills uses `--lb-fg-inverse-strong` (theme-stable on-color role).
 
-## Foundation (10)
+## Foundation (11)
 
 Token-level pages — vocabulary and scales, not classed components.
 
@@ -160,6 +160,14 @@ Page: [/layout/](/layout/)
 Four single-purpose layout primitives covering ~80% of the spacing patterns we use: **Stack** (vertical, gap), **Cluster** (horizontal, gap, wraps) with --start/--end/--center/--between alignment modifiers, **Grid** (auto-fit columns with --min and --gap), and **Masonry** (Pinterest-style packed columns for variable-height items). Each accepts CSS custom properties so the same class works for tight toolbars and breathing-room hero sections. Replaces inline `style="display: flex; gap: …"` everywhere — composes freely (Stack of Clusters is the form-row pattern; Grid of Cards is the dashboard pattern).
 
 Usage: `<div class="lb-stack">`, `<div class="lb-cluster">`, `<div class="lb-grid">`, `<div class="lb-masonry">`. Override gap with `style="--gap: var(--lb-size-2x)"`. Grid and Masonry take `--min` for the column min-width that drives the responsive breakpoint. Cluster has `--end`, `--center`, `--between` modifiers for justification. Masonry uses CSS multi-column under the hood — items flow column-by-column (A→D→G then B→E→H), so use it for visual content (photo grids, card walls) where strict left-to-right reading order doesn't matter; for ordered lists use `.lb-grid`.
+
+### Languages
+
+Page: [/languages/](/languages/)
+
+The words the scripts put on a page (button names, placeholders, messages, month names, screen reader text) in another language. `LB.labels({ … })` replaces the built-in English in one place.
+
+Usage: Call once, right after `lb.js` and before the components start: `<script>LB.labels({ close: 'Chiudi', remove: 'Rimuovi {name}', position: '{n} di {count}' })</script>`. Keep the `{placeholders}`. A value can be a function of the same values for plurals: `events: ({ count }) => …`. `months`, `monthsShort`, `weekdays`, `weekdaysShort` are arrays (weekdays start on Sunday), `date` sets the order of `{day} {month} {year}`, `country` gets `{ iso, name, code }`. Words left out, or set to null, stay English. Attributes and options on a component (`data-lb-placeholder`, `aria-label`) come first. `LB.labels()` returns all current words; the English list is in the LABELS block of `js/lb.js` and at the top of each `js/components/*.js`. Components already started keep their words. In a component file: `LB.labels.add({ key: 'English' })`, then `LB.labels.text(key, values)` or `LB.labels.html(key, values)` inside an HTML string.
 
 
 ## Charts (8)

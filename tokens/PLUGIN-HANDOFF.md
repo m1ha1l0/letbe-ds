@@ -2441,3 +2441,5 @@ Not released yet, built on existing tokens. Same format as item 57.
   Nothing to change in the library.
 - **New: full-width multiline input (`lb-input--fill`).** Width only.
   Nothing to change in the library.
+- **New: other languages (`LB.labels`).** Words set from code. Nothing to
+  change in the library.

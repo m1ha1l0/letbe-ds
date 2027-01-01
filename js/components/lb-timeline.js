@@ -27,6 +27,11 @@
   }
 
   const LB = window.LB;
+  const Lh = LB.labels.html; // words: see LABELS in js/lb.js
+  LB.labels.add({
+    trimIn: 'In', trimOut: 'Out', duration: 'Duration', zoom: 'Zoom', timelineZoom: 'Timeline zoom',
+    trimStart: 'Trim start', trimEnd: 'Trim end', playhead: 'Playhead',
+  });
   const pointerDrag = LB.pointerDrag;
   const Slider = LB.Slider;
 
@@ -157,18 +162,18 @@
       this.el.innerHTML = ''
         + '<div class="lb-timeline__header">'
         +   '<div class="lb-timeline__readout" data-lb-timeline-readout>'
-        +     '<span class="lb-timeline__readout-item"><span class="lb-timeline__readout-label">In</span><span class="lb-timeline__readout-value" data-lb-timeline-readout-in>—</span></span>'
-        +     '<span class="lb-timeline__readout-item"><span class="lb-timeline__readout-label">Out</span><span class="lb-timeline__readout-value" data-lb-timeline-readout-out>—</span></span>'
-        +     '<span class="lb-timeline__readout-item"><span class="lb-timeline__readout-label">Duration</span><span class="lb-timeline__readout-value" data-lb-timeline-readout-dur>—</span></span>'
+        +     '<span class="lb-timeline__readout-item"><span class="lb-timeline__readout-label">' + Lh('trimIn') + '</span><span class="lb-timeline__readout-value" data-lb-timeline-readout-in>—</span></span>'
+        +     '<span class="lb-timeline__readout-item"><span class="lb-timeline__readout-label">' + Lh('trimOut') + '</span><span class="lb-timeline__readout-value" data-lb-timeline-readout-out>—</span></span>'
+        +     '<span class="lb-timeline__readout-item"><span class="lb-timeline__readout-label">' + Lh('duration') + '</span><span class="lb-timeline__readout-value" data-lb-timeline-readout-dur>—</span></span>'
         +   '</div>'
         +   '<div class="lb-slider-field lb-timeline__zoom" data-lb-slider data-lb-timeline-zoom>'
         +     '<div class="lb-slider-field__header">'
-        +       '<span class="lb-slider-field__label">Zoom</span>'
+        +       '<span class="lb-slider-field__label">' + Lh('zoom') + '</span>'
         +       '<span class="lb-slider-field__value" data-lb-timeline-zoom-display aria-live="polite">1.0×</span>'
         +     '</div>'
         +     '<div class="lb-slider-track-wrap lb-slider-track-wrap--medium">'
         +       '<div class="lb-slider-track"><div class="lb-slider-track__fill" style="width: 0%"></div></div>'
-        +       '<input type="range" class="lb-slider" min="1" max="10" step="0.1" value="1" aria-label="Timeline zoom" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">'
+        +       '<input type="range" class="lb-slider" min="1" max="10" step="0.1" value="1" aria-label="' + Lh('timelineZoom') + '" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">'
         +     '</div>'
         +   '</div>'
         + '</div>'
@@ -177,9 +182,9 @@
         +     '<div class="lb-timeline__ruler" data-lb-timeline-ruler></div>'
         +     '<div class="lb-timeline__lane" data-lb-timeline-lane>'
         +       '<div class="lb-timeline__selection"></div>'
-        +       '<div class="lb-timeline__handle lb-timeline__handle--in"  data-lb-timeline-handle="in"  role="slider" tabindex="0" aria-orientation="horizontal" aria-label="Trim start"></div>'
-        +       '<div class="lb-timeline__handle lb-timeline__handle--out" data-lb-timeline-handle="out" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="Trim end"></div>'
-        +       '<div class="lb-timeline__playhead" data-lb-timeline-playhead role="slider" tabindex="0" aria-orientation="horizontal" aria-label="Playhead"></div>'
+        +       '<div class="lb-timeline__handle lb-timeline__handle--in"  data-lb-timeline-handle="in"  role="slider" tabindex="0" aria-orientation="horizontal" aria-label="' + Lh('trimStart') + '"></div>'
+        +       '<div class="lb-timeline__handle lb-timeline__handle--out" data-lb-timeline-handle="out" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="' + Lh('trimEnd') + '"></div>'
+        +       '<div class="lb-timeline__playhead" data-lb-timeline-playhead role="slider" tabindex="0" aria-orientation="horizontal" aria-label="' + Lh('playhead') + '"></div>'
         +     '</div>'
         +   '</div>'
         + '</div>';

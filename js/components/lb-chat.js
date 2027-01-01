@@ -26,6 +26,23 @@
   }
 
   const LB = window.LB;
+  const L = LB.labels.text, Lh = LB.labels.html; // words: see LABELS in js/lb.js
+  LB.labels.add({
+    // Messages
+    conversation: 'Conversation', jumpToBottom: 'Jump to bottom', message: 'Message', saveSubmit: 'Save & submit',
+    helpful: 'Helpful', notHelpful: 'Not helpful', regenerate: 'Regenerate', editMessage: 'Edit message (creates branch)',
+    moreActions: 'More actions', branches: 'Branch navigation', previousBranch: 'Previous branch', nextBranch: 'Next branch',
+    noCommandsMatch: 'No commands match.', contextBudget: 'Context budget',
+    // Tool calls
+    toolPending: 'Pending', toolRunning: 'Running', toolDone: 'Done', toolFailed: 'Failed', toolAwaiting: 'Awaiting confirm',
+    formatted: 'Formatted', rawIO: 'Raw I/O', input: 'Input', output: 'Output', rawInput: 'Raw input', rawOutput: 'Raw output',
+    toolConfirm: 'This action may make irreversible changes. Continue?', continue: 'Continue',
+    // Conversation list
+    conversations: 'Conversations', searchConversations: 'Search conversations…', searchConversationsName: 'Search conversations',
+    noConversations: 'No conversations yet.', noConversationsMatch: 'No conversations match.',
+    yesterday: 'Yesterday', last7Days: 'Previous 7 Days', last30Days: 'Previous 30 Days', pinned: 'Pinned', untitled: 'Untitled',
+    conversationActions: 'Conversation actions', pin: 'Pin', unpin: 'Unpin', rename: 'Rename', share: 'Share', move: 'Move…', delete: 'Delete',
+  });
 
   // ─── BUBBLE ────────────────────────────────────────────────
   // Message primitive for chat threads. Three role variants:
@@ -137,8 +154,8 @@
       wrap.innerHTML = ''
         + '<textarea class="lb-bubble__edit-input" data-lb-bubble-edit-input></textarea>'
         + '<div class="lb-bubble__edit-actions">'
-        +   '<button type="button" class="lb-btn lb-btn--small lb-btn--secondary" data-lb-bubble-edit-cancel>Cancel</button>'
-        +   '<button type="button" class="lb-btn lb-btn--small lb-btn--primary" data-lb-bubble-edit-save>Save &amp; submit</button>'
+        +   '<button type="button" class="lb-btn lb-btn--small lb-btn--secondary" data-lb-bubble-edit-cancel>' + Lh('cancel') + '</button>'
+        +   '<button type="button" class="lb-btn lb-btn--small lb-btn--primary" data-lb-bubble-edit-save>' + Lh('saveSubmit') + '</button>'
         + '</div>';
       this._bodyEl.appendChild(wrap);
       const input = wrap.querySelector('textarea');
@@ -328,26 +345,26 @@
     if (role === 'system') return '';
     if (role === 'assistant') {
       return ''
-        + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="copy" data-lb-icon="copy" aria-label="Copy"></button>'
-        + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="like" data-lb-icon="thumbs-up" aria-label="Helpful"></button>'
-        + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="dislike" data-lb-icon="thumbs-down" aria-label="Not helpful"></button>'
-        + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="regenerate" data-lb-icon="refresh-cw" aria-label="Regenerate"></button>';
+        + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="copy" data-lb-icon="copy" aria-label="' + Lh('copy') + '"></button>'
+        + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="like" data-lb-icon="thumbs-up" aria-label="' + Lh('helpful') + '"></button>'
+        + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="dislike" data-lb-icon="thumbs-down" aria-label="' + Lh('notHelpful') + '"></button>'
+        + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="regenerate" data-lb-icon="refresh-cw" aria-label="' + Lh('regenerate') + '"></button>';
     }
     // user
     return ''
-      + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="edit" data-lb-icon="pencil" aria-label="Edit message (creates branch)"></button>'
-      + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="copy" data-lb-icon="copy" aria-label="Copy"></button>'
-      + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="more" data-lb-icon="more-horizontal" aria-label="More actions"></button>';
+      + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="edit" data-lb-icon="pencil" aria-label="' + Lh('editMessage') + '"></button>'
+      + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="copy" data-lb-icon="copy" aria-label="' + Lh('copy') + '"></button>'
+      + '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="more" data-lb-icon="more-horizontal" aria-label="' + Lh('moreActions') + '"></button>';
   }
 
   // Branch arrows HTML — inserted at the LEFT of the footer when a
   // bubble has multiple siblings. Shows current index / total.
   function branchArrowsHtml(index, total) {
     return ''
-      + '<div class="lb-bubble__branch-nav" aria-label="Branch navigation">'
-      +   '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="branch-prev" data-lb-icon="chevron-left" aria-label="Previous branch"></button>'
+      + '<div class="lb-bubble__branch-nav" aria-label="' + Lh('branches') + '">'
+      +   '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="branch-prev" data-lb-icon="chevron-left" aria-label="' + Lh('previousBranch') + '"></button>'
       +   '<span class="lb-bubble__branch-count">' + (index + 1) + ' / ' + total + '</span>'
-      +   '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="branch-next" data-lb-icon="chevron-right" aria-label="Next branch"></button>'
+      +   '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" data-lb-bubble-action="branch-next" data-lb-icon="chevron-right" aria-label="' + Lh('nextBranch') + '"></button>'
       + '</div>';
   }
 
@@ -363,7 +380,7 @@
       this.el.setAttribute('role', 'log');
       this.el.setAttribute('aria-live', 'polite');
       this.el.setAttribute('aria-relevant', 'additions text');
-      this.el.setAttribute('aria-label', el.getAttribute('aria-label') || 'Conversation');
+      this.el.setAttribute('aria-label', el.getAttribute('aria-label') || L('conversation'));
       // Thread itself is the scroll container by default.
       this._scrollEl = el;
       this._atBottomThreshold = LB.interaction.atBottom; // px tolerance for "at bottom"
@@ -388,7 +405,7 @@
         // float (position, shadow) and the fade-in.
         this._jumpBtn.className = 'lb-icon-btn lb-icon-btn--secondary lb-icon-btn--small lb-thread__jump-pill';
         this._jumpBtn.setAttribute('data-lb-thread-jump', '');
-        this._jumpBtn.setAttribute('aria-label', 'Jump to bottom');
+        this._jumpBtn.setAttribute('aria-label', L('jumpToBottom'));
         this._jumpBtn.innerHTML = '<span class="lb-icon-btn__icon" data-lb-icon="chevron-down" aria-hidden="true"></span>';
         el.appendChild(this._jumpBtn);
         // Ask the icon system to swap the placeholder for SVG.
@@ -780,7 +797,7 @@
       // if the consumer didn't supply one, so screen readers announce
       // "Message, edit text" instead of just "edit text".
       if (this._input && !this._input.hasAttribute('aria-label') && !this._input.hasAttribute('aria-labelledby')) {
-        this._input.setAttribute('aria-label', 'Message');
+        this._input.setAttribute('aria-label', L('message'));
       }
       this._sendBtn = el.querySelector('[data-lb-composer-send]');
       this._stopBtn = el.querySelector('[data-lb-composer-stop]');
@@ -1184,7 +1201,7 @@
       if (!this._slashEl) return;
       const cmds = this._filteredCommands();
       if (cmds.length === 0) {
-        this._slashEl.innerHTML = '<div class="lb-composer-slash__empty">No commands match.</div>';
+        this._slashEl.innerHTML = '<div class="lb-composer-slash__empty">' + Lh('noCommandsMatch') + '</div>';
         return;
       }
       if (this._slashIndex >= cmds.length) this._slashIndex = cmds.length - 1;
@@ -1355,11 +1372,11 @@
   // tokens, icon labels, screen-reader-friendly markup) instead of
   // bespoke styling.
   const TOOL_STATUS_BADGE = {
-    pending:            { variant: 'default', icon: 'clock',                 label: 'Pending' },
-    running:            { variant: 'default', icon: 'circle-dot',            label: 'Running' },
-    success:            { variant: 'success', icon: 'circle-check-filled',   label: 'Done' },
-    error:              { variant: 'danger',  icon: 'x-circle-filled',       label: 'Failed' },
-    'awaiting-confirm': { variant: 'warning', icon: 'alert-triangle-filled', label: 'Awaiting confirm' },
+    pending:            { variant: 'default', icon: 'clock',                 label: 'toolPending' },
+    running:            { variant: 'default', icon: 'circle-dot',            label: 'toolRunning' },
+    success:            { variant: 'success', icon: 'circle-check-filled',   label: 'toolDone' },
+    error:              { variant: 'danger',  icon: 'x-circle-filled',       label: 'toolFailed' },
+    'awaiting-confirm': { variant: 'warning', icon: 'alert-triangle-filled', label: 'toolAwaiting' },
   };
 
   class ToolCall {
@@ -1401,16 +1418,16 @@
         + '</button>'
         + '<div class="lb-tool-call__body">'
         +   '<div class="lb-tool-call__tabs" role="tablist">'
-        +     '<button type="button" class="lb-tool-call__tab lb-tool-call__tab--active" data-lb-tool-call-tab="formatted" role="tab">Formatted</button>'
-        +     '<button type="button" class="lb-tool-call__tab" data-lb-tool-call-tab="raw" role="tab">Raw I/O</button>'
+        +     '<button type="button" class="lb-tool-call__tab lb-tool-call__tab--active" data-lb-tool-call-tab="formatted" role="tab">' + Lh('formatted') + '</button>'
+        +     '<button type="button" class="lb-tool-call__tab" data-lb-tool-call-tab="raw" role="tab">' + Lh('rawIO') + '</button>'
         +   '</div>'
         +   '<div class="lb-tool-call__formatted" role="tabpanel"></div>'
         +   '<div class="lb-tool-call__raw" role="tabpanel" hidden></div>'
         +   '<div class="lb-tool-call__confirm" hidden>'
-        +     '<p class="lb-tool-call__confirm-msg">This action may make irreversible changes. Continue?</p>'
+        +     '<p class="lb-tool-call__confirm-msg">' + Lh('toolConfirm') + '</p>'
         +     '<div class="lb-tool-call__confirm-actions">'
-        +       '<button type="button" class="lb-btn lb-btn--small lb-btn--secondary" data-lb-tool-call-cancel>Cancel</button>'
-        +       '<button type="button" class="lb-btn lb-btn--small lb-btn--primary" data-lb-tool-call-confirm>Continue</button>'
+        +       '<button type="button" class="lb-btn lb-btn--small lb-btn--secondary" data-lb-tool-call-cancel>' + Lh('cancel') + '</button>'
+        +       '<button type="button" class="lb-btn lb-btn--small lb-btn--primary" data-lb-tool-call-confirm>' + Lh('continue') + '</button>'
         +     '</div>'
         +   '</div>'
         + '</div>';
@@ -1460,8 +1477,8 @@
         const f = this._formattedEl;
         if (f) {
           f.innerHTML = ''
-            + (opts.inputHtml ? '<div class="lb-tool-call__section"><div class="lb-tool-call__section-label">Input</div><div class="lb-tool-call__section-body">' + opts.inputHtml + '</div></div>' : '')
-            + (opts.outputHtml ? '<div class="lb-tool-call__section"><div class="lb-tool-call__section-label">Output</div><div class="lb-tool-call__section-body">' + opts.outputHtml + '</div></div>' : '');
+            + (opts.inputHtml ? '<div class="lb-tool-call__section"><div class="lb-tool-call__section-label">' + Lh('input') + '</div><div class="lb-tool-call__section-body">' + opts.inputHtml + '</div></div>' : '')
+            + (opts.outputHtml ? '<div class="lb-tool-call__section"><div class="lb-tool-call__section-label">' + Lh('output') + '</div><div class="lb-tool-call__section-body">' + opts.outputHtml + '</div></div>' : '');
         }
       }
       // Raw I/O
@@ -1471,8 +1488,8 @@
           const ri = opts.rawInput != null ? opts.rawInput : merged.rawInput;
           const ro = opts.rawOutput != null ? opts.rawOutput : merged.rawOutput;
           r.innerHTML = ''
-            + (ri != null ? '<div class="lb-tool-call__section"><div class="lb-tool-call__section-label">Raw input</div><pre class="lb-tool-call__raw-block">' + escapeHtml(typeof ri === 'string' ? ri : JSON.stringify(ri, null, 2)) + '</pre></div>' : '')
-            + (ro != null ? '<div class="lb-tool-call__section"><div class="lb-tool-call__section-label">Raw output</div><pre class="lb-tool-call__raw-block">' + escapeHtml(typeof ro === 'string' ? ro : JSON.stringify(ro, null, 2)) + '</pre></div>' : '');
+            + (ri != null ? '<div class="lb-tool-call__section"><div class="lb-tool-call__section-label">' + Lh('rawInput') + '</div><pre class="lb-tool-call__raw-block">' + escapeHtml(typeof ri === 'string' ? ri : JSON.stringify(ri, null, 2)) + '</pre></div>' : '')
+            + (ro != null ? '<div class="lb-tool-call__section"><div class="lb-tool-call__section-label">' + Lh('rawOutput') + '</div><pre class="lb-tool-call__raw-block">' + escapeHtml(typeof ro === 'string' ? ro : JSON.stringify(ro, null, 2)) + '</pre></div>' : '');
         }
       }
       // Status
@@ -1487,7 +1504,7 @@
       if (!f) return;
       let outputSection = f.querySelector('.lb-tool-call__section:last-child .lb-tool-call__section-body');
       if (!outputSection) {
-        f.insertAdjacentHTML('beforeend', '<div class="lb-tool-call__section"><div class="lb-tool-call__section-label">Output</div><div class="lb-tool-call__section-body"></div></div>');
+        f.insertAdjacentHTML('beforeend', '<div class="lb-tool-call__section"><div class="lb-tool-call__section-label">' + Lh('output') + '</div><div class="lb-tool-call__section-body"></div></div>');
         outputSection = f.querySelector('.lb-tool-call__section:last-child .lb-tool-call__section-body');
       }
       outputSection.insertAdjacentHTML('beforeend', String(html));
@@ -1505,7 +1522,7 @@
       this._statusEl.className = 'lb-badge lb-badge--small lb-badge--' + cfg.variant;
       this._statusEl.innerHTML = ''
         + '<span class="lb-badge__icon" data-lb-icon="' + cfg.icon + '" aria-hidden="true"></span>'
-        + escapeHtml(cfg.label);
+        + Lh(cfg.label);
       if (window.LB && window.LB.initIcons) window.LB.initIcons(this._statusEl);
     }
 
@@ -1606,9 +1623,6 @@
   // user's local calendar; "Previous 7 Days" excludes today + yesterday;
   // "Previous 30 Days" excludes the 7-day window; older groups by
   // "Month YYYY". Pinned items always live in their own header at top.
-  const MONTH_NAMES = ['January','February','March','April','May','June',
-                        'July','August','September','October','November','December'];
-
   function startOfDay(ts) {
     const d = new Date(ts);
     d.setHours(0, 0, 0, 0);
@@ -1619,20 +1633,20 @@
     const todayStart = startOfDay(now);
     const dayMs = 86400000;
     const ts = startOfDay(timestamp);
-    if (ts === todayStart) return 'Today';
-    if (ts === todayStart - dayMs) return 'Yesterday';
+    if (ts === todayStart) return L('today');
+    if (ts === todayStart - dayMs) return L('yesterday');
     const diffDays = Math.floor((todayStart - ts) / dayMs);
-    if (diffDays < 7) return 'Previous 7 Days';
-    if (diffDays < 30) return 'Previous 30 Days';
+    if (diffDays < 7) return L('last7Days');
+    if (diffDays < 30) return L('last30Days');
     const d = new Date(timestamp);
-    return MONTH_NAMES[d.getMonth()] + ' ' + d.getFullYear();
+    return L('monthYear', { month: L('months')[d.getMonth()], year: d.getFullYear() });
   }
 
   // Order buckets get rendered in. Anything not in this list (month
   // labels) sort by their first appearance, which after the standard
   // buckets is always reverse-chronological — so older months stack
   // below in correct order.
-  const BUCKET_ORDER = ['Today', 'Yesterday', 'Previous 7 Days', 'Previous 30 Days'];
+  const BUCKET_ORDER = ['today', 'yesterday', 'last7Days', 'last30Days'];
 
   class ConvList {
     constructor(el) {
@@ -1657,7 +1671,7 @@
         this._searchWrap.innerHTML = ''
           + '<div class="lb-input-wrap">'
           +   '<span class="lb-input-wrap__icon lb-input-wrap__icon--start" data-lb-icon="search" aria-hidden="true"></span>'
-          +   '<input type="search" class="lb-input lb-input--small lb-input--has-start" placeholder="Search conversations…" aria-label="Search conversations">'
+          +   '<input type="search" class="lb-input lb-input--small lb-input--has-start" placeholder="' + Lh('searchConversations') + '" aria-label="' + Lh('searchConversationsName') + '">'
           + '</div>';
         el.appendChild(this._searchWrap);
         if (window.LB && window.LB.initIcons) window.LB.initIcons(this._searchWrap);
@@ -1683,7 +1697,7 @@
       // (aria-current marks the open conversation). This keeps the kebab a
       // legitimate sibling control instead of a nested-interactive violation.
       this._itemsEl.setAttribute('role', 'list');
-      this._itemsEl.setAttribute('aria-label', el.getAttribute('aria-label') || 'Conversations');
+      this._itemsEl.setAttribute('aria-label', el.getAttribute('aria-label') || L('conversations'));
 
       // Delegated click handling — item clicks select, kebab clicks
       // open the action menu. Hovering reveals the kebab via CSS;
@@ -1841,22 +1855,23 @@
       });
 
       const orderedLabels = [];
-      BUCKET_ORDER.forEach((l) => { if (buckets.has(l)) orderedLabels.push(l); });
+      const order = BUCKET_ORDER.map((key) => L(key));
+      order.forEach((l) => { if (buckets.has(l)) orderedLabels.push(l); });
       Array.from(buckets.keys()).forEach((l) => {
-        if (BUCKET_ORDER.indexOf(l) < 0) orderedLabels.push(l);
+        if (order.indexOf(l) < 0) orderedLabels.push(l);
       });
 
       let html = '';
       if (pinned.length) {
-        html += this._sectionHtml('Pinned', pinned);
+        html += this._sectionHtml(L('pinned'), pinned);
       }
       orderedLabels.forEach((label) => {
         html += this._sectionHtml(label, buckets.get(label));
       });
       if (!html && this._filter) {
-        html = '<li class="lb-conv-list__empty">No conversations match.</li>';
+        html = '<li class="lb-conv-list__empty">' + Lh('noConversationsMatch') + '</li>';
       } else if (!html) {
-        html = '<li class="lb-conv-list__empty">No conversations yet.</li>';
+        html = '<li class="lb-conv-list__empty">' + Lh('noConversations') + '</li>';
       }
       this._itemsEl.innerHTML = html;
       // Wire icon swap for any kebabs we just rendered.
@@ -1881,12 +1896,12 @@
         + (c.colorTag ? ' lb-conv--tagged' : '')
         + (c.pinned ? ' lb-conv--pinned' : '');
       let html = '<li class="' + cls + '" data-conv-id="' + escapeHtml(c.id) + '"' + stripe + '>';
-      if (c.pinned) html += '<span class="lb-conv__pin" data-lb-icon="pin" aria-hidden="true"></span><span class="lb-visually-hidden">Pinned</span>';
-      html += '<button type="button" class="lb-conv__title"' + (isActive ? ' aria-current="true"' : '') + '>' + escapeHtml(c.title || 'Untitled') + '</button>';
+      if (c.pinned) html += '<span class="lb-conv__pin" data-lb-icon="pin" aria-hidden="true"></span><span class="lb-visually-hidden">' + Lh('pinned') + '</span>';
+      html += '<button type="button" class="lb-conv__title"' + (isActive ? ' aria-current="true"' : '') + '>' + escapeHtml(c.title || L('untitled')) + '</button>';
       if (c.unread && c.unread > 0) {
         html += '<span class="lb-conv__unread">' + (c.unread > 99 ? '99+' : c.unread) + '</span>';
       }
-      html += '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-conv__kebab" data-lb-conv-kebab aria-label="More actions" aria-haspopup="menu" aria-expanded="false"><span class="lb-icon-btn__icon" data-lb-icon="more-horizontal" aria-hidden="true"></span></button>';
+      html += '<button type="button" class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--xs lb-conv__kebab" data-lb-conv-kebab aria-label="' + Lh('moreActions') + '" aria-haspopup="menu" aria-expanded="false"><span class="lb-icon-btn__icon" data-lb-icon="more-horizontal" aria-hidden="true"></span></button>';
       html += '</li>';
       return html;
     }
@@ -1914,15 +1929,15 @@
       menu.className = 'lb-menu lb-conv-list__kebab-surface';
       menu.setAttribute('role', 'menu');
       menu.setAttribute('aria-orientation', 'vertical');
-      menu.setAttribute('aria-label', 'Conversation actions');
-      const pinLabel = conv.pinned ? 'Unpin' : 'Pin';
+      menu.setAttribute('aria-label', L('conversationActions'));
+      const pinLabel = Lh(conv.pinned ? 'unpin' : 'pin');
       const pinAction = conv.pinned ? 'unpin' : 'pin';
       menu.innerHTML = ''
-        + '<li class="lb-list__item" role="menuitem" tabindex="-1" data-action="rename">Rename</li>'
+        + '<li class="lb-list__item" role="menuitem" tabindex="-1" data-action="rename">' + Lh('rename') + '</li>'
         + '<li class="lb-list__item" role="menuitem" tabindex="-1" data-action="' + pinAction + '">' + pinLabel + '</li>'
-        + '<li class="lb-list__item" role="menuitem" tabindex="-1" data-action="share">Share</li>'
-        + '<li class="lb-list__item" role="menuitem" tabindex="-1" data-action="move">Move…</li>'
-        + '<li class="lb-list__item lb-list__item--danger" role="menuitem" tabindex="-1" data-action="delete">Delete</li>';
+        + '<li class="lb-list__item" role="menuitem" tabindex="-1" data-action="share">' + Lh('share') + '</li>'
+        + '<li class="lb-list__item" role="menuitem" tabindex="-1" data-action="move">' + Lh('move') + '</li>'
+        + '<li class="lb-list__item lb-list__item--danger" role="menuitem" tabindex="-1" data-action="delete">' + Lh('delete') + '</li>';
       if (window.LB && window.LB.inheritMotion) window.LB.inheritMotion(menu, kebab);
       document.body.appendChild(menu);
 
@@ -2083,7 +2098,7 @@
       // Accessibility
       this.el.setAttribute('role', 'progressbar');
       if (!this.el.hasAttribute('aria-label') && !this.el.hasAttribute('aria-labelledby')) {
-        this.el.setAttribute('aria-label', 'Context budget');
+        this.el.setAttribute('aria-label', L('contextBudget'));
       }
       this.el.setAttribute('aria-valuemin', '0');
       this.el.setAttribute('aria-valuemax', '100');

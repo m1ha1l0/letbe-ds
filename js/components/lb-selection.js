@@ -29,7 +29,7 @@
  *
  * Toolbar wiring (all optional, looked up inside the toolbar element):
  *   [data-lb-selection-all]    select-all checkbox (indeterminate-aware)
- *   [data-lb-selection-count]  textContent = "N selected"
+ *   [data-lb-selection-count]  textContent = "N selected" (label selectedCount)
  *   [data-lb-selection-clear]  click → clear()
  *   The toolbar element gets .lb-toolbar--selecting while active.
  *
@@ -49,6 +49,7 @@
     return;
   }
   const LB = window.LB;
+  LB.labels.add({ selectedCount: '{count} selected' });
 
   const LONG_PRESS_MS = LB.interaction.longPress;
 
@@ -137,7 +138,7 @@
         if (box) box.checked = on;
       });
       if (this._toolbar) this._toolbar.classList.toggle('lb-toolbar--selecting', count > 0);
-      if (this._countEl) this._countEl.textContent = count + ' selected';
+      if (this._countEl) this._countEl.textContent = LB.labels.text('selectedCount', { count });
       if (this._allBox) {
         this._allBox.checked = count > 0 && count === total;
         this._allBox.indeterminate = count > 0 && count < total;

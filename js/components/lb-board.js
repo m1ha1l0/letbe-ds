@@ -19,6 +19,23 @@
 (function () {
   'use strict';
 
+  if (typeof window === 'undefined' || !window.LB) {
+    console.error('[lb-board] LB is not defined — load js/lb.js before js/components/lb-board.js');
+    return;
+  }
+  const LB = window.LB;
+  const L = LB.labels.text, Lh = LB.labels.html; // words: see LABELS in js/lb.js
+  LB.labels.add({
+    card: 'Card', cardActions: 'Card actions',
+    cardGrabbed: '{card} grabbed. Arrow keys move, Space drops, Escape cancels.',
+    cardDropped: '{card} dropped in {column}, position {n}.',
+    cardCancelled: 'Move cancelled. {card} returned.',
+    cardPosition: '{card}, {column}, position {n} of {count}.',
+    cardMoved: '{card} moved to {column}, position {n}',
+  });
+  // A card's name in what a screen reader hears.
+  const cardTitle = (card) => (card.querySelector('.lb-board__card-title') || {}).textContent || L('card');
+
   class Board {
     constructor(el, options = {}) {
       this.el = el;
@@ -69,13 +86,13 @@
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
           return;
         }
-        const title = (card.querySelector('.lb-board__card-title') || {}).textContent || 'Card';
+        const title = cardTitle(card);
         if ((e.key === ' ' || e.key === 'Enter') && !this._grabbed) {
           e.preventDefault();
           const col = card.closest('[data-lb-board-column]');
           this._grabbed = { card, fromCol: col, fromIndex: this.cards(col).indexOf(card) };
           card.classList.add('lb-board__card--grabbed');
-          this.announce(title + ' grabbed. Arrow keys move, Space drops, Escape cancels.');
+          this.announce(L('cardGrabbed', { card: title }));
           return;
         }
         if (!this._grabbed || this._grabbed.card !== card) return;
@@ -95,7 +112,7 @@
             }));
             card.focus();
           }
-          this.announce(title + ' dropped in ' + this.columnName(toCol) + ', position ' + (index + 1) + '.');
+          this.announce(L('cardDropped', { card: title, column: this.columnName(toCol), n: index + 1 }));
           return;
         }
         if (e.key === 'Escape') {
@@ -109,7 +126,7 @@
           this._grabbed = null;
           this.refresh();
           card.focus();
-          this.announce('Move cancelled. ' + title + ' returned.');
+          this.announce(L('cardCancelled', { card: title }));
           return;
         }
         if (e.key.startsWith('Arrow')) {
@@ -149,7 +166,8 @@
           this.refresh();
           card.focus();
           const nowCol = card.closest('[data-lb-board-column]');
-          this.announce(title + ', ' + this.columnName(nowCol) + ', position ' + (this.cards(nowCol).indexOf(card) + 1) + ' of ' + this.cards(nowCol).length + '.');
+          const nowCards = this.cards(nowCol);
+          this.announce(L('cardPosition', { card: title, column: this.columnName(nowCol), n: nowCards.indexOf(card) + 1, count: nowCards.length }));
         }
       };
       this.el.addEventListener('keydown', this._onKeydown);
@@ -247,10 +265,7 @@
             bubbles: true,
             detail: { card: ctx.card, from: ctx.fromName, to: toName, index },
           }));
-          this.announce(
-            (ctx.card.querySelector('.lb-board__card-title') || {}).textContent
-            + ' moved to ' + toName + ', position ' + (index + 1)
-          );
+          this.announce(L('cardMoved', { card: cardTitle(ctx.card), column: toName, n: index + 1 }));
           ctx.card = null;
         },
       });
@@ -295,10 +310,7 @@
         index: this.cards(targetCol).indexOf(card),
       };
       this.el.dispatchEvent(new CustomEvent('lb-board-move', { bubbles: true, detail }));
-      this.announce(
-        (card.querySelector('.lb-board__card-title') || {}).textContent
-        + ' moved to ' + detail.to + ', position ' + (detail.index + 1)
-      );
+      this.announce(L('cardMoved', { card: cardTitle(card), column: detail.to, n: detail.index + 1 }));
       return detail;
     }
 
@@ -344,7 +356,7 @@
         wrap.className = 'lb-menu-wrapper lb-board__card-kebab';
         wrap.setAttribute('data-lb-menu', '');
         wrap.innerHTML =
-          '<button type="button" class="lb-menu__trigger lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" aria-label="Card actions">'
+          '<button type="button" class="lb-menu__trigger lb-icon-btn lb-icon-btn--ghost lb-icon-btn--small" aria-label="' + Lh('cardActions') + '">'
           + '<span class="lb-icon-btn__icon" aria-hidden="true" data-lb-icon="more-vertical"></span></button>'
           + '<ul class="lb-menu lb-list"></ul>';
         row.appendChild(wrap);
@@ -417,7 +429,5 @@
     }
   }
 
-  if (window.LB && window.LB.register) {
-    window.LB.register('board', Board, '[data-lb-board]');
-  }
+  LB.register('board', Board, '[data-lb-board]');
 })();

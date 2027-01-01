@@ -40,6 +40,7 @@
     return;
   }
   const LB = window.LB;
+  LB.labels.add({ menu: 'Menu' });
 
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -80,7 +81,7 @@
         this._drawer.setAttribute('role', 'dialog');
         this._drawer.setAttribute('aria-modal', 'true');
         if (!this._drawer.hasAttribute('aria-label') && !this._drawer.hasAttribute('aria-labelledby')) {
-          this._drawer.setAttribute('aria-label', 'Menu');
+          this._drawer.setAttribute('aria-label', LB.labels.text('menu'));
         }
         this._drawer.hidden = true;
         this._toggle.setAttribute('aria-haspopup', 'dialog');
