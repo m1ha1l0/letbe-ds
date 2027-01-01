@@ -2752,7 +2752,7 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-checkbox-wrap--disabled { opacity: 0.5; cursor: default; }
 /* Corner capped at 4px: in a theme with pill controls the box would become
    a circle and look like a radio button. */
-.lb-checkbox { appearance: none; -webkit-appearance: none; width: 1.25rem; height: 1.25rem; flex-shrink: 0; margin-top: 0.1em; border: var(--lb-border-width-action) solid var(--lb-field-border-default); border-radius: min(var(--lb-radius-interactive), var(--lb-radius-4)); background: var(--lb-field-bg-default); cursor: pointer; transition: background var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), border-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); position: relative; }
+.lb-checkbox { appearance: none; -webkit-appearance: none; width: 1.25rem; height: 1.25rem; flex-shrink: 0; margin: 0.1em 0 0; /* the browser's own side margins go too */ border: var(--lb-border-width-action) solid var(--lb-field-border-default); border-radius: min(var(--lb-radius-interactive), var(--lb-radius-4)); background: var(--lb-field-bg-default); cursor: pointer; transition: background var(--lb-animation-dur-fast) var(--lb-animation-ease-ui), border-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); position: relative; }
 .lb-checkbox:checked, .lb-checkbox:indeterminate { background: var(--lb-action-bg-primary-default); border-color: var(--lb-action-border-primary-default); color: var(--lb-action-fg-primary-default); }
 .lb-checkbox:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
 .lb-checkbox:disabled { cursor: default; }
@@ -2819,7 +2819,7 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 
 .lb-radio-wrap { display: inline-flex; align-items: flex-start; gap: var(--lb-size-2x); cursor: pointer; }
 .lb-radio-wrap--disabled { opacity: 0.5; cursor: default; }
-.lb-radio { appearance: none; -webkit-appearance: none; width: 1.25rem; height: 1.25rem; flex-shrink: 0; margin-top: 0.1em; border: var(--lb-border-width-action) solid var(--lb-field-border-default); border-radius: 50%; background: var(--lb-field-bg-default); cursor: pointer; transition: border-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); position: relative; }
+.lb-radio { appearance: none; -webkit-appearance: none; width: 1.25rem; height: 1.25rem; flex-shrink: 0; margin: 0.1em 0 0; /* the browser's own side margins go too */ border: var(--lb-border-width-action) solid var(--lb-field-border-default); border-radius: 50%; background: var(--lb-field-bg-default); cursor: pointer; transition: border-color var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); position: relative; }
 .lb-radio:checked { border-color: var(--lb-action-border-primary-default); border-width: 0.375rem; background: var(--lb-field-bg-default); }
 .lb-radio:focus-visible { outline: var(--lb-border-width-medium) solid var(--lb-border-focus); outline-offset: var(--lb-size-0-5x); }
 .lb-radio:disabled { cursor: default; }

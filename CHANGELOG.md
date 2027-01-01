@@ -49,6 +49,10 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 - **No slit under an auto-hiding header** on screens scaled to 125% or
   150%. `--lb-header-visible` and the `height` in `lb-header-autohide`
   now carry the exact height, so they can hold a fraction (56.667px).
+- **Checkbox and radio line up with the edge.** The browser's own margin
+  stayed on the input, so the box sat 4px (radio: 5px) to the right of
+  the text above it, and its label 11px away instead of 8px. Both are
+  gone: the box moves 4 or 5px to the left and its label 7 or 8px.
 
 ## [1.29.0] — 2026-12-31
 

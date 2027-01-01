@@ -2413,3 +2413,6 @@ Not released yet, built on existing tokens. Same format as item 57.
   Default theme: 4, nothing changes. Decide it together with those parts.
   The left and right arrows start 1 under the bubble (7 wide, tip in the
   same place): optional in the library, it only shows on round corners.
+- **Checkbox and radio spacing.** Code now has no space left of the box
+  and 8 (`size/2x`) between box and label. Check that the library has the
+  same. Most likely nothing to change.
