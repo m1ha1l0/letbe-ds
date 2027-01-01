@@ -19,8 +19,9 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 - **Tooltips are no longer cut off** by a card, a side panel or a scroll
   area. The open bubble is drawn above everything on the page, at the
   same place as before, and follows its trigger when that moves. It
-  closes when the trigger is hidden or scrolls out of sight. Browsers
-  without the Popover API keep the old behaviour.
+  closes when the trigger is hidden or scrolls out of sight. In a card or
+  another column it now points at the button, not at the middle of the
+  column. Browsers without the Popover API keep the old behaviour.
 - **Tooltip around a hidden button:** the wrap of a `hidden` trigger no
   longer leaves an empty gap in a row.
 - **Chart tooltips stay inside the chart** (Bar Chart and Line Chart), so

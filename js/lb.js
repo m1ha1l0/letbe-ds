@@ -2023,12 +2023,14 @@ const LB = (() => {
       if (!this._lifted) return;
       if (!t.hasAttribute('popover')) t.setAttribute('popover', 'manual');
       if (!t.matches(':popover-open')) t.showPopover();
-      this._place(this.wrap.getBoundingClientRect());
+      this._place(this._triggerEl.getBoundingClientRect());
     }
 
-    // The bubble's fixed left and top are the middle of the wrap's edge on
-    // the tooltip's side; the CSS moves it out from there. Divided by CSS
-    // zoom, which scales the lengths set on the bubble too.
+    // The bubble's fixed left and top are the middle of the trigger's edge
+    // on the tooltip's side; the CSS moves it out from there. The trigger,
+    // not the wrap: a column (a card's body) stretches the wrap to its full
+    // width. Divided by CSS zoom, which scales the lengths set on the
+    // bubble too.
     _place(a) {
       const t = this.tooltip;
       const zoom = t.currentCSSZoom || 1;
@@ -2047,13 +2049,13 @@ const LB = (() => {
       let raf = 0;
       let timer = 0;
       let still = 0;
-      let last = this.wrap.getBoundingClientRect();
+      let last = this._triggerEl.getBoundingClientRect();
       const step = () => {
         raf = timer = 0;
-        const a = this.wrap.getBoundingClientRect();
-        if (!this.wrap.isConnected || (!a.width && !a.height)) { this._hide(); return; }
+        const a = this._triggerEl.getBoundingClientRect();
+        if (!this._triggerEl.isConnected || (!a.width && !a.height)) { this._hide(); return; }
         if (a.left !== last.left || a.top !== last.top || a.width !== last.width || a.height !== last.height) {
-          const c = clipRectOf(this.wrap);
+          const c = clipRectOf(this._triggerEl);
           if (a.bottom <= c.top || a.top >= c.bottom || a.right <= c.left || a.left >= c.right) { this._hide(); return; }
           last = a;
           still = 0;

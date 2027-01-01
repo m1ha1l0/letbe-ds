@@ -3536,8 +3536,8 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 /* Lifted (LB.Tooltip, in browsers with the Popover API): the open bubble
    sits in the top layer, so a card's overflow: hidden, a scroll area or a
    z-index context can't cut it off. The script sets left and top to the
-   middle of the wrap's edge on the tooltip's side, and the transforms move
-   the bubble out from there by the same gap as above. The resets undo the
+   middle of the trigger's edge on the tooltip's side, and the transforms
+   move the bubble out from there by the same gap as above. The resets undo the
    popover defaults (inset, margin, border, and overflow, which would clip
    the arrow). */
 .lb-tooltip-wrap .lb-tooltip[popover] { position: fixed; inset: auto; margin: 0; border: 0; overflow: visible; }
