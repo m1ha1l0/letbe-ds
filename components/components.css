@@ -637,12 +637,14 @@ svg[stroke-width] { stroke-width: var(--lb-stroke-icon); }
 /* On / off — a toggle icon button carries aria-pressed. "On" takes the
    action-*-selected colours and keeps them on hover and press (the
    press scale is the feedback), like a selected chip. Ghost stays
-   borderless; the outlined variants show the selected border. Comes
+   borderless, so its icon takes the accent: a theme may set the
+   selected ink to the plain ink, and the fill alone is too faint to
+   read. The outlined variants show the selected border. Comes
    after the variant hovers: same specificity, so source order wins. */
 .lb-icon-btn[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]) { background-color: var(--lb-action-bg-selected); border-color: var(--lb-action-border-selected); color: var(--lb-action-fg-selected); }
 .lb-icon-btn--neutral[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]),
 .lb-icon-btn--subtle[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]),
-.lb-icon-btn--ghost[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]) { border-color: transparent; }
+.lb-icon-btn--ghost[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]) { border-color: transparent; color: var(--lb-fg-accent); }
 
 /* ═══════════════════════════════════════════════════════════
    BUTTON GROUP

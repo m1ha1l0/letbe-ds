@@ -56,6 +56,10 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 - **The active menu item keeps its accent background** while the mouse is
   over it, in Navigation and in the app shell's sidebar. It turned to the
   plain hover grey.
+- **A ghost icon button that is on** (`aria-pressed="true"`, such as
+  shuffle or repeat) always shows its icon in the accent colour. In a
+  theme that sets the selected text to the plain text colour, only a very
+  faint fill told on from off.
 
 ## [1.29.0] — 2026-12-31
 
