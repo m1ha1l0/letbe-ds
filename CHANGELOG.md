@@ -93,6 +93,9 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   on purpose: `aria-current` or `aria-pressed` alone changes nothing.
 - **New: `lb-btn--wrap`.** A long label breaks onto more lines and the
   button is never wider than its container. Short labels look the same.
+- **New: `data-lb-wrap` on a code block.** Long lines break instead of
+  scrolling sideways, for prompts and long commands that people read. The
+  first lines keep clear of the floating Copy and Save bar.
 
 ## [1.29.0] — 2026-12-31
 

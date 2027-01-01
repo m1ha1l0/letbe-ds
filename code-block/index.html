@@ -20,7 +20,7 @@
     <h1 class="gallery-section__title" style="font-size: var(--lb-t-heading-l-font-size); line-height: var(--lb-t-heading-l-line-height);">Code Block</h1>
     <p class="gallery-section__desc">Styled code surface for snippets, configs, theme exports. Optional header strip with language label and filename, optional line numbers, opt-in regex highlighter for <code class="lb-code">js</code>, <code class="lb-code">ts</code>, <code class="lb-code">json</code>, <code class="lb-code">css</code>, <code class="lb-code">html</code>, <code class="lb-code">bash</code>. Lightweight — no highlighting library, just spans driven by per-language regex. Inline counterpart <code class="lb-code">.lb-code</code> for prose-level snippets.</p>
     <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>a11y (built in):</strong> Copy / Save / Open / Apply are real <code class="lb-code">&lt;button type="button"&gt;</code>s, each with an <code class="lb-code">aria-label</code> and the system <code class="lb-code">:focus-visible</code> outline, and they are always visible rather than hover-revealed, so keyboard and touch users reach the same affordances as a mouse. Copy confirms in place — the button swaps its own icon and label to <code class="lb-code">Copied</code> for 1.5s, no toast to chase — and the line-number gutter is CSS <code class="lb-code">counter()</code> content marked <code class="lb-code">user-select: none</code>, so numbers never enter the selection or the clipboard (Copy writes the raw source as plain text).</p>
-    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> <code class="lb-code">&lt;pre data-lb-code-block&gt;&lt;code&gt;…&lt;/code&gt;&lt;/pre&gt;</code>. Add <code class="lb-code">data-lb-lang</code>, <code class="lb-code">data-lb-title</code>, <code class="lb-code">data-lb-numbers</code>, <code class="lb-code">data-lb-no-copy</code> as needed.</p>
+    <p class="gallery-section__desc" style="margin-top: calc(-1 * var(--lb-size-4x)); margin-bottom: var(--lb-size-6x);"><strong>Usage:</strong> <code class="lb-code">&lt;pre data-lb-code-block&gt;&lt;code&gt;…&lt;/code&gt;&lt;/pre&gt;</code>. Add <code class="lb-code">data-lb-lang</code>, <code class="lb-code">data-lb-title</code>, <code class="lb-code">data-lb-numbers</code>, <code class="lb-code">data-lb-wrap</code>, <code class="lb-code">data-lb-no-copy</code> as needed.</p>
 
     <hr class="gallery-desc-divider">
 
@@ -121,6 +121,11 @@ npm run build &amp;&amp; npm run dev</code></pre>
 function pipeline(input) {
   return transform(filter(parse(input)));
 }</code></pre>
+
+    <!-- ────────────────── Wrapped lines ────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Wrapped lines — <code class="lb-code">data-lb-wrap</code></h2>
+    <p class="gallery-section__desc">Long lines break instead of scrolling sideways. For text that people read before they copy it: a prompt, a message, a long command. Copy and Save still give the original lines. With <code class="lb-code">data-lb-numbers</code>, the rest of a broken line stays right of its number.</p>
+    <pre data-lb-code-block data-lb-wrap><code>Write a short welcome message for new members. Keep it friendly and under 80 words, mention where to find the guide, and end with one question that invites an answer.</code></pre>
 
     <!-- ────────────────── New actions ────────────────── -->
     <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Action row &mdash; Save / Open / Apply</h2>

@@ -6857,8 +6857,8 @@ img.lb-list__icon--round { object-fit: cover; }
 .lb-code-block__copy:not(.lb-btn) [data-lb-icon] svg { width: 100%; height: 100%; }
 .lb-code-block__copy--copied:not(.lb-btn) { color: var(--lb-fg-success); }
 
-/* The code itself — overflows horizontally for long lines, never
-   wraps (consumers can opt into wrap with white-space: pre-wrap). */
+/* The code itself — overflows horizontally for long lines. --wrap
+   (data-lb-wrap) below breaks them instead. */
 .lb-code-block > code {
   display: block;
   padding: var(--lb-size-3x) var(--lb-size-4x);
@@ -6902,6 +6902,11 @@ img.lb-list__icon--round { object-fit: cover; }
    simpler model and for short snippets it's invisible. */
 .lb-code-block--numbers > code { counter-reset: lb-line; }
 .lb-code-block--numbers .lb-code-block__line { display: block; }
+/* Wrap: opt-in via data-lb-wrap, for prompts, prose and long commands that
+   people read and copy. Without a header strip the action bar floats, so
+   the first lines run beside it and the rest use the full width. */
+.lb-code-block--wrap > code { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lb-code-block--wrap:not(:has(.lb-code-block__header)) .lb-code-block__actions { position: relative; float: right; top: auto; right: auto; margin: var(--lb-size-1x) var(--lb-size-1x) var(--lb-size-0-5x) var(--lb-size-2x); }
 .lb-code-block--numbers .lb-code-block__line::before {
   counter-increment: lb-line;
   content: counter(lb-line);
@@ -6918,6 +6923,10 @@ img.lb-list__icon--round { object-fit: cover; }
   font-variant-numeric: tabular-nums;
   border-right: var(--lb-border-width-thin) solid var(--lb-surface-border-default);
 }
+/* A wrapped line stays right of its number (the gutter is 6x + 2x wide),
+   and the gutter's rule runs along all of it. */
+.lb-code-block--wrap.lb-code-block--numbers .lb-code-block__line { position: relative; padding-left: var(--lb-size-8x); }
+.lb-code-block--wrap.lb-code-block--numbers .lb-code-block__line::before { position: absolute; inset: 0 auto 0 0; }
 
 /* Syntax token classes — set by the JS highlighter. Colors flow from
    the L2 code.* palette so dark mode flips cleanly. Mapping:

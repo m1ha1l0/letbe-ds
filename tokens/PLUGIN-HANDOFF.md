@@ -2437,3 +2437,5 @@ Not released yet, built on existing tokens. Same format as item 57.
   the height hugs it, with the normal height as the minimum (48, 40, 32),
   padding 6 (small: 4) above and below and a corner of half the minimum
   height (24, 20, 16). Optional in the library: a note on Button is enough.
+- **New: code block with wrapped lines (`data-lb-wrap`).** Long lines break.
+  Nothing to change in the library.

@@ -5694,6 +5694,7 @@ const LB = (() => {
       this.lang = el.dataset.lbLang || '';
       this.title = el.dataset.lbTitle || '';
       this.numbers = el.hasAttribute('data-lb-numbers');
+      this.wrap = el.hasAttribute('data-lb-wrap');
       // Action visibility — Copy/Save are opt-out, Open/Apply opt-in.
       // Most code-blocks in docs/marketing pages just need Copy+Save;
       // dev surfaces add Open / Apply via attributes.
@@ -5710,6 +5711,7 @@ const LB = (() => {
     _render() {
       this.el.classList.add('lb-code-block');
       if (this.numbers) this.el.classList.add('lb-code-block--numbers');
+      if (this.wrap) this.el.classList.add('lb-code-block--wrap');
 
       const showHeader = !!(this.lang || this.title);
       let highlighted = this.lang ? _highlight(this._source, this.lang) : _escapeHtml(this._source);
@@ -5768,7 +5770,7 @@ const LB = (() => {
       // The <code> region scrolls horizontally — a scrollable region must
       // be keyboard-reachable to be keyboard-scrollable.
       const codeEl = this.el.querySelector('code');
-      if (codeEl && !codeEl.hasAttribute('tabindex')) {
+      if (codeEl && !this.wrap && !codeEl.hasAttribute('tabindex')) {
         codeEl.setAttribute('tabindex', '0');
         codeEl.setAttribute('aria-label', (this.el.dataset.lbTitle ? this.el.dataset.lbTitle + ' — ' : '') + 'code sample');
       }
