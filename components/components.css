@@ -3158,7 +3158,10 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    SHEET
    ═══════════════════════════════════════════════════════════ */
 
-.lb-sheet-root { position: fixed; inset: 0; z-index: 200; display: flex; }
+/* Layer: an open sheet covers the page and its sticky header (900) and
+   stays under what opens on top of it: the header's phone drawer, menus
+   and the calendar's "+N more" list (1000), dialogs, toasts. */
+.lb-sheet-root { position: fixed; inset: 0; z-index: 950; display: flex; }
 .lb-sheet-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); animation: var(--_lb-overlay-motion, lb-sheet-overlay-in) var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui); }
 @keyframes lb-sheet-overlay-in { from { opacity: 0; } to { opacity: 1; } }
 .lb-sheet { position: fixed; background: var(--lb-surface-bg-overlay); display: flex; flex-direction: column; font-family: var(--lb-t-body-m-font-family); z-index: 201; overflow: hidden; }
@@ -3213,7 +3216,10 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
    (.lb-sheet-root--expanded, set by LB.Sheet) it slides up to
    --lb-sheet-peek-height (default: the full screen) as a modal with its
    scrim; collapsing slides it back to the bar. */
-.lb-sheet-root--peek { pointer-events: none; }
+/* Collapsed, the bar is part of the page: under the header and its menus.
+   Expanded it is on the sheet layer, and keeps it until it is back down. */
+.lb-sheet-root--peek { pointer-events: none; z-index: 200; transition: z-index 0s linear var(--lb-animation-dur-gentle); }
+.lb-sheet-root--peek.lb-sheet-root--expanded { z-index: 950; transition: none; }
 .lb-sheet-root--peek .lb-sheet--peek { pointer-events: auto; }
 .lb-sheet--peek { height: var(--lb-sheet-peek-height, 100%); box-shadow: var(--lb-shadow-modal); animation: none; transform: translateY(calc(100% - var(--lb-sheet-bar-h, var(--lb-size-16x)) - var(--lb-border-width-thin) - env(safe-area-inset-bottom, 0px))); transition: transform var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui), border-radius var(--lb-animation-dur-gentle) var(--lb-animation-ease-ui); }
 .lb-sheet-root--expanded .lb-sheet--peek { transform: none; }
@@ -3234,7 +3240,7 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-sheet-root--peek .lb-sheet__body { visibility: hidden; transition: visibility 0s linear var(--lb-animation-dur-gentle); }
 .lb-sheet-root--peek.lb-sheet-root--expanded .lb-sheet__body { visibility: visible; transition: visibility 0s; }
 @media (prefers-reduced-motion: reduce) {
-  .lb-sheet--peek, .lb-sheet-root--peek .lb-sheet-overlay, .lb-sheet-root--peek .lb-sheet__body, .lb-sheet__bar-icon { transition: none; }
+  .lb-sheet-root--peek, .lb-sheet--peek, .lb-sheet-root--peek .lb-sheet-overlay, .lb-sheet-root--peek .lb-sheet__body, .lb-sheet__bar-icon { transition: none; }
 }
 
 /* ═══════════════════════════════════════════════════════════

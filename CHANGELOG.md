@@ -5,6 +5,16 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 
 ## [Unreleased]
 
+- **Side panels open above a sticky header.** A sticky or floating header
+  covered the title and the close button of an open sheet, from the
+  right, the left or the top, and stayed bright while the page was
+  dimmed. The sheet now covers the header. It still sits under the
+  header's phone menu, menus, dialogs and toasts. A docked sheet
+  (`.lb-sheet--peek`) covers the header only while it is open. If you
+  gave your sheet its own `z-index` for this, you can remove it.
+- **Docs:** the sheet page said that Tab can leave an open sheet. It
+  stays inside, as in a dialog.
+
 ## [1.30.0] — 2027-01-01
 
 Every word the scripts put on a page can now be in your language, buttons
