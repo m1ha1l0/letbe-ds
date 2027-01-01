@@ -280,6 +280,60 @@ const LB = (() => {
     };
   }
 
+  // Keep an open panel in the top layer with its anchor: move() runs on
+  // every frame while the anchor moves (scroll, a sidebar that slides, a
+  // card that lifts on hover) or the panel changes size. Once both are
+  // still, it looks 4 times a second. lost() runs when the anchor is
+  // hidden, removed or scrolled out of sight. Returns the stop function.
+  // Used by Tooltip and Popover.
+  function followAnchor(anchor, panel, move, lost) {
+    let raf = 0;
+    let timer = 0;
+    let still = 0;
+    const read = () => {
+      const a = anchor.getBoundingClientRect();
+      return [a.left, a.top, a.right, a.bottom, panel.offsetWidth, panel.offsetHeight];
+    };
+    let last = read();
+    const step = () => {
+      raf = timer = 0;
+      const now = read();
+      const [left, top, right, bottom] = now;
+      if (!anchor.isConnected || (left === right && top === bottom)) { lost(); return; }
+      if (now.some((v, i) => v !== last[i])) {
+        const c = clipRectOf(anchor);
+        if (bottom <= c.top || top >= c.bottom || right <= c.left || left >= c.right) { lost(); return; }
+        still = 0;
+        move();
+        last = read();
+      } else {
+        still += 1;
+      }
+      if (still < 20) raf = requestAnimationFrame(step);
+      else timer = setTimeout(step, 250);
+    };
+    const wake = () => {
+      still = 0;
+      if (raf) return;
+      clearTimeout(timer);
+      raf = requestAnimationFrame(step);
+    };
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(wake) : null;
+    if (ro) ro.observe(panel);
+    window.addEventListener('scroll', wake, true);
+    window.addEventListener('resize', wake);
+    anchor.addEventListener('click', wake);
+    wake();
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      if (ro) ro.disconnect();
+      window.removeEventListener('scroll', wake, true);
+      window.removeEventListener('resize', wake);
+      anchor.removeEventListener('click', wake);
+    };
+  }
+
   // Take a floated element out of the top layer (no-op where it never
   // went in). The element keeps its popover attribute for the next open.
   function unfloatHide(el) {
@@ -1886,7 +1940,7 @@ const LB = (() => {
 
       this.trigger.addEventListener('click', () => this._toggle());
       this.host.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && this._open) { e.stopPropagation(); this._close(); } // only the top layer closes: a sheet or modal around it stays open
+        if (e.key === 'Escape' && this._open) { e.stopPropagation(); this._close(true); } // only the top layer closes: a sheet or modal around it stays open
       });
 
       this._removeClickOutside = onClickOutside(this.host, () => {
@@ -1899,6 +1953,106 @@ const LB = (() => {
     _openPopover() {
       this._open = true;
       this.popover.style.display = '';
+      if (!this._lift()) this._shift();
+      this.trigger.setAttribute('aria-expanded', 'true');
+      if (this.onOpenChange) this.onOpenChange(true);
+    }
+
+    // Lift the open panel into the top layer where the browser has the
+    // Popover API (as Menu, Select and Tooltip do), so a card's overflow:
+    // hidden, a scroll area or a z-index context can't cut it off. It
+    // keeps its place in the DOM. The page's CSS decides where the panel
+    // goes (the position variants, .lb-popover--tray, a page's own left
+    // or right), so read that first, then hold the panel to its anchor
+    // the same way. Without the API it stays absolute in its host.
+    _lift() {
+      const p = this.popover;
+      if (typeof p.showPopover !== 'function' || !p.isConnected) return false;
+      const h = this.host.getBoundingClientRect();
+      const r = p.getBoundingClientRect();
+      const width = p.offsetWidth;
+      const side = r.top >= h.bottom - 1 ? 'bottom' : r.bottom <= h.top + 1 ? 'top'
+        : r.left >= h.right - 1 ? 'right' : r.right <= h.left + 1 ? 'left' : '';
+      const gap = { bottom: r.top - h.bottom, top: h.top - r.bottom, right: r.left - h.right, left: h.left - r.right }[side] || 0;
+      const start = r.left - h.left;
+      const end = h.right - r.right;
+      // Centred is the default of every variant, and then the trigger is
+      // the anchor: a column (a card's body) stretches the host to its
+      // full width. A panel lined up with an edge keeps to the host.
+      const upright = side === 'top' || side === 'bottom';
+      const centred = upright ? Math.abs(start - end) < 1 && Math.abs(start) >= 1
+        : Math.abs((r.top + r.bottom) - (h.top + h.bottom)) < 2;
+      this._hold = { side, gap, start, end, centred, top: r.top - h.top };
+      p.classList.add('lb-popover--lifted');
+      p.setAttribute('popover', 'manual');
+      p.showPopover();
+      // A width taken from the host (100%, left and right 0) would now
+      // follow the window.
+      if (Math.abs(p.offsetWidth - width) > 1) p.style.setProperty('--_lb-popover-width', `${width}px`);
+      this._place();
+      this._stopFollow = followAnchor(this.trigger, p, () => this._place(), () => this._close(true));
+      return true;
+    }
+
+    // Left and right limits for the panel: the nearest ancestor that clips
+    // (a main column, a wide card) when the panel fits in it, so it does
+    // not cover the sidebar next to it, otherwise the window.
+    _bounds(width) {
+      const gutter = 8;
+      const vw = document.documentElement.clientWidth;
+      for (let n = this.host.parentElement; n && n !== document.body; n = n.parentElement) {
+        if (getComputedStyle(n).overflowX === 'visible') continue;
+        const c = n.getBoundingClientRect();
+        const lo = Math.max(0, c.left) + gutter;
+        const hi = Math.min(vw, c.right) - gutter;
+        if (hi - lo >= width) return [lo, hi];
+        break;
+      }
+      return [gutter, vw - gutter];
+    }
+
+    // Put the lifted panel on its side of the anchor, 8px inside its
+    // limits. Above or below, it flips when only the other side has room,
+    // and a panel too tall for both scrolls inside the larger one.
+    _place() {
+      const p = this.popover;
+      const { side, gap, start, end, centred, top } = this._hold;
+      const a = (side && centred ? this.trigger : this.host).getBoundingClientRect();
+      const zoom = p.currentCSSZoom || 1;
+      const gutter = 8;
+      const vh = document.documentElement.clientHeight;
+      const scrolled = p.scrollTop;
+      p.style.removeProperty('--_lb-popover-max');
+      const { width: w, height: ht } = p.getBoundingClientRect();
+      let x = centred ? a.left + (a.width - w) / 2 : Math.abs(start) <= Math.abs(end) ? a.left + start : a.right - end - w;
+      let y = a.top + top;
+      let room = vh - 2 * gutter;
+      if (side === 'top' || side === 'bottom') {
+        const below = vh - gutter - a.bottom - gap;
+        const above = a.top - gap - gutter;
+        const here = side === 'bottom' ? below : above;
+        const there = side === 'bottom' ? above : below;
+        const down = (ht <= here || there <= here) === (side === 'bottom');
+        room = Math.max(0, down ? below : above);
+        y = down ? a.bottom + gap : a.top - gap - Math.min(ht, room);
+      } else {
+        if (side === 'right') x = a.right + gap;
+        else if (side === 'left') x = a.left - gap - w;
+        if (side && centred) y = a.top + (a.height - ht) / 2;
+        y = Math.max(gutter, Math.min(y, vh - gutter - ht));
+      }
+      if (ht > room) {
+        p.style.setProperty('--_lb-popover-max', `${Math.floor(room / zoom)}px`);
+        p.scrollTop = scrolled;
+      }
+      const [lo, hi] = this._bounds(w);
+      x = Math.max(lo, Math.min(x, hi - w));
+      p.style.setProperty('--_lb-popover-x', `${x / zoom}px`);
+      p.style.setProperty('--_lb-popover-y', `${y / zoom}px`);
+    }
+
+    // Not lifted (no Popover API).
+    _shift() {
       // The CSS position variants center on the trigger; near a screen
       // edge that pushes the panel off-viewport (cut and unreachable on
       // phones). Clamp horizontally with margins so the CSS variant
@@ -1929,21 +2083,39 @@ const LB = (() => {
         this.popover.style.marginLeft = `${shift}px`;
         this.popover.style.marginRight = `${-shift}px`;
       }
-      this.trigger.setAttribute('aria-expanded', 'true');
-      if (this.onOpenChange) this.onOpenChange(true);
     }
 
-    _close() {
+    // refocus: focus inside the panel goes back to the trigger (Esc, or
+    // the trigger scrolled out of sight). An outside click keeps its own.
+    _close(refocus) {
+      const p = this.popover;
+      const hadFocus = refocus && p.contains(document.activeElement);
       this._open = false;
-      this.popover.style.display = 'none';
-      this.popover.style.marginLeft = '';
-      this.popover.style.marginRight = '';
+      this._unlift();
+      p.style.display = 'none';
+      p.style.marginLeft = '';
+      p.style.marginRight = '';
+      if (hadFocus) returnFocus(this.trigger);
       this.trigger.setAttribute('aria-expanded', 'false');
       if (this.onOpenChange) this.onOpenChange(false);
     }
 
+    // The popover attribute goes too: the next open reads the page's own
+    // CSS position first, which the browser's popover styles would change.
+    _unlift() {
+      if (!this._stopFollow) return;
+      this._stopFollow();
+      this._stopFollow = null;
+      const p = this.popover;
+      unfloatHide(p);
+      p.removeAttribute('popover');
+      p.classList.remove('lb-popover--lifted');
+      ['x', 'y', 'max', 'width'].forEach((k) => p.style.removeProperty(`--_lb-popover-${k}`));
+    }
+
     destroy() {
       if (this._removeClickOutside) this._removeClickOutside();
+      if (this._open) this._unlift();
     }
   }
 
@@ -2040,51 +2212,15 @@ const LB = (() => {
       t.style.top = `${y / zoom}px`;
     }
 
-    // While open, a lifted bubble follows its trigger: every frame while
-    // the trigger moves (scroll, a sidebar that slides, a card that lifts
-    // on hover), 4 checks a second once it is still. It closes when the
+    // While open, a lifted bubble follows its trigger and closes when the
     // trigger is hidden, removed or scrolled out of sight.
     _follow() {
       if (this._stopFollow) this._stopFollow();
-      let raf = 0;
-      let timer = 0;
-      let still = 0;
-      let last = this._triggerEl.getBoundingClientRect();
-      const step = () => {
-        raf = timer = 0;
-        const a = this._triggerEl.getBoundingClientRect();
-        if (!this._triggerEl.isConnected || (!a.width && !a.height)) { this._hide(); return; }
-        if (a.left !== last.left || a.top !== last.top || a.width !== last.width || a.height !== last.height) {
-          const c = clipRectOf(this._triggerEl);
-          if (a.bottom <= c.top || a.top >= c.bottom || a.right <= c.left || a.left >= c.right) { this._hide(); return; }
-          last = a;
-          still = 0;
-          this._place(a);
-          this._fit();
-        } else {
-          still += 1;
-        }
-        if (still < 20) raf = requestAnimationFrame(step);
-        else timer = setTimeout(step, 250);
-      };
-      const wake = () => {
-        still = 0;
-        if (raf) return;
-        clearTimeout(timer);
-        raf = requestAnimationFrame(step);
-      };
-      window.addEventListener('scroll', wake, true);
-      window.addEventListener('resize', wake);
-      this._triggerEl.addEventListener('click', wake);
-      this._stopFollow = () => {
-        cancelAnimationFrame(raf);
-        clearTimeout(timer);
-        window.removeEventListener('scroll', wake, true);
-        window.removeEventListener('resize', wake);
-        this._triggerEl.removeEventListener('click', wake);
-        this._stopFollow = null;
-      };
-      wake();
+      const stop = followAnchor(this._triggerEl, this.tooltip, () => {
+        this._place(this._triggerEl.getBoundingClientRect());
+        this._fit();
+      }, () => this._hide());
+      this._stopFollow = () => { stop(); this._stopFollow = null; };
     }
 
     // Keep the bubble inside the window (not lifted: inside the nearest

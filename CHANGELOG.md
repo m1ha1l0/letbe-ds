@@ -22,6 +22,13 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   closes when the trigger is hidden or scrolls out of sight. In a card or
   another column it now points at the button, not at the middle of the
   column. Browsers without the Popover API keep the old behaviour.
+- **Popovers are no longer cut off** by a card or a scroll area either.
+  The open panel goes where your CSS puts it, as before, and is drawn
+  above everything. With no room on its side it opens on the other one
+  (below or above), a panel taller than the room scrolls inside, and it
+  closes when its trigger scrolls out of sight. In a card it now centres
+  on the button, not on the card. Esc gives focus back to the trigger
+  when it was inside the panel.
 - **Tooltip around a hidden button:** the wrap of a `hidden` trigger no
   longer leaves an empty gap in a row.
 - **Tooltips in a Pill theme** stop at the surface radius (8px) instead of

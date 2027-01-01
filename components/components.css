@@ -3391,7 +3391,7 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 
 .lb-popover-host { position: relative; display: inline-flex; }
 .lb-popover-trigger { display: inline-flex; cursor: pointer; }
-.lb-popover { position: absolute; z-index: 100; overflow-wrap: anywhere; /* a long path or URL wraps inside the 320px cap */ width: max-content; /* the content sets the width, not the trigger's host */ min-width: 200px; max-width: min(320px, calc(100vw - var(--lb-size-4x))); /* 320 design-intent cap; never wider than the viewport minus a size-2x gutter per side */ background: var(--lb-surface-bg-overlay); border: var(--lb-border-width-thin) solid var(--lb-surface-border-overlay); border-radius: var(--lb-radius-overlay); box-shadow: var(--lb-shadow-dropdown); font-family: var(--lb-t-body-s-font-family); font-size: var(--lb-t-body-s-font-size); color: var(--lb-fg-default); animation: var(--_lb-overlay-motion, lb-popover-in) var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
+.lb-popover { position: absolute; z-index: 100; padding: 0; overflow: visible; /* both also undo the browser's [popover] defaults while lifted */ overflow-wrap: anywhere; /* a long path or URL wraps inside the 320px cap */ width: max-content; /* the content sets the width, not the trigger's host */ min-width: 200px; max-width: min(320px, calc(100vw - var(--lb-size-4x))); /* 320 design-intent cap; never wider than the viewport minus a size-2x gutter per side */ background: var(--lb-surface-bg-overlay); border: var(--lb-border-width-thin) solid var(--lb-surface-border-overlay); border-radius: var(--lb-radius-overlay); box-shadow: var(--lb-shadow-dropdown); font-family: var(--lb-t-body-s-font-family); font-size: var(--lb-t-body-s-font-size); color: var(--lb-fg-default); animation: var(--_lb-overlay-motion, lb-popover-in) var(--lb-animation-dur-fast) var(--lb-animation-ease-ui); }
 /* Fade-in only — don't animate transform. Position variants (--bottom, --top, etc.)
    set their own translate() for centering; animating transform here would override
    that centering during the 120ms animation, causing the popover to snap on open. */
@@ -3400,6 +3400,20 @@ button.lb-select { display: flex; align-items: center; gap: var(--lb-size-2x); t
 .lb-popover--top    { bottom: calc(100% + 8px); /* design-intent: popover gap from anchor */ left: 50%; transform: translateX(-50%); }
 .lb-popover--right  { left: calc(100% + 8px);   /* design-intent: popover gap from anchor */ top: 50%; transform: translateY(-50%); }
 .lb-popover--left   { right: calc(100% + 8px);  /* design-intent: popover gap from anchor */ top: 50%; transform: translateY(-50%); }
+/* Lifted (LB.Popover, in browsers with the Popover API): the open panel
+   sits in the top layer, so a card's overflow: hidden, a scroll area or a
+   z-index context can't cut it off. lb.js reads where the rules above (or
+   a page's own) put the panel, then holds it there with x and y.
+   !important: a page may place its panel with inline left, right and
+   transform. max and width are only set when the panel needs them. */
+.lb-popover--lifted {
+  position: fixed !important;
+  inset: var(--_lb-popover-y, 0) auto auto var(--_lb-popover-x, 0) !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+.lb-popover--lifted[style*="--_lb-popover-max"] { max-height: var(--_lb-popover-max) !important; overflow-y: auto !important; }
+.lb-popover--lifted[style*="--_lb-popover-width"] { width: var(--_lb-popover-width) !important; }
 .lb-popover__header { padding: var(--lb-size-3x) var(--lb-size-3x) var(--lb-size-2x); font-weight: var(--lb-font-weight-medium); font-size: var(--lb-t-body-m-font-size); border-bottom: var(--lb-border-width-thin) solid var(--lb-surface-border-overlay); }
 /* The body is the popover's content: default ink (muted is for meta). */
 .lb-popover__body { padding: var(--lb-size-3x); color: var(--lb-fg-default); line-height: var(--lb-t-body-s-line-height); }

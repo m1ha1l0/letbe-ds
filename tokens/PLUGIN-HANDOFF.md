@@ -2404,7 +2404,7 @@ Not released yet, built on existing tokens. Same format as item 57.
   in the library. Toasts can sit in 6 places (top or bottom, each left,
   center or right), 16 from the edges, 8 between stacked toasts, and the
   toast component itself looks the same. In a frame, place the toast
-  instances there by hand. Tooltips and chart tooltips look the same and
+  instances there by hand. Tooltips, popovers and chart tooltips look the same and
   only stop being cut off (Pill themes: next entry). `--lb-toast-offset` is a setting on the toast,
   not a design token: do not register it.
 - **Tooltip corner in a Pill theme.** Same case as the 5 tall parts in
