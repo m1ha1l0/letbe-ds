@@ -23,6 +23,15 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 - **Calendar: more room for a finger.** Events in the month view, and the
   "+N more" under them, are 24px apart (were 22 to 23). A week row with
   two events is 2px taller.
+- **Calendar: the "+N more" list stays at its button.** In a page with its
+  own scroll area it hung on the screen while the calendar scrolled away.
+  It now moves with its button and closes when the button is out of
+  sight. It also closes on Esc (a side panel or dialog around the
+  calendar stays open), and when the calendar shows another view or new
+  events. It no longer runs off the window: it opens above the button or
+  moves sideways when needed, and a long day scrolls inside it. From the
+  keyboard, focus goes into the list and back to the button. Clicking an
+  event now closes the list before `lb-calendar-event-click` fires.
 
 ## [1.30.0] — 2027-01-01
 

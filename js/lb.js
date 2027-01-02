@@ -4297,6 +4297,8 @@ const LB = (() => {
 
     // ── Rendering ──
     _render() {
+      // The open "+N more" list belongs to a button that is about to go.
+      this._closeMorePopover();
       this.el.classList.add('lb-calendar', `lb-calendar--${this.view}`, `lb-calendar--${this.intent}`);
       // The month grid drops its W## column only with this class (the
       // CSS has keyed on it since v1.0.0, the JS never set it).
@@ -5078,7 +5080,7 @@ const LB = (() => {
           e.stopPropagation();
           if (this._morePopover && this._moreAnchor === btn) { this._closeMorePopover(); return; }
           const date = new Date(btn.dataset.lbCalMore);
-          this._openMorePopover(btn, date);
+          this._openMorePopover(btn, date, e.detail === 0);
         });
       });
 
@@ -5111,16 +5113,26 @@ const LB = (() => {
     // ── Density-overflow popover ──
     // Used when a Month-view cell has more events than the 3-pill cap.
     // Anchored to the "+N more" button; lists the full set of the day's
-    // events. Click an event row → fire lb-calendar-event-click and
-    // close. Click outside → close.
+    // events. Click an event row → close and fire
+    // lb-calendar-event-click. Click outside or Esc → close.
     // One close path, so the trigger's aria-expanded always matches.
-    _closeMorePopover() {
-      if (this._moreOutside) { document.removeEventListener('mousedown', this._moreOutside, true); this._moreOutside = null; }
-      if (this._morePopover) { this._morePopover.remove(); this._morePopover = null; }
-      if (this._moreAnchor) { this._moreAnchor.setAttribute('aria-expanded', 'false'); this._moreAnchor = null; }
+    // Focus inside the list goes back to the button, except after an
+    // outside click, which keeps its own.
+    _closeMorePopover(refocus) {
+      const pop = this._morePopover;
+      const anchor = this._moreAnchor;
+      if (!pop) return;
+      const hadFocus = refocus && pop.contains(document.activeElement);
+      document.removeEventListener('mousedown', this._moreOutside, true);
+      document.removeEventListener('keydown', this._moreKey, true);
+      this._moreStop();
+      pop.remove();
+      anchor.setAttribute('aria-expanded', 'false');
+      this._morePopover = this._moreAnchor = this._moreOutside = this._moreKey = this._moreStop = null;
+      if (hadFocus) returnFocus(anchor);
     }
 
-    _openMorePopover(anchor, date) {
+    _openMorePopover(anchor, date, byKeyboard) {
       // Close any prior instance
       this._closeMorePopover();
       const dayKey = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
@@ -5161,18 +5173,25 @@ const LB = (() => {
         </div>
       `;
 
-      // Position: anchor to the trigger
-      const rect = anchor.getBoundingClientRect();
-      pop.style.position = 'absolute';
-      pop.style.left = `${window.scrollX + rect.left}px`;
-      pop.style.top  = `${window.scrollY + rect.bottom + 4}px`;
-
       // Outside-click closes. The trigger is not "outside": its own click
       // toggles the popover shut.
       const onOutside = (e) => {
         if (!pop.contains(e.target) && !anchor.contains(e.target)) this._closeMorePopover();
       };
       this._moreOutside = onOutside;
+      // Capture phase, as the colour picker's floater: Esc closes the list
+      // before a sheet or modal around the calendar hears it. The list is
+      // drawn at the end of the page, so Tab past either end goes back to
+      // the button and on from there.
+      this._moreKey = (e) => {
+        if (e.key === 'Escape') { e.stopPropagation(); this._closeMorePopover(true); return; }
+        if (e.key !== 'Tab' || !pop.contains(document.activeElement)) return;
+        const rows = pop.querySelectorAll('.lb-calendar__more-pop-row');
+        if (document.activeElement !== rows[e.shiftKey ? 0 : rows.length - 1]) return;
+        if (e.shiftKey) e.preventDefault();
+        this._closeMorePopover(true);
+      };
+      document.addEventListener('keydown', this._moreKey, true);
       setTimeout(() => { if (this._moreOutside === onOutside) document.addEventListener('mousedown', onOutside, true); }, 0);
 
       // Event row → dispatch + close
@@ -5180,17 +5199,32 @@ const LB = (() => {
         row.addEventListener('click', () => {
           const id = row.dataset.lbCalEventId;
           const ev = this.events.find(x => x.id === id);
+          this._closeMorePopover(true);
           if (ev) this._dispatch('lb-calendar-event-click', { event: ev });
-          this._closeMorePopover();
         });
       });
 
+      // Under the button, or over it when there is more room, inside the
+      // window. It stays at the button whatever scrolls, and closes when
+      // the button is out of sight or gone.
       inheritMotion(pop, anchor);
       document.body.appendChild(pop);
+      if (typeof pop.showPopover === 'function') {
+        pop.setAttribute('popover', 'manual');
+        pop.showPopover();
+      }
+      const place = () => {
+        const scrolled = pop.scrollTop;
+        placeFloating(anchor, pop);
+        pop.scrollTop = scrolled;
+      };
+      place();
+      this._moreStop = followAnchor(anchor, pop, place, () => this._closeMorePopover(true));
       this._morePopover = pop;
       this._moreAnchor = anchor;
       anchor.setAttribute('aria-controls', pop.id);
       anchor.setAttribute('aria-expanded', 'true');
+      if (byKeyboard) pop.querySelector('.lb-calendar__more-pop-row')?.focus({ preventScroll: true });
     }
   }
 

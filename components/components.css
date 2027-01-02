@@ -7537,16 +7537,20 @@ img.lb-list__icon--round { object-fit: cover; }
   line-height: var(--lb-size-3x);
 }
 
-/* Density-overflow popover (Month "+N more"). Floats from <body>;
-   anchored via inline left/top set in JS. Z above page, below modal. */
+/* Density-overflow popover (Month "+N more"). In the top layer, placed by
+   script at its button (the z-index is for browsers without the Popover
+   API). */
+.lb-calendar__more-pop[popover] { inset: auto; color: inherit; }
 .lb-calendar__more-pop {
+  position: fixed;
+  box-sizing: border-box;
   background: var(--lb-surface-bg-overlay);
   border: var(--lb-border-width-thin) solid var(--lb-surface-border-overlay);
   border-radius: var(--lb-radius-overlay);
   box-shadow: var(--lb-shadow-3);
   padding: var(--lb-size-2x);
   min-width: 16rem; /* design-intent: "+N more" popover min width */
-  max-width: 22rem; /* design-intent: "+N more" popover max width */
+  max-width: min(22rem, calc(100vw - var(--lb-size-4x))); /* design-intent: "+N more" popover max width */
   z-index: 1000;
 }
 .lb-calendar__more-pop-head {
