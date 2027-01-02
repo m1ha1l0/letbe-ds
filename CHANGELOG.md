@@ -89,6 +89,11 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   now only fires `click`, so your app can put its text in the message
   box. All other chips work as before. If you cloned the chips or set
   `_lbChipInit` to avoid this, you can remove that.
+- **Calendar: an event can end at midnight.** An event from 23:00 to
+  00:00 moved to the all-day row in the week view and showed on both days
+  in the month and list views. It now sits at its hour, on its own day.
+  Events marked `allDay`, and events that also start at 00:00, are whole
+  days and keep their last day as before.
 
 ## [1.30.0] — 2027-01-01
 

@@ -4339,6 +4339,24 @@ const LB = (() => {
       return d;
     }
 
+    // The last day an event is on. An end at 00:00 closes the day before:
+    // 23:00 to 00:00 is one evening. All-day events, and events that also
+    // start at 00:00, are whole days and keep their last day.
+    _lastDay(ev) {
+      const start = new Date(ev.start);
+      const end = new Date(ev.end || ev.start);
+      const day = this._atDay(end);
+      const wholeDays = ev.allDay || +start === +this._atDay(start);
+      if (!wholeDays && end > start && +end === +day) day.setDate(day.getDate() - 1);
+      return day;
+    }
+
+    // Minutes from 00:00 to the event's end on its last day (1440 = midnight).
+    _endMinutes(ev) {
+      const end = new Date(ev.end || ev.start);
+      return this._atDay(end) > this._lastDay(ev) ? 1440 : end.getHours() * 60 + end.getMinutes();
+    }
+
     // ── Rendering ──
     _render() {
       // The open "+N more" list belongs to a button that is about to go.
@@ -4478,7 +4496,7 @@ const LB = (() => {
       const buckets = {};
       for (const ev of this.events) {
         const start = this._atDay(new Date(ev.start));
-        const end   = ev.end ? this._atDay(new Date(ev.end)) : start;
+        const end   = this._lastDay(ev);
         for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
           const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
           (buckets[key] = buckets[key] || []).push(ev);
@@ -4641,18 +4659,18 @@ const LB = (() => {
       const allDayEvents = this.events.filter(ev => {
         if (ev.allDay) return true;
         const evStart = this._atDay(new Date(ev.start));
-        const evEnd   = this._atDay(new Date(ev.end || ev.start));
+        const evEnd   = this._lastDay(ev);
         return evEnd > evStart;
       });
       const allDayBars = allDayEvents
         .filter(ev => {
           const evStart = this._atDay(new Date(ev.start));
-          const evEnd   = this._atDay(new Date(ev.end || ev.start));
+          const evEnd   = this._lastDay(ev);
           return evEnd >= start && evStart <= days[6];
         })
         .map(ev => {
           const evStart = this._atDay(new Date(ev.start));
-          const evEnd   = this._atDay(new Date(ev.end || ev.start));
+          const evEnd   = this._lastDay(ev);
           const fromIdx = Math.max(0, Math.round((evStart - start) / 86400000));
           const toIdx   = Math.min(6, Math.round((evEnd - start) / 86400000));
           const cat = (ev.category != null) ? `--lb-data-${ev.category}` : '--lb-data-1';
@@ -4711,7 +4729,7 @@ const LB = (() => {
           if (ev.allDay) return false;
           const evStart = new Date(ev.start);
           const evEnd   = new Date(ev.end || ev.start);
-          if (this._atDay(evEnd) > this._atDay(evStart)) return false;
+          if (this._lastDay(ev) > this._atDay(evStart)) return false;
           return this._isSameDay(evStart, d) && evEnd >= dayStart && evStart < dayEnd;
         });
 
@@ -4722,7 +4740,7 @@ const LB = (() => {
           // Zero-duration events (end===start, common from APIs that
           // store only one timestamp) get a default slotDuration block
           // so they're visible. Capped to the visible range.
-          let endMin = Math.min(totalMinutes, (evEnd.getHours() - hourStart) * 60 + evEnd.getMinutes());
+          let endMin = Math.min(totalMinutes, this._endMinutes(ev) - hourStart * 60);
           if (endMin <= startMin) {
             endMin = Math.min(totalMinutes, startMin + this.slotDuration);
           }
@@ -4730,7 +4748,7 @@ const LB = (() => {
           const overlaps = dayEvents.filter(other => {
             if (other === ev) return false;
             const oStart = (new Date(other.start).getHours() - hourStart) * 60 + new Date(other.start).getMinutes();
-            const oEnd   = (new Date(other.end || other.start).getHours() - hourStart) * 60 + new Date(other.end || other.start).getMinutes();
+            const oEnd   = this._endMinutes(other) - hourStart * 60;
             return oStart < endMin && oEnd > startMin;
           });
           const total = overlaps.length + 1;
@@ -4927,7 +4945,7 @@ const LB = (() => {
       const buckets = {};
       for (const ev of this.events) {
         const evStart = this._atDay(new Date(ev.start));
-        const evEnd   = this._atDay(new Date(ev.end || ev.start));
+        const evEnd   = this._lastDay(ev);
         for (let d = new Date(evStart); d <= evEnd; d.setDate(d.getDate() + 1)) {
           const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
           (buckets[key] = buckets[key] || []).push(ev);
@@ -5182,7 +5200,7 @@ const LB = (() => {
       const dayKey = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
       const dayEvents = this.events.filter(ev => {
         const evStart = this._atDay(new Date(ev.start));
-        const evEnd   = this._atDay(new Date(ev.end || ev.start));
+        const evEnd   = this._lastDay(ev);
         for (let d = new Date(evStart); d <= evEnd; d.setDate(d.getDate() + 1)) {
           if (`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}` === dayKey) return true;
         }

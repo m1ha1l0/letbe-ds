@@ -297,7 +297,7 @@ Page: [/calendar/](/calendar/)
 
 Event & booking calendar with three views (Month / Week / List) and two intents (browse / book). Sits in the data-viz family alongside Bar Chart and Stat — different from Datepicker (input control). ISO 8601 week numbers in the left column, today-marked with an underline accent, events on past days and outside the month in muted text on a paler fill (readable at 4.5:1, never faded). Month cells show up to 3 events, then a "+N more" subtle small Link (a button with aria-haspopup and aria-expanded) that opens the day's list in a popover. Cells narrower than 64px show only "+N", and the accessible name stays "+N more". Events colour via the L2 categorical palette (`data.1..8`). All values route through DS tokens; no hardcoded colours.
 
-Usage: `<div data-lb-calendar></div>` — auto-init on page load. Mutate via `el._lbCalendar.setEvents([{ id, start, end, title, category }])`, `setView('week')`, `setDate(d)`, `next()`, `prev()`, `today()`. Listens to `lb-calendar-event-click`, `lb-calendar-date-click`, `lb-calendar-view-change`. Toggle week numbers off with `data-lb-no-week-numbers`.
+Usage: `<div data-lb-calendar></div>` — auto-init on page load. Mutate via `el._lbCalendar.setEvents([{ id, start, end, title, category }])`, `setView('week')`, `setDate(d)`, `next()`, `prev()`, `today()`. Listens to `lb-calendar-event-click`, `lb-calendar-date-click`, `lb-calendar-view-change`. Toggle week numbers off with `data-lb-no-week-numbers`. An event that ends at 00:00 belongs to the day before (23:00 to 00:00 is one evening); `allDay` events and events that also start at 00:00 are whole days and keep their last day.
 
 ### Card
 
