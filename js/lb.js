@@ -10727,6 +10727,73 @@ const LB = (() => {
     else window.addEventListener('load', _warnMissingModules);
   }
 
+  // ─── PRINT ─────────────────────────────────────────────────
+  // The layout on paper is CSS (the PRINT block in components.css). Three
+  // things need a script, for Ctrl+P and a [data-lb-print] button alike:
+  // the page prints in the light theme, a tab set marked
+  // data-lb-print-all prints every tab under its own name, and a card,
+  // lane, calendar or tab taller than a sheet may break. Everything set
+  // here is taken back after printing, unless the page changed it.
+  const _printUndo = [];
+  const PAPER = { width: 720, height: 980 }; // px between the margins, A4 and Letter
+  function _printSet(el, name, value) {
+    const was = el.getAttribute(name);
+    if (was === value) return;
+    el.setAttribute(name, value);
+    _printUndo.push(() => {
+      if (el.getAttribute(name) !== value) return;
+      if (was === null) el.removeAttribute(name);
+      else el.setAttribute(name, was);
+    });
+  }
+  function _printStart() {
+    _printEnd();
+    const root = document.documentElement;
+    if (!root.getAttribute('data-theme')) _printSet(root, 'data-theme', 'light'); // the system may be dark
+    document.querySelectorAll('[data-theme="dark"]').forEach((el) => _printSet(el, 'data-theme', 'light'));
+
+    const closed = [];
+    document.querySelectorAll('[data-lb-print-all]').forEach((set) => {
+      const own = (sel) => Array.from(set.querySelectorAll(sel)).filter((n) => n.parentElement.closest('[data-lb-tabs], .lb-tabs') === set);
+      own('.lb-tab-list').forEach((list) => _printSet(list, 'data-lb-print-hide', ''));
+      own('.lb-tab-panel').forEach((panel) => {
+        const tab = document.getElementById(panel.getAttribute('aria-labelledby'));
+        const name = tab ? Array.from(tab.childNodes, (n) => n.textContent.trim()).filter(Boolean).join(' ') : '';
+        _printSet(panel, 'data-lb-print-title', name);
+        if (panel.hidden) closed.push(panel);
+      });
+    });
+    // A chart draws for the width it has, and in a closed tab it has none.
+    // Open the tabs, draw and close them again before the screen updates.
+    closed.forEach((panel) => { panel.hidden = false; });
+    closed.forEach((panel) => panel.querySelectorAll('.lb-sparkline, .lb-bar-chart, .lb-line-chart').forEach((el) => {
+      const chart = el._lbSparkline || el._lbBarChart || el._lbLineChart;
+      if (chart) chart._renderContents();
+    }));
+    // Lay the page out as wide as the paper for a moment to see which
+    // cards, lanes, calendars and tabs are taller than a sheet.
+    const shells = Array.from(document.querySelectorAll('.lb-shell__content'));
+    const pages = (shells.length ? shells : [document.body]).map((el) => ({ el, css: el.style.cssText, top: el.scrollTop }));
+    pages.forEach(({ el }) => { el.style.cssText += `;box-sizing:content-box!important;flex:none!important;width:${PAPER.width}px!important`; });
+    const clipped = (box) => Array.from(box.querySelectorAll('.lb-board__column-body, .lb-scroll-area, .lb-table-wrap__body'))
+      .reduce((sum, el) => sum + el.scrollHeight - el.clientHeight, 0);
+    const tall = Array.from(document.querySelectorAll('.lb-card, .lb-board__column, .lb-calendar, [data-lb-print-title]'))
+      .filter((box) => box.offsetHeight + clipped(box) > PAPER.height);
+    pages.forEach(({ el, css, top }) => { el.style.cssText = css; el.scrollTop = top; });
+    tall.forEach((box) => _printSet(box, 'data-lb-print-split', ''));
+    closed.forEach((panel) => { panel.hidden = true; });
+  }
+  function _printEnd() {
+    _printUndo.splice(0).reverse().forEach((undo) => undo());
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('beforeprint', _printStart);
+    window.addEventListener('afterprint', _printEnd);
+    document.addEventListener('click', (e) => {
+      if (e.target.closest && e.target.closest('[data-lb-print]')) window.print();
+    });
+  }
+
   // ─── AUTO-INIT ─────────────────────────────────────────────
 
   // root itself when it matches, then everything inside it: a page that

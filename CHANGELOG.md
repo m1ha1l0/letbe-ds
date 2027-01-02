@@ -69,6 +69,20 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
 - **New: `LB.floating`.** The three helpers behind these fixes, for a
   panel of your own: `place`, `follow` and `clipRect`. See
   `js/components/README.md`.
+- **App pages print in full.** An app shell is as tall as the window and
+  scrolls inside, so the printer got one sheet with the visible part. The
+  page now flows over as many sheets as it needs, without the sidebar,
+  the top bar, the panel and open popups. It prints in the light theme
+  even when the app is dark, and switches back afterwards. Areas that
+  scroll on screen print in full. Cards, board lanes, calendars and table
+  rows stay on one sheet when they fit, and a week calendar shrinks to
+  one sheet. Nothing changes on screen.
+- **New: `data-lb-print`** on a button opens the print window.
+  **`data-lb-print-all`** on a tab set prints every tab under its own
+  name. **`data-lb-print-hide`** keeps an element off the paper. If you
+  have your own print styles for the shell, check if you still need them.
+- **Docs:** every page prints in full, and the app shell page has an
+  example app page to print.
 
 ## [1.30.0] — 2027-01-01
 

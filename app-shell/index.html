@@ -285,6 +285,17 @@
       </div>
     </div>
 
+    <!-- ────────────────── Printing ────────────────── -->
+    <h2 class="gallery-section__title" id="printing" style="margin-top: var(--lb-size-10x);">Printing</h2>
+    <p class="gallery-section__desc">An app page prints in full, over as many sheets as it needs, with nothing to set up. The sidebar, the top bar, the panel and open popups stay off the paper, and the page prints in the light theme even when the app is dark. Areas that scroll on screen print in full. Cards, board lanes, calendars and table rows are kept on one sheet when they fit, and a table repeats its head on every sheet. A week calendar shrinks to fit one sheet. <code class="lb-code">lb.js</code> does the switch to the light theme, so a page without it prints as it looks.</p>
+    <ul class="gallery-section__desc">
+      <li><code class="lb-code">data-lb-print</code> on a button opens the print window. The button itself is not printed.</li>
+      <li><code class="lb-code">data-lb-print-all</code> on a tab set prints every tab under its own name. Without it, only the open tab prints.</li>
+      <li><code class="lb-code">data-lb-print-hide</code> on any element keeps it off the paper, for example a filter bar.</li>
+    </ul>
+    <p class="gallery-section__desc">Try it on an app page with cards, charts, tabs and a table:</p>
+    <p data-lb-no-code><a class="lb-btn lb-btn--secondary lb-btn--medium" href="print/">Open the example page</a></p>
+
     <!-- ────────────────── API ────────────────── -->
     <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">API</h2>
     <p class="gallery-section__desc">Add <code class="lb-code">data-lb-shell</code>. Auto-inits. Options: <code class="lb-code">data-lb-shell-collapse="icon|offcanvas|none"</code>, <code class="lb-code">data-lb-shell-resizable</code>, <code class="lb-code">data-lb-shell-key</code> (persistence key); class modifiers <code class="lb-code">--right</code> / <code class="lb-code">--floating</code> / <code class="lb-code">--inset</code> / <code class="lb-code">--peek</code> (hover/focus overlay expand of the icon rail, standard style only) / <code class="lb-code">--mobile-bar</code>; add <code class="lb-code">--collapsed</code> in markup to start on the rail. On the collapsed icon rail every <code class="lb-code">.lb-shell__item</code> shows its <code class="lb-code">.lb-shell__item-label</code> (or <code class="lb-code">aria-label</code>) in a tooltip beside the rail: mouse hover after the tooltip delay, keyboard focus at once, never on the phone drawer or with <code class="lb-code">--peek</code>. Rail hooks: <code class="lb-code">data-lb-shell-expanded-only</code> removes content on the rail (a list, or plain text in the foot such as a version line), <code class="lb-code">data-lb-shell-rail-only</code> shows a group only on the rail. Instance at <code class="lb-code">el._lbShell</code>: <code class="lb-code">toggle()</code> / <code class="lb-code">setCollapsed(bool)</code> / <code class="lb-code">isCollapsed()</code>, <code class="lb-code">openDrawer()</code> / <code class="lb-code">closeDrawer()</code>. Events: <code class="lb-code">lb-shell-collapse</code> <code class="lb-code">{collapsed}</code>, <code class="lb-code">lb-shell-drawer-open/-close</code>. On a real page the shell is the body's only child at <code class="lb-code">100dvh</code>; demos override height inline.</p>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- theme-preamble:v1 -->
+  <script>(function(){try{var t=localStorage.getItem('letbe-ds-dark-mode');if(t==='1')document.documentElement.setAttribute('data-theme','dark');else if(t==='0')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printing an app page — letbe-ds</title>
+  <link rel="stylesheet" href="../../tokens/theme.css">
+  <link rel="stylesheet" href="../../tokens/fonts.css">
+  <link rel="stylesheet" href="../../components/components.css">
+  <style>
+    /* Page furniture only, no print rules: those come with components.css. */
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    .report-section { margin-top: var(--lb-size-8x); }
+    .report-h2, .report-h3, .report-text { margin: 0; color: var(--lb-fg-default); }
+    .report-h2 { margin-bottom: var(--lb-size-4x); font-family: var(--lb-t-heading-s-font-family); font-size: var(--lb-t-heading-s-font-size); font-weight: var(--lb-t-heading-s-font-weight); line-height: var(--lb-t-heading-s-line-height); }
+    .report-h3 { font-family: var(--lb-t-heading-xs-font-family); font-size: var(--lb-t-heading-xs-font-size); font-weight: var(--lb-t-heading-xs-font-weight); line-height: var(--lb-t-heading-xs-line-height); }
+    .report-text { margin: var(--lb-size-2x) 0 var(--lb-size-4x); color: var(--lb-fg-muted); font-family: var(--lb-t-body-s-font-family); font-size: var(--lb-t-body-s-font-size); line-height: var(--lb-t-body-s-line-height); }
+  </style>
+</head>
+<body>
+<div class="lb-shell" data-lb-shell data-lb-shell-collapse="icon" data-lb-shell-key="lb-shell-demo-print">
+  <a class="lb-shell__skip" href="#main">Skip to content</a>
+  <div class="lb-shell__sidebar">
+    <div class="lb-shell__sidebar-head"><a class="lb-shell__brand" href="../"><span class="lb-shell__logo" data-lb-icon="letbe"></span><span class="lb-shell__brand-name">letbe</span></a></div>
+    <nav class="lb-shell__nav" aria-label="Main">
+      <div class="lb-shell__group">
+          <a class="lb-shell__item" href="#"><span class="lb-shell__item-icon" data-lb-icon="home"></span><span class="lb-shell__item-label">Home</span></a>
+          <a class="lb-shell__item" href="#"><span class="lb-shell__item-icon" data-lb-icon="folder"></span><span class="lb-shell__item-label">Projects</span></a>
+          <a class="lb-shell__item lb-shell__item--active" href="#" aria-current="page"><span class="lb-shell__item-icon" data-lb-icon="file"></span><span class="lb-shell__item-label">Reports</span></a>
+          <a class="lb-shell__item" href="#"><span class="lb-shell__item-icon" data-lb-icon="users"></span><span class="lb-shell__item-label">Members</span></a>
+          <a class="lb-shell__item" href="#"><span class="lb-shell__item-icon" data-lb-icon="settings"></span><span class="lb-shell__item-label">Settings</span></a>
+      </div>
+    </nav>
+  </div>
+  <div class="lb-shell__main">
+    <div class="lb-shell__topbar">
+      <button class="lb-icon-btn lb-icon-btn--ghost lb-icon-btn--medium" data-lb-shell-toggle aria-label="Toggle sidebar"><span data-lb-icon="panel-left"></span></button>
+      <a class="lb-link" href="../#printing">Back to App Shell</a>
+      <div class="lb-shell__topbar-actions">
+        <button class="lb-btn lb-btn--primary lb-btn--medium" type="button" data-lb-print><span class="lb-btn__icon" aria-hidden="true" data-lb-icon="printer"></span>Print</button>
+      </div>
+    </div>
+    <main class="lb-shell__content lb-shell__content--narrow" id="main" tabindex="-1">
+      <div class="lb-shell__page-head"><h1 class="lb-shell__page-title">Monthly report</h1></div>
+      <div class="lb-banner lb-banner--info lb-banner--m" data-lb-print-hide><span class="lb-banner__icon" data-lb-icon="info" aria-hidden="true"></span><div class="lb-banner__body">Press Print or Ctrl+P. The sidebar, the top bar and this note stay off the paper, and both tabs print.</div></div>
+
+      <div class="lb-grid report-section" style="--min: 10rem;">
+            <div class="lb-card lb-card--stat"><p class="lb-card__stat-label">Projects</p><p class="lb-card__stat-value">6</p></div>
+            <div class="lb-card lb-card--stat"><p class="lb-card__stat-label">Members</p><p class="lb-card__stat-value">24</p></div>
+            <div class="lb-card lb-card--stat"><p class="lb-card__stat-label">Tasks done</p><p class="lb-card__stat-value">312</p></div>
+            <div class="lb-card lb-card--stat"><p class="lb-card__stat-label">Hours</p><p class="lb-card__stat-value">2,846</p></div>
+      </div>
+
+      <section class="report-section">
+        <h2 class="report-h2">Projects</h2>
+        <div class="lb-grid" style="--min: 18rem;">
+              <article class="lb-card"><div class="lb-card__body">
+                <h3 class="report-h3">Website refresh</h3>
+                <p class="report-text">New navigation and a faster start page. Testing with 12 people starts next week.</p>
+                <div class="lb-progress-wrap"><div class="lb-progress-label-row"><span class="lb-progress-label">Done</span><span class="lb-progress-value">72%</span></div><progress class="lb-progress lb-progress--medium" value="72" max="100" aria-label="Website refresh, done"></progress></div>
+              </div></article>
+              <article class="lb-card"><div class="lb-card__body">
+                <h3 class="report-h3">Mobile app</h3>
+                <p class="report-text">The offline mode is ready. Two screens still wait for their final text.</p>
+                <div class="lb-progress-wrap"><div class="lb-progress-label-row"><span class="lb-progress-label">Done</span><span class="lb-progress-value">54%</span></div><progress class="lb-progress lb-progress--medium" value="54" max="100" aria-label="Mobile app, done"></progress></div>
+              </div></article>
+              <article class="lb-card"><div class="lb-card__body">
+                <h3 class="report-h3">Design system</h3>
+                <p class="report-text">Forms and tables are done. Charts are next, then the documentation.</p>
+                <div class="lb-progress-wrap"><div class="lb-progress-label-row"><span class="lb-progress-label">Done</span><span class="lb-progress-value">88%</span></div><progress class="lb-progress lb-progress--medium" value="88" max="100" aria-label="Design system, done"></progress></div>
+              </div></article>
+              <article class="lb-card"><div class="lb-card__body">
+                <h3 class="report-h3">Help center</h3>
+                <p class="report-text">40 of 60 articles are moved. Search works in all languages.</p>
+                <div class="lb-progress-wrap"><div class="lb-progress-label-row"><span class="lb-progress-label">Done</span><span class="lb-progress-value">66%</span></div><progress class="lb-progress lb-progress--medium" value="66" max="100" aria-label="Help center, done"></progress></div>
+              </div></article>
+              <article class="lb-card"><div class="lb-card__body">
+                <h3 class="report-h3">Onboarding</h3>
+                <p class="report-text">The first version is live for new teams. Feedback is collected until the end of the month.</p>
+                <div class="lb-progress-wrap"><div class="lb-progress-label-row"><span class="lb-progress-label">Done</span><span class="lb-progress-value">35%</span></div><progress class="lb-progress lb-progress--medium" value="35" max="100" aria-label="Onboarding, done"></progress></div>
+              </div></article>
+              <article class="lb-card"><div class="lb-card__body">
+                <h3 class="report-h3">Billing</h3>
+                <p class="report-text">Waiting for the new invoice layout. All other parts are finished.</p>
+                <div class="lb-progress-wrap"><div class="lb-progress-label-row"><span class="lb-progress-label">Done</span><span class="lb-progress-value">91%</span></div><progress class="lb-progress lb-progress--medium" value="91" max="100" aria-label="Billing, done"></progress></div>
+              </div></article>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <h2 class="report-h2">Work done</h2>
+        <div class="lb-tabs" data-lb-tabs data-lb-print-all>
+          <div class="lb-tab-list" role="tablist" aria-label="Work done">
+            <button class="lb-tab" aria-selected="true">Tasks per week</button>
+            <button class="lb-tab">Hours per month</button>
+          </div>
+          <div class="lb-tab-panel"><div data-lb-bar-chart><script type="application/json">{"x":["Week 1","Week 2","Week 3","Week 4"],"series":[{"name":"Done","data":[68,82,74,88]},{"name":"New","data":[54,71,80,62]}]}</script></div></div>
+          <div class="lb-tab-panel" hidden><div data-lb-line-chart><script type="application/json">{"x":["Jan","Feb","Mar","Apr","May","Jun"],"series":[{"name":"Hours","data":[2210,2380,2290,2540,2610,2846]}]}</script></div></div>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <h2 class="report-h2">Members</h2>
+        <div class="lb-table-wrap">
+          <table class="lb-table">
+            <thead><tr><th class="lb-table__cell" scope="col">Name</th><th class="lb-table__cell" scope="col">Role</th><th class="lb-table__cell" scope="col">Status</th><th class="lb-table__cell lb-table__cell--end" scope="col">Tasks</th><th class="lb-table__cell lb-table__cell--end" scope="col">Time</th></tr></thead>
+            <tbody>
+                  <tr><td class="lb-table__cell">Avery Green</td><td class="lb-table__cell">Designer</td><td class="lb-table__cell"><span class="lb-badge lb-badge--success lb-badge--small">On track</span></td><td class="lb-table__cell lb-table__cell--end">4</td><td class="lb-table__cell lb-table__cell--end">81 h</td></tr>
+                  <tr><td class="lb-table__cell">Kai Tanaka</td><td class="lb-table__cell">Engineer</td><td class="lb-table__cell"><span class="lb-badge lb-badge--danger lb-badge--small">Blocked</span></td><td class="lb-table__cell lb-table__cell--end">11</td><td class="lb-table__cell lb-table__cell--end">118 h</td></tr>
+                  <tr><td class="lb-table__cell">Mia Ross</td><td class="lb-table__cell">Product</td><td class="lb-table__cell"><span class="lb-badge lb-badge--success lb-badge--small">On track</span></td><td class="lb-table__cell lb-table__cell--end">18</td><td class="lb-table__cell lb-table__cell--end">155 h</td></tr>
+                  <tr><td class="lb-table__cell">Noor Ibrahim</td><td class="lb-table__cell">Operations</td><td class="lb-table__cell"><span class="lb-badge lb-badge--warning lb-badge--small">At risk</span></td><td class="lb-table__cell lb-table__cell--end">6</td><td class="lb-table__cell lb-table__cell--end">192 h</td></tr>
+                  <tr><td class="lb-table__cell">Luca Rossi</td><td class="lb-table__cell">Designer</td><td class="lb-table__cell"><span class="lb-badge lb-badge--success lb-badge--small">On track</span></td><td class="lb-table__cell lb-table__cell--end">13</td><td class="lb-table__cell lb-table__cell--end">229 h</td></tr>
+                  <tr><td class="lb-table__cell">Priya Shah</td><td class="lb-table__cell">Engineer</td><td class="lb-table__cell"><span class="lb-badge lb-badge--danger lb-badge--small">Blocked</span></td><td class="lb-table__cell lb-table__cell--end">20</td><td class="lb-table__cell lb-table__cell--end">26 h</td></tr>
+                  <tr><td class="lb-table__cell">Sam Lee</td><td class="lb-table__cell">Product</td><td class="lb-table__cell"><span class="lb-badge lb-badge--success lb-badge--small">On track</span></td><td class="lb-table__cell lb-table__cell--end">8</td><td class="lb-table__cell lb-table__cell--end">63 h</td></tr>
+                  <tr><td class="lb-table__cell">Mei Zhao</td><td class="lb-table__cell">Operations</td><td class="lb-table__cell"><span class="lb-badge lb-badge--warning lb-badge--small">At risk</span></td><td class="lb-table__cell lb-table__cell--end">15</td><td class="lb-table__cell lb-table__cell--end">100 h</td></tr>
+                  <tr><td class="lb-table__cell">Omar Khan</td><td class="lb-table__cell">Designer</td><td class="lb-table__cell"><span class="lb-badge lb-badge--success lb-badge--small">On track</span></td><td class="lb-table__cell lb-table__cell--end">22</td><td class="lb-table__cell lb-table__cell--end">137 h</td></tr>
+                  <tr><td class="lb-table__cell">Lin Chen</td><td class="lb-table__cell">Engineer</td><td class="lb-table__cell"><span class="lb-badge lb-badge--danger lb-badge--small">Blocked</span></td><td class="lb-table__cell lb-table__cell--end">10</td><td class="lb-table__cell lb-table__cell--end">174 h</td></tr>
+                  <tr><td class="lb-table__cell">Yusuf Ali</td><td class="lb-table__cell">Product</td><td class="lb-table__cell"><span class="lb-badge lb-badge--success lb-badge--small">On track</span></td><td class="lb-table__cell lb-table__cell--end">17</td><td class="lb-table__cell lb-table__cell--end">211 h</td></tr>
+                  <tr><td class="lb-table__cell">Ines Duarte</td><td class="lb-table__cell">Operations</td><td class="lb-table__cell"><span class="lb-badge lb-badge--warning lb-badge--small">At risk</span></td><td class="lb-table__cell lb-table__cell--end">5</td><td class="lb-table__cell lb-table__cell--end">248 h</td></tr>
+                  <tr><td class="lb-table__cell">Tom Novak</td><td class="lb-table__cell">Designer</td><td class="lb-table__cell"><span class="lb-badge lb-badge--success lb-badge--small">On track</span></td><td class="lb-table__cell lb-table__cell--end">12</td><td class="lb-table__cell lb-table__cell--end">45 h</td></tr>
+                  <tr><td class="lb-table__cell">Aya Sato</td><td class="lb-table__cell">Engineer</td><td class="lb-table__cell"><span class="lb-badge lb-badge--danger lb-badge--small">Blocked</span></td><td class="lb-table__cell lb-table__cell--end">19</td><td class="lb-table__cell lb-table__cell--end">82 h</td></tr>
+                  <tr><td class="lb-table__cell">Amir Said</td><td class="lb-table__cell">Product</td><td class="lb-table__cell"><span class="lb-badge lb-badge--success lb-badge--small">On track</span></td><td class="lb-table__cell lb-table__cell--end">7</td><td class="lb-table__cell lb-table__cell--end">119 h</td></tr>
+                  <tr><td class="lb-table__cell">Lea Fischer</td><td class="lb-table__cell">Operations</td><td class="lb-table__cell"><span class="lb-badge lb-badge--warning lb-badge--small">At risk</span></td><td class="lb-table__cell lb-table__cell--end">14</td><td class="lb-table__cell lb-table__cell--end">156 h</td></tr>
+                  <tr><td class="lb-table__cell">Jonas Lind</td><td class="lb-table__cell">Designer</td><td class="lb-table__cell"><span class="lb-badge lb-badge--success lb-badge--small">On track</span></td><td class="lb-table__cell lb-table__cell--end">21</td><td class="lb-table__cell lb-table__cell--end">193 h</td></tr>
+                  <tr><td class="lb-table__cell">Clara Weiss</td><td class="lb-table__cell">Engineer</td><td class="lb-table__cell"><span class="lb-badge lb-badge--danger lb-badge--small">Blocked</span></td><td class="lb-table__cell lb-table__cell--end">9</td><td class="lb-table__cell lb-table__cell--end">230 h</td></tr>
+                  <tr><td class="lb-table__cell">Rui Costa</td><td class="lb-table__cell">Product</td><td class="lb-table__cell"><span class="lb-badge lb-badge--success lb-badge--small">On track</span></td><td class="lb-table__cell lb-table__cell--end">16</td><td class="lb-table__cell lb-table__cell--end">27 h</td></tr>
+                  <tr><td class="lb-table__cell">Eva Horak</td><td class="lb-table__cell">Operations</td><td class="lb-table__cell"><span class="lb-badge lb-badge--warning lb-badge--small">At risk</span></td><td class="lb-table__cell lb-table__cell--end">4</td><td class="lb-table__cell lb-table__cell--end">64 h</td></tr>
+                  <tr><td class="lb-table__cell">Ben Adler</td><td class="lb-table__cell">Designer</td><td class="lb-table__cell"><span class="lb-badge lb-badge--success lb-badge--small">On track</span></td><td class="lb-table__cell lb-table__cell--end">11</td><td class="lb-table__cell lb-table__cell--end">101 h</td></tr>
+                  <tr><td class="lb-table__cell">Nina Berg</td><td class="lb-table__cell">Engineer</td><td class="lb-table__cell"><span class="lb-badge lb-badge--danger lb-badge--small">Blocked</span></td><td class="lb-table__cell lb-table__cell--end">18</td><td class="lb-table__cell lb-table__cell--end">138 h</td></tr>
+                  <tr><td class="lb-table__cell">Paul Martin</td><td class="lb-table__cell">Product</td><td class="lb-table__cell"><span class="lb-badge lb-badge--success lb-badge--small">On track</span></td><td class="lb-table__cell lb-table__cell--end">6</td><td class="lb-table__cell lb-table__cell--end">175 h</td></tr>
+                  <tr><td class="lb-table__cell">Sara Holm</td><td class="lb-table__cell">Operations</td><td class="lb-table__cell"><span class="lb-badge lb-badge--warning lb-badge--small">At risk</span></td><td class="lb-table__cell lb-table__cell--end">13</td><td class="lb-table__cell lb-table__cell--end">212 h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="../../js/lb.js"></script>
+<script src="../../js/components/lb-shell.js"></script>
+</body>
+</html>

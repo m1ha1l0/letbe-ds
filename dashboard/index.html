@@ -29,6 +29,7 @@
     /* Page-flow variant: the Store-overview composition scrolls with the
        page instead of clamping to the viewport like the app-frame demo. */
     .dashboard-shell--page { height: auto; min-height: 0; overflow: visible; }
+    @media print { .dashboard-shell { height: auto; min-height: 0; overflow: visible; } }
     .dashboard-section + .dashboard-section { margin-top: var(--lb-size-6x); }
     .dashboard-h2 {
       font-family: var(--lb-t-heading-s-font-family);

@@ -719,3 +719,13 @@ body.gallery-ready { visibility: visible; }
       .radius-sample { forced-color-adjust: none; }
       .shadow-sample { outline: var(--lb-border-width-thin) solid CanvasText; }
     }
+
+    /* ─── Print ─────────────────────────────────────────── */
+    /* The page scrolls inside .gallery-main, so paper only got the
+       visible part. Same idea as the PRINT block in components.css. */
+    @media print {
+      html, body, .gallery-main { display: block; height: auto; overflow: visible; }
+      .gallery-header, .gallery-sidebar, .gallery-overlay { display: none !important; }
+      .gallery-main { margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; --lb-bg-default: Canvas; --lb-surface-bg-default: Canvas; }
+      .gallery-main > .gallery-section { max-width: none; }
+    }

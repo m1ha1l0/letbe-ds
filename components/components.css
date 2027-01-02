@@ -11272,6 +11272,178 @@ button[aria-expanded="true"] [data-lb-icon="chevron-down"] { transform: rotate(1
 .lb-board__card-stat [data-lb-icon] { width: var(--lb-size-3-5x); height: var(--lb-size-3-5x); }
 
 /* ═══════════════════════════════════════════════════════════
+   PRINT
+   On screen an app page is as tall as the window and scrolls inside, so
+   a printer only got the visible part. On paper the page flows over as
+   many sheets as it needs, without the frame around it (sidebar, top
+   bar, panels) and without open popups.
+   lb.js adds what CSS can't: the light theme while printing, and
+     data-lb-print        on a button: opens the print window
+     data-lb-print-all    on a tab set: prints every tab, not the open one
+   Pure CSS: data-lb-print-hide on anything that must stay off the paper.
+   ═══════════════════════════════════════════════════════════ */
+@media print {
+  /* The app page and everything around it: no window height, no clipping.
+     !important, because apps set these on html, body and their own root. */
+  :has(.lb-shell),
+  .lb-shell,
+  .lb-shell__main,
+  .lb-shell__content {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: none !important;
+  }
+  .lb-shell,
+  .lb-shell .lb-shell__main {
+    display: block !important;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  /* Fills that mean something (progress, badges, legends) do print; the
+     page surface is the paper's white, so cards don't cost ink. */
+  .lb-shell__content {
+    padding: 0 !important;
+    color-scheme: light;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    --lb-bg-default: Canvas;
+    --lb-surface-bg-default: Canvas;
+  }
+
+  /* Not on paper: the frame, open popups, and the print button itself */
+  .lb-shell__skip,
+  .lb-shell__sidebar,
+  .lb-shell__topbar,
+  .lb-shell__panel,
+  .lb-shell__bottombar,
+  .lb-shell__scrim,
+  .lb-shell__rail-tip,
+  .lb-header__scrim,
+  .lb-header__drawer,
+  .lb-modal-backdrop,
+  .lb-sheet-root,
+  .lb-cmdk-backdrop,
+  .lb-toast-region,
+  .lb-tooltip,
+  .lb-popover,
+  .lb-menu,
+  .lb-dropdown-list,
+  .lb-datepicker-popover,
+  .lb-color-picker__popover--floating,
+  .lb-calendar__more-pop,
+  .lb-calendar__week-now,
+  .lb-composer-popover-surface,
+  .lb-composer-slash,
+  .lb-dock,
+  .lb-thread__jump-pill,
+  [data-lb-print],
+  [data-lb-print-hide] { display: none !important; }
+
+  /* Areas that scroll on screen print in full (!important: the height is
+     often set on the element itself) */
+  .lb-scroll-area,
+  .lb-table-wrap,
+  .lb-table-wrap__body,
+  .lb-list,
+  .lb-list--filterable .lb-list__items,
+  .lb-calendar__week,
+  .lb-calendar__week-scroll,
+  .lb-board,
+  .lb-board__column,
+  .lb-board__column-body,
+  .lb-resizable,
+  .lb-resizable__panel,
+  .lb-inspector__body,
+  .lb-thread,
+  .lb-artifact__panel,
+  .lb-chat-workspace__timeline-frame,
+  .lb-media__playlist--scroll {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  /* A sideways area wraps, or the browser shrinks the whole page to fit it */
+  .lb-board { flex-wrap: wrap; }
+  .lb-scroll-area--horizontal { white-space: normal; }
+  .lb-scroll-area--horizontal > * { flex-wrap: wrap !important; }
+  .lb-calendar__week-header,
+  .lb-calendar__week-allday-row,
+  .lb-table--pin-first td:first-child,
+  .lb-table--pin-first thead th:first-child,
+  .lb-table--sticky thead .lb-table__cell { position: static; }
+  .lb-code-block > code { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+
+  /* Kept on one sheet */
+  .lb-card,
+  .lb-board__column,
+  .lb-calendar,
+  .lb-tab-panel[data-lb-print-title],
+  .lb-table tr,
+  .lb-list__item,
+  .lb-bar-list__row,
+  .lb-description-list > div,
+  .lb-icon-list__item,
+  .lb-stat,
+  .lb-banner,
+  .lb-field,
+  .lb-bar-chart,
+  .lb-line-chart,
+  .lb-donut,
+  .lb-donut-legend,
+  .lb-shell__content :is(img, figure, h1, h2, h3, h4, h5, h6) { break-inside: avoid; }
+  /* Charts keep the shape they have on screen, without room under them */
+  .lb-bar-chart > svg { height: auto; max-height: var(--bar-chart-height); }
+  .lb-line-chart > svg { height: auto; max-height: var(--line-chart-height); }
+  /* A week fits on one sheet: the hours shrink to the paper's height.
+     Firefox puts events at the wrong hour when the grid breaks. */
+  .lb-calendar__week-grid { --lb-cal-slot-height: min(2.5rem, (100vh - 3 * var(--lb-size-24x)) / var(--lb-cal-slots)); }
+  .lb-calendar__week-event { padding-block: 0; flex-flow: row wrap; column-gap: var(--lb-size-1x); row-gap: 0; }
+  /* A card, lane, calendar or tab taller than a sheet may break (marked
+     by lb.js), or it would leave the sheet before it empty. Firefox cuts
+     through table rows in a box that clips. */
+  [data-lb-print-split] { break-inside: auto !important; overflow: visible !important; }
+  /* A title stays with what follows it */
+  .lb-shell__page-head,
+  .lb-card__header,
+  .lb-board__column-header,
+  .lb-calendar__header,
+  .lb-tab-list,
+  .lb-shell__content :is(h1, h2, h3, h4, h5, h6) { break-after: avoid; }
+
+  /* Firefox ignores break-after: avoid. There a heading takes room below
+     itself that the next part lies over, so it moves on with that part. */
+  @supports (-moz-appearance: none) {
+    .lb-shell__content :is(h1, h2, h3, h4, h5, h6)::after {
+      content: '';
+      display: block;
+      height: calc(2 * var(--lb-size-24x));
+      margin-bottom: calc(-2 * var(--lb-size-24x));
+    }
+  }
+
+  /* data-lb-print-all: lb.js puts each tab's name on its panel */
+  .lb-tab-panel[data-lb-print-title][hidden] { display: block; }
+  .lb-tab-panel[data-lb-print-title]::before {
+    content: attr(data-lb-print-title);
+    display: block;
+    margin-bottom: var(--lb-size-3x);
+    break-after: avoid;
+    font-family: var(--lb-t-heading-s-font-family);
+    font-size: var(--lb-t-heading-s-font-size);
+    font-weight: var(--lb-t-heading-s-font-weight);
+    line-height: var(--lb-t-heading-s-line-height);
+  }
+
+  /* The switch to the light theme is instant, not caught half way */
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════
    HIGH CONTRAST (forced colours, e.g. Windows contrast themes)
    The browser replaces every colour with the person's own set and drops
    backgrounds and shadows, so parts that are only a background vanish
