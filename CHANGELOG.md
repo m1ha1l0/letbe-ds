@@ -56,14 +56,16 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   side panel or dialog around the list, Esc closes only the menu, Tab
   goes on from the button, and when the list gets new data the menu stays
   at its row.
-- **Composer popover: stays at its button and inside the window.** With an
-  element as the `anchor` it follows the page, opens on the side with
-  room, and grows away from the button as lines are typed. It used to
-  cover the button, or run off the bottom of the window. When the button
-  is out of sight the popover waits at the edge with its text. A rect is
-  still not followed, use `reposition()`. Also: quotes in `placeholder`
-  showed as `&quot;`, Esc in the command list closed the whole popover,
-  and it was wider than a 320px phone.
+- **Composer popover: stays at its button or selection and inside the
+  window.** It follows its `anchor` as the page or an area scrolls: an
+  element, or a rect, which moves with the element it lies on. It opens
+  on the side with room and grows away from the button as lines are
+  typed. It used to hang on the screen, cover the button, or run off the
+  bottom of the window. When the anchor scrolls out of sight an empty
+  popover closes, and one with text waits at the edge. `reposition()` is
+  only needed when a canvas or an editor pans by itself. Also: quotes in
+  `placeholder` showed as `&quot;`, Esc in the command list closed the
+  whole popover, and it was wider than a 320px phone.
 - **New: `LB.floating`.** The three helpers behind these fixes, for a
   panel of your own: `place`, `follow` and `clipRect`. See
   `js/components/README.md`.

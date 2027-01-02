@@ -32,7 +32,7 @@
 
     <!-- ────────────────── Live demo ────────────────── -->
     <h2 class="gallery-section__title">Live demo</h2>
-    <p class="gallery-section__desc">Drag the in/out handles to select a region. On drag-end, a compact composer popover appears anchored to the selection mid-point, with the selection range as a context chip. Type a prompt and submit — the demo logs the submission. The popover closes on Esc, outside click, or after submit.</p>
+    <p class="gallery-section__desc">Drag the in/out handles to select a region. On drag-end, a compact composer popover appears anchored to the selection mid-point, with the selection range as a context chip. It stays at the selection while the page scrolls. Type a prompt and submit — the demo logs the submission. The popover closes on Esc, outside click, after submit, or, while it is empty, when the selection scrolls out of sight.</p>
 
     <div class="lb-stack" style="max-width: 48rem; gap: var(--lb-size-4x);">
       <div data-lb-timeline data-lb-duration="180" data-lb-in="30" data-lb-out="60" data-lb-playhead="45" id="demo-timeline"></div>
@@ -45,7 +45,7 @@
 
     <!-- ────────────────── From a button ────────────────── -->
     <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">From a button</h2>
-    <p class="gallery-section__desc">With an element as the anchor, the popover stays at it while the page scrolls. It opens on the side with room and grows away from the button as lines are typed. When the button scrolls out of sight the popover waits at the edge, so a half-written message is not lost. A rect (a selection, a point) is not followed: call <code class="lb-code">reposition(rect)</code> when it moves.</p>
+    <p class="gallery-section__desc">With an element as the anchor, the popover stays at it while the page scrolls. It opens on the side with room and grows away from the button as lines are typed. When the button scrolls out of sight an empty popover closes, and one with text waits at the edge, so a half-written message is not lost. A rect (a selection, a point) moves the same way, with the element it lies on. Call <code class="lb-code">reposition(rect)</code> only when a canvas or an editor pans by itself.</p>
     <div class="gallery-row">
       <button type="button" class="lb-btn lb-btn--secondary lb-btn--medium" id="demo-ask">Ask about this section</button>
     </div>

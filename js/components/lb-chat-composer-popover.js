@@ -29,10 +29,10 @@
  *   Returns { el, composer, close() }.
  *
  * Per the pluggable-engine rule, this module does NOT:
- *   - follow a rect: an Element anchor is followed as the page scrolls, a
- *     rect (a text selection, a region) stays where it was. Call
- *     handle.reposition(rect) when it moves. Either way the popover opens
- *     on the side with room and stays inside the window.
+ *   - know what moves inside your own engine: the popover follows an
+ *     Element anchor, and a rect (a text selection, a region) moves with
+ *     the element it lies on as the page or an area scrolls. When a canvas
+ *     or an editor pans by itself, call handle.reposition(rect).
  *   - own dismissal semantics — outside-click + Esc + Tab-out are
  *     baked in; anything else is consumer territory.
  *
@@ -85,6 +85,42 @@
 
   // v between lo and hi; lo wins when there is no room for both.
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
+
+  // A rect as an anchor of its own, so it moves as an element would: held
+  // to what it lies on, the smallest element around all of it, or the
+  // scroll area it is in (a selection across two messages).
+  function anchorOn(rect, surface) {
+    const de = document.documentElement;
+    const x = clamp((rect.left + rect.right) / 2, 0, de.clientWidth - 1);
+    const y = clamp((rect.top + rect.bottom) / 2, 0, de.clientHeight - 1);
+    let host = document.elementsFromPoint(x, y).find((el) => !surface.contains(el));
+    if (!host) return null;
+    const holds = (b) => b.left <= rect.left + 1 && b.right >= rect.right - 1 && b.top <= rect.top + 1 && b.bottom >= rect.bottom - 1;
+    const scrolls = (el) => /auto|scroll/.test(getComputedStyle(el).overflow);
+    while (host.parentElement && !scrolls(host) && !holds(host.getBoundingClientRect())) host = host.parentElement;
+    // The page's own scroll already moves <html>; an inner area stays put
+    // while its content moves.
+    const scrollX = () => (host === de ? 0 : host.scrollLeft);
+    const scrollY = () => (host === de ? 0 : host.scrollTop);
+    const from = host.getBoundingClientRect();
+    const dx = rect.left - from.left + scrollX();
+    const dy = rect.top - from.top + scrollY();
+    const width = Math.max(1, rect.right - rect.left);
+    const height = Math.max(1, rect.bottom - rect.top);
+    return {
+      parentElement: host,
+      get isConnected() { return host.isConnected; },
+      getBoundingClientRect() {
+        const now = host.getBoundingClientRect();
+        if (!now.width && !now.height) return now; // hidden
+        const left = now.left + dx - scrollX();
+        const top = now.top + dy - scrollY();
+        return { left, top, width, height, right: left + width, bottom: top + height };
+      },
+      addEventListener: (...args) => host.addEventListener(...args),
+      removeEventListener: (...args) => host.removeEventListener(...args),
+    };
+  }
 
   // The canonical composer markup, compacted: chips row + input row +
   // footer (tools + model). Footer only present when tools/models are
@@ -176,20 +212,38 @@
     // on the other side when only that one has room. It keeps the side it
     // is on for as long as it fits, so it doesn't jump while someone types.
     const placement = opts.placement === 'top' ? 'top' : 'bottom';
-    let anchor, rect, area, side, stopFollow;
+    let anchor, rect, area, side, seen, stopFollow;
 
-    // An element that scrolled out of sight counts as sitting at the edge
-    // it went past: the popover waits there and keeps the text typed so
-    // far. One that is hidden or gone keeps its last place.
+    // An anchor that scrolled out of sight counts as sitting at the edge
+    // it went past: a popover with text in it waits there. One that is
+    // hidden or gone keeps its last place.
     function readAnchor() {
-      if (!(anchor instanceof Element)) return;
+      if (!anchor) return;
       const r = anchor.getBoundingClientRect();
-      if (!r.width && !r.height) return;
+      seen = r.width || r.height ? 'here' : 'gone';
+      if (seen === 'gone') return;
       const c = area = LB.floating.clipRect(anchor);
       rect = {
         left: clamp(r.left, c.left, c.right), right: clamp(r.right, c.left, c.right),
         top: clamp(r.top, c.top, c.bottom), bottom: clamp(r.bottom, c.top, c.bottom),
       };
+      if (r.bottom <= c.top || r.top >= c.bottom || r.right <= c.left || r.left >= c.right) seen = 'away';
+    }
+
+    // No text and nothing attached: nothing to lose.
+    function isEmpty() {
+      if (!composer) return false;
+      const own = opts.contextChip ? opts.contextChip.id || 'ctx' : null;
+      return !composer.getValue().trim() && composer.getChips().every((c) => c.id === own);
+    }
+
+    // The anchor scrolled out of sight: an empty popover closes, as a menu
+    // does. Not when the window got smaller under it (a phone's keyboard
+    // opening): place() has run on that resize, so it was 'away' before.
+    function lost() {
+      const before = seen;
+      place();
+      if (before === 'here' && seen === 'away' && isEmpty()) handle.close();
     }
 
     function place() {
@@ -221,12 +275,12 @@
 
     function hold(newAnchor, newRect) {
       if (stopFollow) stopFollow();
-      anchor = newAnchor;
+      anchor = newAnchor instanceof Element ? newAnchor : anchorOn(newRect, surface);
       rect = newRect;
       area = null;
       side = placement;
       place();
-      stopFollow = anchor instanceof Element ? LB.floating.follow(anchor, surface, place, place) : null;
+      stopFollow = anchor ? LB.floating.follow(anchor, surface, place, lost) : null;
     }
 
     hold(opts.anchor, anchorRect);
