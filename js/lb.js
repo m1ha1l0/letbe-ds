@@ -387,8 +387,10 @@ const LB = (() => {
   // every frame while the anchor moves (scroll, a sidebar that slides, a
   // card that lifts on hover) or the panel changes size. Once both are
   // still, it looks 4 times a second. lost() runs when the anchor is
-  // hidden, removed or scrolled out of sight. Returns the stop function.
-  // Used by Tooltip and Popover.
+  // hidden, removed or scrolled out of sight; a panel that stays open
+  // then is picked up again on the next scroll or resize. Returns the
+  // stop function. Used by Tooltip, Popover, the Calendar's "+N more"
+  // list and the chat popups.
   function followAnchor(anchor, panel, move, lost) {
     let raf = 0;
     let timer = 0;
@@ -404,6 +406,7 @@ const LB = (() => {
       const [left, top, right, bottom] = now;
       if (!anchor.isConnected || (left === right && top === bottom)) { lost(); return; }
       if (now.some((v, i) => v !== last[i])) {
+        last = now; // also when lost: an anchor that comes back to its old place has moved
         const c = clipRectOf(anchor);
         if (bottom <= c.top || top >= c.bottom || right <= c.left || left >= c.right) { lost(); return; }
         still = 0;
@@ -442,6 +445,10 @@ const LB = (() => {
   function unfloatHide(el) {
     if (typeof el.hidePopover === 'function' && el.matches(':popover-open')) el.hidePopover();
   }
+
+  // The same helpers for the component files (the chat popups), as
+  // LB.floating (read-only).
+  const FLOATING = Object.freeze({ place: placeFloating, follow: followAnchor, clipRect: clipRectOf });
 
   // ─── INTERACTION VALUES ────────────────────────────────────
   // How input is read: when a press becomes a drag, a swipe or a long
@@ -2243,6 +2250,7 @@ const LB = (() => {
       this.delay = Number.isFinite(delayAttr) ? delayAttr : (options.delay ?? INTERACTION.tooltipDelay);
       this._showTimer = null;
       this._stopFollow = null;
+      this._asked = null; // the side in the page's markup, while the bubble is open
       this._init();
     }
 
@@ -2300,12 +2308,43 @@ const LB = (() => {
     // placement class, it stays absolute in its wrap.
     _lift() {
       const t = this.tooltip;
-      this._side = ['top', 'bottom', 'left', 'right'].find((side) => t.classList.contains(`lb-tooltip--${side}`));
+      if (!this._asked) {
+        this._asked = this._side = ['top', 'bottom', 'left', 'right'].find((side) => t.classList.contains(`lb-tooltip--${side}`));
+      }
       this._lifted = typeof t.showPopover === 'function' && !!this._side && t.isConnected;
       if (!this._lifted) return;
       if (!t.hasAttribute('popover')) t.setAttribute('popover', 'manual');
       if (!t.matches(':popover-open')) t.showPopover();
-      this._place(this._triggerEl.getBoundingClientRect());
+    }
+
+    // Open on the side the page asked for, or where there is room: the
+    // opposite side first, then the other two (a side tooltip on a phone
+    // goes below or above). With no room anywhere, where the least is cut
+    // off. The side is a class, so the CSS turns the arrow with it.
+    _turn(a, c) {
+      const t = this.tooltip;
+      const { width, height } = t.getBoundingClientRect();
+      const need = 8 + 6 * (t.currentCSSZoom || 1); // the gutter below, plus the CSS gap to the trigger (--lb-size-1-5x)
+      const room = {
+        top: a.top - c.top - height - need,
+        bottom: c.bottom - a.bottom - height - need,
+        left: a.left - c.left - width - need,
+        right: c.right - a.right - width - need,
+      };
+      const order = {
+        top: ['top', 'bottom', 'right', 'left'],
+        bottom: ['bottom', 'top', 'right', 'left'],
+        left: ['left', 'right', 'bottom', 'top'],
+        right: ['right', 'left', 'bottom', 'top'],
+      }[this._asked];
+      this._setSide(order.find((side) => room[side] >= 0)
+        || order.reduce((best, side) => (room[side] > room[best] ? side : best)));
+    }
+
+    _setSide(side) {
+      if (side === this._side) return;
+      this.tooltip.classList.replace(`lb-tooltip--${this._side}`, `lb-tooltip--${side}`);
+      this._side = side;
     }
 
     // The bubble's fixed left and top are the middle of the trigger's edge
@@ -2326,27 +2365,29 @@ const LB = (() => {
     // trigger is hidden, removed or scrolled out of sight.
     _follow() {
       if (this._stopFollow) this._stopFollow();
-      const stop = followAnchor(this._triggerEl, this.tooltip, () => {
-        this._place(this._triggerEl.getBoundingClientRect());
-        this._fit();
-      }, () => this._hide());
+      const stop = followAnchor(this._triggerEl, this.tooltip, () => this._fit(), () => this._hide());
       this._stopFollow = () => { stop(); this._stopFollow = null; };
     }
 
     // Keep the bubble inside the window (not lifted: inside the nearest
-    // clipping edge too, a side panel or a scroll area): slide it along
-    // its cross axis via --lb-tooltip-shift; the CSS moves the arrow back
-    // so it stays on the trigger. Measured while closed (laid out, only
-    // hidden) with transitions off, so opening still only slides in from
-    // the trigger.
+    // clipping edge too, a side panel or a scroll area): pick the side with
+    // room, then slide it along its cross axis via --lb-tooltip-shift; the
+    // CSS moves the arrow back so it stays on the trigger. Measured while
+    // closed (laid out, only hidden) with transitions off, so opening still
+    // only slides in from the trigger.
     _fit() {
       const t = this.tooltip;
       const de = document.documentElement;
-      const vertical = t.classList.contains('lb-tooltip--left') || t.classList.contains('lb-tooltip--right');
+      const c = this._lifted ? { left: 0, top: 0, right: de.clientWidth, bottom: de.clientHeight } : clipRectOf(t);
       t.style.transition = 'none';
       t.style.setProperty('--lb-tooltip-shift', '0px');
+      if (this._side) {
+        const a = this._triggerEl.getBoundingClientRect();
+        this._turn(a, c);
+        if (this._lifted) this._place(a);
+      }
+      const vertical = this._side === 'left' || this._side === 'right';
       const r = t.getBoundingClientRect();
-      const c = this._lifted ? { left: 0, top: 0, right: de.clientWidth, bottom: de.clientHeight } : clipRectOf(t);
       const gutter = 8;
       const lo = vertical ? r.top : r.left;
       const hi = vertical ? r.bottom : r.right;
@@ -2377,6 +2418,9 @@ const LB = (() => {
         if (this._stopFollow) this._stopFollow();
         unfloatHide(t);
         t.hidden = true;
+        // The markup gets its own side back for the next time.
+        if (this._asked) this._setSide(this._asked);
+        this._asked = null;
       }, ms);
     }
 
@@ -11056,6 +11100,7 @@ const LB = (() => {
     playExit,
     motion,
     inheritMotion,
+    floating: FLOATING,
     observe,
   };
 })();

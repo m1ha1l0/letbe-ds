@@ -9213,11 +9213,14 @@ img.lb-list__icon--round { object-fit: cover; }
    shadow). Footer hidden when no tools/models are configured. */
 .lb-composer-popover-surface {
   /* Override the .lb-popover defaults: composer needs more horizontal
-     room than the generic popover allows. */
-  min-width: 22rem;
-  max-width: 32rem;
+     room than the generic popover allows. Never wider than the viewport
+     minus a size-2x gutter per side. */
+  min-width: min(22rem, calc(100vw - var(--lb-size-4x)));
+  max-width: min(32rem, calc(100vw - var(--lb-size-4x)));
   padding: var(--lb-size-2x);
 }
+/* In the top layer: drop the browser's popover box, JS places it. */
+.lb-composer-popover-surface[popover] { inset: auto; margin: 0; }
 .lb-composer-popover-surface .lb-composer--popover {
   /* Strip the card chrome — surface already has it. */
   background: transparent;

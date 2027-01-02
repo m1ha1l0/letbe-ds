@@ -25,7 +25,7 @@ Each module is one file: one class per file at present.
 | `lb-chat.js` | `LB.Bubble`, `LB.Thread`, `LB.Composer`, `LB.ToolCall`, `LB.ConvList` | `[data-lb-bubble]`, `[data-lb-thread]`, `[data-lb-composer]`, `[data-lb-tool-call]`, `[data-lb-conv-list]` | AI Chat primitives: message bubble, thread (with role=log live region), composer workbench, tool-call card, conversation sidebar with listbox semantics + kebab menu. |
 | `lb-chat-workspace.js` | `LB.ChatWorkspace`, `LB.ContextBudgetBar` | `[data-lb-chat-workspace]`, `[data-lb-context-budget-bar]` | Opt-in dashboard shell + Layout A "Conversational". Settings dock (density / width / line-height), mode selector, layout switcher, mobile drawer, layout registry. Sidebar/main divider uses `LB.Resizable`. |
 | `lb-chat-artifact.js` | `LB.Artifact` | `[data-lb-artifact]` | Right-rail Artifacts panel for code / preview output. Tabs (Preview/Code) via `LB.Tabs`, artifact + version selectors via `LB.Select`, Code panel via `lb-code-block`. Augments `LB.ChatWorkspace.prototype` with `openArtifact / closeArtifact / getArtifact`. |
-| `lb-chat-composer-popover.js` | `LB.openComposerPopover` *(factory)* | *none — summoned imperatively* | Compact `LB.Composer` inside an `.lb-popover` surface, anchored to a rect. The integration point for music/voice editor surfaces — see the Timeline workspace layout. |
+| `lb-chat-composer-popover.js` | `LB.openComposerPopover` *(factory)* | *none — summoned imperatively* | Compact `LB.Composer` inside an `.lb-popover` surface, anchored to an element (followed as it scrolls) or a rect. The integration point for music/voice editor surfaces — see the Timeline workspace layout. |
 | `lb-chat-workspace-dev.js` | *registers layout `'dev'` on `LB.ChatWorkspace`* | *none* | Layout B — the code-assistant shape. Sidebar collapsed, Ask/Edit/Agent/Plan modes, Artifact rail open. |
 | `lb-chat-workspace-timeline.js` | *registers layout `'timeline'` on `LB.ChatWorkspace`* | *none* | Layout C — the generation/timeline shape. Timeline takes the main canvas; composer is summoned via `LB.openComposerPopover` anchored to `lb-timeline-selection`. |
 
@@ -144,6 +144,13 @@ Currently public utilities the modules in this folder use:
   the JSDoc at the top of `lb.js`)
 - `LB.icon(name, targetEl)`, `LB.initIcons(root)`, `LB.iconPreload(names)`
 - `LB.Slider` (constructor; needed by `LB.Timeline` for inner zoom slider)
+- `LB.floating`, for a panel that sits at a button, in the top layer:
+  `place(anchor, panel, { align, gap, margin, cap })` puts a fixed panel
+  under the anchor, or over it when there is more room, inside the
+  window; `follow(anchor, panel, move, lost)` keeps it there as anything
+  scrolls and calls `lost` once the anchor is out of sight (returns the
+  stop function); `clipRect(el)` is the part of the window where `el`
+  can show. Used by the chat popups.
 - `LB.register(name, Class, selector?)` itself
 
 ### 4. Page integration

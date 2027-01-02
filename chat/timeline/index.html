@@ -23,7 +23,7 @@
     <p class="gallery-section__desc">Two pieces ship in this slice:</p>
     <ul class="gallery-section__desc">
       <li><strong><code class="lb-code">LB.Timeline</code></strong> gains a <code class="lb-code">lb-timeline-selection</code> event — fires on drag-end with the selection's viewport-relative rect plus <code class="lb-code">inSec / outSec / duration</code>.</li>
-      <li><strong><code class="lb-code">LB.openComposerPopover(opts)</code></strong> — new factory in <code class="lb-code">js/components/lb-chat-composer-popover.js</code>. Builds a compact <code class="lb-code">LB.Composer</code> inside an <code class="lb-code">.lb-popover</code> surface, anchored to a rect, with optional context chip + tools + models + prefill. Returns <code class="lb-code">{el, composer, close(), reposition(anchor)}</code>.</li>
+      <li><strong><code class="lb-code">LB.openComposerPopover(opts)</code></strong> — new factory in <code class="lb-code">js/components/lb-chat-composer-popover.js</code>. Builds a compact <code class="lb-code">LB.Composer</code> inside an <code class="lb-code">.lb-popover</code> surface, anchored to an element or a rect, with optional context chip + tools + models + prefill. Returns <code class="lb-code">{el, composer, close(), reposition(anchor)}</code>.</li>
     </ul>
 
     <p class="gallery-section__desc">Per the pluggable-engine rule, this module ships only the chrome + state machine. The consumer wires submissions to their own backend — stem generation, voice conversion, whatever the product does.</p>
@@ -43,13 +43,20 @@
       </div>
     </div>
 
+    <!-- ────────────────── From a button ────────────────── -->
+    <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">From a button</h2>
+    <p class="gallery-section__desc">With an element as the anchor, the popover stays at it while the page scrolls. It opens on the side with room and grows away from the button as lines are typed. When the button scrolls out of sight the popover waits at the edge, so a half-written message is not lost. A rect (a selection, a point) is not followed: call <code class="lb-code">reposition(rect)</code> when it moves.</p>
+    <div class="gallery-row">
+      <button type="button" class="lb-btn lb-btn--secondary lb-btn--medium" id="demo-ask">Ask about this section</button>
+    </div>
+
     <!-- ────────────────── API ────────────────── -->
     <h2 class="gallery-section__title" style="margin-top: var(--lb-size-10x);">Composer popover API</h2>
-    <p class="gallery-section__desc">A single factory. No auto-init &mdash; the popover is summoned imperatively in response to a selection event:</p>
+    <p class="gallery-section__desc">A single factory. No auto-init &mdash; the popover is summoned imperatively, from a click or a selection event:</p>
 
     <pre data-lb-code-block data-lb-lang="js"><code>const handle = LB.openComposerPopover({
   anchor:        rect,                          // Element | DOMRect | {x,y,width,height}
-  placement:     'bottom',                      // or 'top'
+  placement:     'bottom',                      // or 'top'; the other side when only that one has room
   prefill:       '',
   placeholder:   'Ask about this selection…',
   contextChip:   { label: '0:30 → 1:00', kind: 'context' },
@@ -196,6 +203,15 @@ function fmt(sec) {
       // to do here unless consumer wants to load real audio).
     }
     init();
+
+    document.getElementById('demo-ask').addEventListener('click', function (e) {
+      LB.openComposerPopover({
+        anchor: e.currentTarget,
+        contextChip: { id: 'section', label: 'From a button', kind: 'context' },
+        placeholder: 'Ask about this section…',
+        ariaLabel: 'Ask about this section',
+      });
+    });
   })();
 </script>
 </body>

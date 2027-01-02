@@ -44,6 +44,29 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   the media player had this before. Nothing changes when the setting is
   off, and there is nothing to switch on. It was tested with the
   browsers' own simulation of the mode, not on a Windows computer.
+- **Tooltips open where there is room.** A tooltip with no room on its
+  side ran off the window. It now opens on the opposite side, and a left
+  or right one goes below or above when neither side fits, as on a phone.
+  The arrow turns with it, and the class in your markup stays as you
+  wrote it. In a browser without the Popover API, a tooltip inside a
+  scroll area also looks at the edges of that area.
+- **Conversation list: the row menu stays at its button.** It hung on the
+  screen while the list scrolled. It now moves with its button and closes
+  when the button is out of sight, or on a second click. It shows above a
+  side panel or dialog around the list, Esc closes only the menu, Tab
+  goes on from the button, and when the list gets new data the menu stays
+  at its row.
+- **Composer popover: stays at its button and inside the window.** With an
+  element as the `anchor` it follows the page, opens on the side with
+  room, and grows away from the button as lines are typed. It used to
+  cover the button, or run off the bottom of the window. When the button
+  is out of sight the popover waits at the edge with its text. A rect is
+  still not followed, use `reposition()`. Also: quotes in `placeholder`
+  showed as `&quot;`, Esc in the command list closed the whole popover,
+  and it was wider than a 320px phone.
+- **New: `LB.floating`.** The three helpers behind these fixes, for a
+  panel of your own: `place`, `follow` and `clipRect`. See
+  `js/components/README.md`.
 
 ## [1.30.0] — 2027-01-01
 

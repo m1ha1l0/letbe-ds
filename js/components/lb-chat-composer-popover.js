@@ -29,9 +29,10 @@
  *   Returns { el, composer, close() }.
  *
  * Per the pluggable-engine rule, this module does NOT:
- *   - position itself with flip / shift / virtual-element math beyond
- *     basic viewport clamping — consumers wanting collision avoidance
- *     should pass an already-clamped anchor rect.
+ *   - follow a rect: an Element anchor is followed as the page scrolls, a
+ *     rect (a text selection, a region) stays where it was. Call
+ *     handle.reposition(rect) when it moves. Either way the popover opens
+ *     on the side with room and stays inside the window.
  *   - own dismissal semantics — outside-click + Esc + Tab-out are
  *     baked in; anything else is consumer territory.
  *
@@ -82,15 +83,8 @@
     };
   }
 
-  function clampToViewport(top, left, width, gap) {
-    const margin = 8;
-    const maxLeft = window.innerWidth  - width - margin;
-    const maxTop  = window.innerHeight - margin;
-    return {
-      top:  Math.max(margin, Math.min(top,  maxTop)),
-      left: Math.max(margin, Math.min(left, maxLeft)),
-    };
-  }
+  // v between lo and hi; lo wins when there is no room for both.
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
 
   // The canonical composer markup, compacted: chips row + input row +
   // footer (tools + model). Footer only present when tools/models are
@@ -121,7 +115,7 @@
   }
 
   function escapeAttr(s) {
-    return String(s == null ? '' : s).replace(/"/g, '&quot;').replace(/&/g, '&amp;');
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   }
 
   function openComposerPopover(opts) {
@@ -135,9 +129,8 @@
       return null;
     }
 
-    // Surface: a .lb-popover the consumer mounts on the body. Plain
-    // position:fixed so it stays anchored to viewport coords (the same
-    // approach as the ConvList kebab).
+    // Surface: a .lb-popover mounted on the body, fixed, in the top layer
+    // where the browser has it (the same approach as the ConvList kebab).
     const surface = document.createElement('div');
     surface.className = 'lb-popover lb-composer-popover-surface';
     surface.setAttribute('role', 'dialog');
@@ -149,6 +142,10 @@
     surface.innerHTML = buildComposerMarkup(opts);
     if (window.LB && window.LB.inheritMotion) window.LB.inheritMotion(surface, opts.anchor instanceof Element ? opts.anchor : null);
     document.body.appendChild(surface);
+    if (typeof surface.showPopover === 'function') {
+      surface.setAttribute('popover', 'manual');
+      surface.showPopover();
+    }
 
     // Wire LB.Composer onto the freshly-injected node, plus icon swap.
     const composerEl = surface.querySelector('[data-lb-composer]');
@@ -174,25 +171,72 @@
       }
     }
 
-    // Position the popover after layout — measure surface, clamp to
-    // viewport. Placement 'bottom' (default) docks the top edge below
-    // the anchor; 'top' docks the bottom edge above.
+    // ── Placement ──
+    // Centred under the anchor ('bottom', the default) or over it ('top'),
+    // on the other side when only that one has room. It keeps the side it
+    // is on for as long as it fits, so it doesn't jump while someone types.
     const placement = opts.placement === 'top' ? 'top' : 'bottom';
-    requestAnimationFrame(() => {
-      const sRect = surface.getBoundingClientRect();
+    let anchor, rect, area, side, stopFollow;
+
+    // An element that scrolled out of sight counts as sitting at the edge
+    // it went past: the popover waits there and keeps the text typed so
+    // far. One that is hidden or gone keeps its last place.
+    function readAnchor() {
+      if (!(anchor instanceof Element)) return;
+      const r = anchor.getBoundingClientRect();
+      if (!r.width && !r.height) return;
+      const c = area = LB.floating.clipRect(anchor);
+      rect = {
+        left: clamp(r.left, c.left, c.right), right: clamp(r.right, c.left, c.right),
+        top: clamp(r.top, c.top, c.bottom), bottom: clamp(r.bottom, c.top, c.bottom),
+      };
+    }
+
+    function place() {
+      readAnchor();
       const gap = 8;
-      // Center horizontally on the anchor's mid-point.
-      const centerX = anchorRect.left + (anchorRect.width / 2);
-      let left = centerX - (sRect.width / 2);
-      let top  = placement === 'bottom'
-        ? anchorRect.bottom + gap
-        : anchorRect.top - sRect.height - gap;
-      const clamped = clampToViewport(top, left, sRect.width, gap);
-      surface.style.top  = clamped.top  + 'px';
-      surface.style.left = clamped.left + 'px';
-      // Focus the textarea so the user can immediately type.
-      if (composer) composer.focus();
-    });
+      const margin = 8;
+      const vw = document.documentElement.clientWidth;
+      const vh = document.documentElement.clientHeight;
+      const scrolled = surface.scrollTop;
+      surface.style.maxHeight = surface.style.overflowY = '';
+      if (surface.offsetHeight > vh - 2 * margin) {
+        surface.style.maxHeight = (vh - 2 * margin) + 'px';
+        surface.style.overflowY = 'auto';
+        surface.scrollTop = scrolled;
+      }
+      const w = surface.offsetWidth;
+      const h = surface.offsetHeight;
+      const room = { top: rect.top - gap - margin, bottom: vh - margin - gap - rect.bottom };
+      const other = side === 'top' ? 'bottom' : 'top';
+      if (h > room[side] && room[other] > room[side]) side = other;
+      const top = side === 'top' ? rect.top - gap - h : rect.bottom + gap;
+      const left = (rect.left + rect.right) / 2 - w / 2;
+      // Inside the anchor's own column when it fits there, so it doesn't
+      // cover the sidebar next to it (as LB.Popover).
+      const [lo, hi] = area && area.right - area.left - 2 * margin >= w ? [area.left, area.right] : [0, vw];
+      surface.style.top  = clamp(top, margin, vh - margin - h) + 'px';
+      surface.style.left = clamp(left, lo + margin, hi - margin - w) + 'px';
+    }
+
+    function hold(newAnchor, newRect) {
+      if (stopFollow) stopFollow();
+      anchor = newAnchor;
+      rect = newRect;
+      area = null;
+      side = placement;
+      place();
+      stopFollow = anchor instanceof Element ? LB.floating.follow(anchor, surface, place, place) : null;
+    }
+
+    hold(opts.anchor, anchorRect);
+    // Before the next paint, so it grows away from the anchor as lines are
+    // typed and never over it.
+    const grown = typeof ResizeObserver === 'function' ? new ResizeObserver(place) : null;
+    if (grown) grown.observe(surface);
+    window.addEventListener('resize', place);
+    // Focus the textarea so the user can immediately type.
+    requestAnimationFrame(() => { if (composer && surface.isConnected) composer.focus(); });
 
     // ── Dismissal: outside-click, Esc, Tab-out ──
     const onSubmit = (e) => {
@@ -220,7 +264,8 @@
       if (!surface.contains(e.target)) handle.close();
     };
     const keyHandler = (e) => {
-      if (e.key === 'Escape') {
+      // defaultPrevented: Esc closed the command list inside the composer.
+      if (e.key === 'Escape' && !e.defaultPrevented) {
         e.preventDefault();
         handle.close();
       }
@@ -229,6 +274,7 @@
     // Defer attaching the outside handler so the event that opened us
     // (typically a pointerup or click on the anchor) doesn't trip it.
     setTimeout(() => {
+      if (!surface.isConnected) return;
       document.addEventListener('pointerdown', outsideHandler, true);
       document.addEventListener('keydown', keyHandler);
     }, 0);
@@ -238,6 +284,9 @@
       composer,
       close() {
         if (!surface.isConnected) return;
+        if (stopFollow) stopFollow();
+        if (grown) grown.disconnect();
+        window.removeEventListener('resize', place);
         document.removeEventListener('pointerdown', outsideHandler, true);
         document.removeEventListener('keydown', keyHandler);
         composerEl.removeEventListener('lb-composer-submit', onSubmit);
@@ -246,16 +295,8 @@
         if (typeof opts.onClose === 'function') opts.onClose();
       },
       reposition(newAnchor) {
-        const rect = rectFromAnchor(newAnchor);
-        if (!rect) return;
-        const sRect = surface.getBoundingClientRect();
-        const centerX = rect.left + (rect.width / 2);
-        const top = placement === 'bottom'
-          ? rect.bottom + 8
-          : rect.top - sRect.height - 8;
-        const clamped = clampToViewport(top, centerX - sRect.width / 2, sRect.width, 8);
-        surface.style.top  = clamped.top  + 'px';
-        surface.style.left = clamped.left + 'px';
+        const newRect = rectFromAnchor(newAnchor);
+        if (newRect) hold(newAnchor, newRect);
       },
     };
 

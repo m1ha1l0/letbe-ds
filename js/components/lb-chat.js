@@ -1876,6 +1876,13 @@
       this._itemsEl.innerHTML = html;
       // Wire icon swap for any kebabs we just rendered.
       if (window.LB && window.LB.initIcons) window.LB.initIcons(this._itemsEl);
+      // An open row menu carries on at the row's new button, and closes
+      // with a row that is gone.
+      if (this._kebabMenuEl) {
+        const row = Array.from(this._itemsEl.querySelectorAll('[data-conv-id]')).find((li) => li.dataset.convId === this._kebabMenuConvId);
+        if (row) this._holdKebabMenu(row.querySelector('[data-lb-conv-kebab]'));
+        else this._closeKebabMenu();
+      }
     }
 
     _sectionHtml(label, convs) {
@@ -1907,13 +1914,15 @@
     }
 
     // ── Kebab menu ──
-    // Lightweight popover (not the full LB.Menu) so this module stays
-    // self-contained: a small div appended to body, absolute-positioned
-    // to the kebab. Closed by outside-click. Action selection emits
-    // lb-conv-action which the consumer handles.
+    // Lightweight popover (not the full LB.Menu): one list appended to
+    // body, held to the row's kebab. Closed by outside-click, Esc, the
+    // kebab itself, or the kebab scrolling out of sight. Action selection
+    // emits lb-conv-action which the consumer handles.
 
     _openKebabMenu(kebab) {
-      this._closeKebabMenu();
+      const again = this._kebabMenuEl && this._kebabTriggerEl === kebab;
+      this._closeKebabMenu(again);
+      if (again) return;
       const li = kebab.closest('[data-conv-id]');
       if (!li) return;
       const id = li.dataset.convId;
@@ -1939,29 +1948,18 @@
         + '<li class="lb-list__item" role="menuitem" tabindex="-1" data-action="move">' + Lh('move') + '</li>'
         + '<li class="lb-list__item lb-list__item--danger" role="menuitem" tabindex="-1" data-action="delete">' + Lh('delete') + '</li>';
       if (window.LB && window.LB.inheritMotion) window.LB.inheritMotion(menu, kebab);
-      document.body.appendChild(menu);
-
-      // Position: align top-right of menu to bottom-right of kebab.
-      // Clamp to viewport so we never render off-screen on narrow
-      // sidebars or when the sidebar drawer pushes the kebab close to
-      // the right edge.
-      const r = kebab.getBoundingClientRect();
       menu.style.position = 'fixed';
-      menu.style.top = (r.bottom + 4) + 'px';
-      menu.style.right = Math.max(4, window.innerWidth - r.right) + 'px';
-      // After paint, if the menu would overflow the top of the viewport
-      // we flip it above the kebab instead.
-      const menuRect = menu.getBoundingClientRect();
-      if (menuRect.bottom > window.innerHeight - 4) {
-        menu.style.top = Math.max(4, r.top - menuRect.height - 4) + 'px';
+      document.body.appendChild(menu);
+      // The top layer, where the browser has it, as LB.Menu: over a sheet
+      // or a drawer the list sits in.
+      if (typeof menu.showPopover === 'function') {
+        menu.setAttribute('popover', 'manual');
+        menu.showPopover();
       }
-
-      // Expose state to AT.
-      kebab.setAttribute('aria-expanded', 'true');
 
       this._kebabMenuEl = menu;
       this._kebabMenuConvId = id;
-      this._kebabTriggerEl = kebab;
+      this._holdKebabMenu(kebab);
 
       // ── Activation (click + Enter/Space via keydown) ──
       const activate = (action) => {
@@ -1988,11 +1986,11 @@
         items.forEach((it, j) => { it.tabIndex = j === idx ? 0 : -1; });
         items[idx].focus();
       };
-      this._kebabKey = (e) => {
+      const onKey = (e) => {
         if (e.key === 'Escape') {
           e.preventDefault();
-          this._closeKebabMenu();
-          kebab.focus();
+          e.stopPropagation(); // only the top layer closes: a drawer around the list stays open
+          this._closeKebabMenu(true);
           return;
         }
         const cur = items.indexOf(document.activeElement);
@@ -2006,23 +2004,27 @@
             activate(items[cur].dataset.action);
           }
         } else if (e.key === 'Tab') {
-          // Tabbing out closes the menu without consuming the event
-          // so focus moves naturally to the next focusable element.
-          this._closeKebabMenu();
+          // Tabbing out closes the menu without consuming the event:
+          // focus goes back to the kebab, and on from there.
+          this._closeKebabMenu(true);
         }
       };
 
       // ── Outside click closes ──
-      this._kebabOutside = (e) => {
-        if (!menu.contains(e.target) && !kebab.contains(e.target)) {
+      const onOutside = (e) => {
+        if (!menu.contains(e.target) && !this._kebabTriggerEl.contains(e.target)) {
           this._closeKebabMenu();
         }
       };
+      this._kebabKey = onKey;
+      this._kebabOutside = onOutside;
       // Defer attaching listeners by one tick so the click that opened
-      // us doesn't immediately fire outside-click.
+      // us doesn't immediately fire outside-click. Keys in the capture
+      // phase, so Esc stops here.
       setTimeout(() => {
-        document.addEventListener('click', this._kebabOutside);
-        document.addEventListener('keydown', this._kebabKey);
+        if (this._kebabOutside !== onOutside) return;
+        document.addEventListener('click', onOutside);
+        document.addEventListener('keydown', onKey, true);
       }, 0);
 
       // Move focus into the menu so screen readers announce it and
@@ -2033,16 +2035,34 @@
       }
     }
 
-    _closeKebabMenu() {
-      if (this._kebabMenuEl) this._kebabMenuEl.remove();
-      this._kebabMenuEl = null;
-      this._kebabMenuConvId = null;
-      if (this._kebabTriggerEl) {
-        this._kebabTriggerEl.setAttribute('aria-expanded', 'false');
-        this._kebabTriggerEl = null;
-      }
-      if (this._kebabOutside) document.removeEventListener('click', this._kebabOutside);
-      if (this._kebabKey) document.removeEventListener('keydown', this._kebabKey);
+    // Under the kebab, right edges in line, or over it when there is more
+    // room, inside the window. It stays there whatever scrolls, and closes
+    // when the kebab is out of sight.
+    _holdKebabMenu(kebab) {
+      if (this._kebabStop) this._kebabStop();
+      const menu = this._kebabMenuEl;
+      const place = () => LB.floating.place(kebab, menu, { align: 'end' });
+      place();
+      this._kebabStop = LB.floating.follow(kebab, menu, place, () => this._closeKebabMenu(true));
+      this._kebabTriggerEl = kebab;
+      kebab.setAttribute('aria-expanded', 'true');
+    }
+
+    // refocus: focus inside the menu goes back to the kebab, without
+    // scrolling the list to it.
+    _closeKebabMenu(refocus) {
+      const menu = this._kebabMenuEl;
+      if (!menu) return;
+      const kebab = this._kebabTriggerEl;
+      const hadFocus = refocus && menu.contains(document.activeElement);
+      this._kebabStop();
+      document.removeEventListener('click', this._kebabOutside);
+      document.removeEventListener('keydown', this._kebabKey, true);
+      menu.remove();
+      kebab.setAttribute('aria-expanded', 'false');
+      this._kebabMenuEl = this._kebabMenuConvId = this._kebabTriggerEl = null;
+      this._kebabStop = this._kebabOutside = this._kebabKey = null;
+      if (hadFocus) kebab.focus({ preventScroll: true });
     }
   }
 
