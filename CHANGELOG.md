@@ -83,6 +83,12 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   have your own print styles for the shell, check if you still need them.
 - **Docs:** every page prints in full, and the app shell page has an
   example app page to print.
+- **Suggestion chips are plain buttons.** A chip in
+  `.lb-dock__suggestions` turned into a switch: a click gave it a check
+  and a selected look, and screen readers announced it as on or off. It
+  now only fires `click`, so your app can put its text in the message
+  box. All other chips work as before. If you cloned the chips or set
+  `_lbChipInit` to avoid this, you can remove that.
 
 ## [1.30.0] — 2027-01-01
 

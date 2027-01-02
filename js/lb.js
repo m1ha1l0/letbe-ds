@@ -8346,6 +8346,10 @@ const LB = (() => {
         });
       }
 
+      // A suggestion above the composer is an action, not a choice: it
+      // stays a plain button and the app reads its click.
+      if (chip.closest('.lb-dock__suggestions')) return;
+
       // Selection idiom = leading check (M3 convention, 2026-08-03).
       // × is the REMOVAL idiom and lives only on Multi-Select field pills
       // (which never pass through initChips); legacy × buttons inside

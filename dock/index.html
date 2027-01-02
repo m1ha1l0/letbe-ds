@@ -25,7 +25,7 @@
 
     <!-- ────────────────── A. Docked (default) ────────────────── -->
     <h2 class="gallery-section__title">A · Docked — chat canvas</h2>
-    <p class="gallery-section__desc">Scroll the box — the dock stays pinned, content passes under the fade-free solid band. Suggestion chips above, hint line below, model button opens the tray. Actions are split by type: the input row holds only text + send; single-action buttons (attach, mic) live in the footer-left tools slot, and multi-option triggers (model — a menu, so it carries the chevron per the affordance policy) sit footer-right. An optional compact notice (<code class="lb-code">.lb-dock__notice</code> + <code class="lb-code">.lb-banner--s</code>) can sit above the composer.</p>
+    <p class="gallery-section__desc">Scroll the box — the dock stays pinned, content passes under the fade-free solid band. Suggestion chips above, hint line below, model button opens the tray. Actions are split by type: the input row holds only text + send; single-action buttons (attach, mic) live in the footer-left tools slot, and multi-option triggers (model — a menu, so it carries the chevron per the affordance policy) sit footer-right. A suggestion is an action, so a click never selects it: listen for the click and hand its text to the composer, here with <code class="lb-code">el._lbComposer.setValue(text)</code>. An optional compact notice (<code class="lb-code">.lb-dock__notice</code> + <code class="lb-code">.lb-banner--s</code>) can sit above the composer.</p>
     <div style="border: var(--lb-border-width-thin) solid var(--lb-border-muted); border-radius: var(--lb-radius-overlay); overflow: hidden;">
       <div style="height: 420px; overflow-y: auto; background: var(--lb-bg-default);">
         <div id="dockA-thread" style="max-width: 48rem; margin: 0 auto; padding: var(--lb-size-6x) var(--lb-size-4x); display: flex; flex-direction: column; gap: var(--lb-size-6x);">
@@ -186,6 +186,13 @@
     const thread = document.getElementById('dockA-thread');
     const composer = thread && thread.parentElement.querySelector('[data-lb-composer]');
     if (!thread || !composer) return;
+    // A suggestion puts its text in the message box.
+    composer.parentElement.querySelector('.lb-dock__suggestions').addEventListener('click', (e) => {
+      const chip = e.target.closest('.lb-chip');
+      if (!chip) return;
+      composer._lbComposer.setValue(chip.textContent);
+      composer._lbComposer.focus();
+    });
     composer.addEventListener('lb-composer-submit', (e) => {
       const b = document.createElement('div');
       b.className = 'lb-bubble lb-bubble--user';
