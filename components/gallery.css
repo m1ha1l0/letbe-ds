@@ -708,3 +708,14 @@ body.gallery-ready { visibility: visible; }
       line-height: var(--lb-t-body-s-line-height);
       color: var(--lb-fg-muted);
     }
+
+    /* High contrast: these previews show a colour, a size or a shadow,
+       so they keep their real look */
+    @media (forced-colors: active) {
+      .color-swatch__chip,
+      .spec-bar,
+      .shadow-sample,
+      .opacity-sample,
+      .radius-sample { forced-color-adjust: none; }
+      .shadow-sample { outline: var(--lb-border-width-thin) solid CanvasText; }
+    }

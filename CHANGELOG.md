@@ -32,6 +32,18 @@ All notable changes to letbe-ds. Follows [Semantic Versioning](https://semver.or
   moves sideways when needed, and a long day scrolls inside it. From the
   keyboard, focus goes into the list and back to the button. Clicking an
   event now closes the list before `lb-calendar-event-click` fires.
+- **High contrast mode works on every component.** With a Windows contrast
+  theme on, the browser replaces all colours and drops backgrounds, so
+  the slider, the progress bar, the switch knob, dividers, badge dots and
+  the trim handles of the timeline were invisible, and a selected button,
+  segment, chip, tab, row, card, day or page looked like its neighbours.
+  They now use the colours the person picked. Chart legends, event dots
+  and colour swatches keep their real colours. Also in this mode: a
+  spinner shows that it turns, a tooltip has an edge, disabled items are
+  greyed, and the slider and the message field show keyboard focus. Only
+  the media player had this before. Nothing changes when the setting is
+  off, and there is nothing to switch on. It was tested with the
+  browsers' own simulation of the mode, not on a Windows computer.
 
 ## [1.30.0] — 2027-01-01
 

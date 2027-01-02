@@ -11267,3 +11267,218 @@ button[aria-expanded="true"] [data-lb-icon="chevron-down"] { transform: rotate(1
 .lb-board__card-stats { display: inline-flex; align-items: center; gap: var(--lb-size-2x); color: var(--lb-fg-muted); font-size: var(--lb-t-caption-s-font-size); }
 .lb-board__card-stat { display: inline-flex; align-items: center; gap: var(--lb-size-0-5x); }
 .lb-board__card-stat [data-lb-icon] { width: var(--lb-size-3-5x); height: var(--lb-size-3-5x); }
+
+/* ═══════════════════════════════════════════════════════════
+   HIGH CONTRAST (forced colours, e.g. Windows contrast themes)
+   The browser replaces every colour with the person's own set and drops
+   backgrounds and shadows, so parts that are only a background vanish
+   and chosen states look like the rest. This block gives those parts a
+   system colour. It does nothing unless the setting is on, and it stays
+   last in the file so it wins at equal specificity.
+     Highlight   chosen, value, focus        CanvasText  lines and marks
+     GrayText    disabled, quiet track       none        real data colours
+   The media player has its own block next to its styles.
+   ═══════════════════════════════════════════════════════════ */
+@media (forced-colors: active) {
+  /* Chosen controls that hold a label or an icon: filled */
+  :is(
+    .lb-btn.lb-btn--selected:not(:disabled):not([aria-disabled="true"]),
+    .lb-icon-btn[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]),
+    .lb-segmented__item[aria-checked="true"],
+    .lb-segmented__item[aria-pressed="true"],
+    .lb-chip--selected,
+    .lb-pagination__btn--active,
+    .lb-tool-call__tab--active,
+    .lb-datepicker__day--selected,
+    .lb-datepicker__day--in-week,
+    .lb-datepicker__month-cell--selected,
+    .lb-calendar__week-slot--selected,
+    .lb-stepper__step--active .lb-stepper__indicator,
+    .lb-shell__bottombar-item--active
+  ) {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+  }
+  :is(.lb-btn, .lb-icon-btn, .lb-chip, .lb-pagination__btn, .lb-datepicker__day, .lb-datepicker__month-cell, .lb-calendar__week-slot):focus-visible { outline-color: Highlight; }
+  .lb-calendar__week-slot--selected:focus-visible { outline-offset: var(--lb-size-0-5x); }
+  .lb-calendar__week-slot--selected .lb-calendar__week-slot-time { color: HighlightText; }
+  .lb-stepper__step > button.lb-stepper__trigger:focus-visible .lb-stepper__indicator { outline-color: Highlight; }
+  :is(.lb-segmented__item, .lb-shell__bottombar-item):focus-visible { outline-color: Highlight; }
+  :is(.lb-segmented__item[aria-checked="true"], .lb-segmented__item[aria-pressed="true"], .lb-shell__bottombar-item--active):focus-visible { outline-color: HighlightText; outline-offset: calc(-1 * var(--lb-size-1x)); }
+  /* A count or badge inside a filled control keeps its own plate */
+  :is(
+    .lb-btn.lb-btn--selected,
+    .lb-segmented__item[aria-checked="true"],
+    .lb-segmented__item[aria-pressed="true"],
+    .lb-chip--selected,
+    .lb-shell__bottombar-item--active
+  ) :is(.lb-counter, .lb-badge) { forced-color-adjust: none; background: Canvas; border-color: Canvas; color: CanvasText; }
+  .lb-segmented { outline: var(--lb-border-width-thin) solid ButtonText; outline-offset: calc(-1 * var(--lb-border-width-thin)); }
+
+  /* Chosen rows hold mixed content: a bar at the start edge */
+  .lb-shell__item--active,
+  .lb-media__track--active,
+  .lb-tree__row--selected,
+  .lb-media-card--row.lb-media-card--selected,
+  .lb-conv--active { position: relative; }
+  .lb-shell__item--active::before,
+  .lb-media__track--active::before,
+  .lb-tree__row--selected::before,
+  .lb-media-card--row.lb-media-card--selected::before,
+  .lb-conv--active::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--lb-size-1x);
+    background: Highlight;
+    forced-color-adjust: none;
+    pointer-events: none;
+  }
+  /* A tagged conversation has its colour tag on that edge */
+  .lb-conv--tagged.lb-conv--active::after { inset-inline-start: auto; inset-inline-end: 0; }
+  .lb-table tbody tr.lb-table__row--selected { outline: var(--lb-border-width-medium) solid Highlight; outline-offset: calc(-1 * var(--lb-border-width-medium)); }
+  /* Chosen card: a frame inside the edge, the focus ring stays outside */
+  .lb-card--selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--lb-size-1x) solid Highlight;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* Row under the keyboard in lists, menus and the command palette */
+  .lb-list__item--active,
+  .lb-list__item:focus-visible,
+  .lb-dropdown-list__option--active,
+  .lb-composer-slash__item--active { outline: var(--lb-border-width-medium) solid Highlight; outline-offset: calc(-1 * var(--lb-border-width-medium)); }
+  .lb-composer:focus-within { outline: var(--lb-border-width-medium) solid Highlight; }
+  .lb-composer-popover-surface .lb-composer--popover:focus-within { outline: none; }
+  .lb-datepicker__day--in-range { outline: var(--lb-border-width-thin) solid Highlight; outline-offset: calc(-1 * var(--lb-border-width-thin)); }
+
+  /* Underlines and side lines of the current page or tab */
+  .lb-tab { border-bottom-color: Canvas; }
+  .lb-tab[aria-selected="true"]::after { border-bottom-color: Highlight; }
+  .lb-nav--horizontal .lb-nav__item--active::after,
+  .lb-nav--vertical .lb-nav__item--active::before,
+  .lb-header__link--active::after,
+  .lb-header__drawer .lb-header__link--active::before { forced-color-adjust: none; background: Highlight; }
+
+  /* Today */
+  .lb-datepicker__month-cell--today,
+  .lb-calendar__list-trigger--today .lb-calendar__list-date { text-decoration: underline; text-decoration-thickness: var(--lb-border-width-medium); text-underline-offset: var(--lb-size-1x); }
+
+  /* Switch, slider, progress */
+  .lb-switch { forced-color-adjust: none; background: Canvas; border-color: ButtonText; }
+  .lb-switch::after { background: ButtonText; box-shadow: none; }
+  .lb-switch:checked { background: Highlight; border-color: Highlight; }
+  .lb-switch:checked::after { background: HighlightText; }
+  .lb-switch:focus-visible { outline-color: Highlight; }
+  .lb-switch:disabled { background: Canvas; border-color: GrayText; }
+  .lb-switch:disabled::after { background: GrayText; }
+  .lb-slider,
+  .lb-slider-track { forced-color-adjust: none; }
+  .lb-slider-track { background: GrayText; }
+  .lb-slider-track__fill { background: Highlight; }
+  /* The played part is also thicker, its colour can be close to the track */
+  .lb-slider-track,
+  .lb-media__rail { overflow: visible; }
+  .lb-slider-track__fill,
+  .lb-media__fill { outline: var(--lb-border-width-thin) solid Highlight; }
+  .lb-slider::-webkit-slider-thumb { background: ButtonText; }
+  .lb-slider::-moz-range-thumb { background: ButtonText; }
+  .lb-slider:focus-visible { outline: var(--lb-border-width-medium) solid Highlight; outline-offset: var(--lb-size-0-5x); }
+  .lb-slider:disabled::-webkit-slider-thumb { background: GrayText; }
+  .lb-slider:disabled::-moz-range-thumb { background: GrayText; }
+  .lb-slider:disabled ~ .lb-slider-track .lb-slider-track__fill { background: GrayText; outline-color: GrayText; }
+  .lb-progress,
+  .lb-context-budget-bar__track { forced-color-adjust: none; background: Canvas; outline: var(--lb-border-width-thin) solid CanvasText; }
+  .lb-progress::-webkit-progress-bar { background: Canvas; }
+  .lb-progress::-webkit-progress-value { background: Highlight; }
+  .lb-progress::-moz-progress-bar { background: Highlight; }
+  .lb-context-budget-bar .lb-context-budget-bar__fill { background: Highlight; }
+
+  /* Lines, dots and marks that are only a background */
+  .lb-divider,
+  .lb-list__separator,
+  .lb-phone .lb-phone__divider,
+  .lb-auth__divider::before,
+  .lb-auth__divider::after,
+  .lb-stepper__step:not(:last-child)::after,
+  .lb-resizable__handle::before,
+  .lb-badge__dot,
+  .lb-tab__dot,
+  .lb-bubble[data-state="streaming"] .lb-bubble__body::after { forced-color-adjust: none; background: CanvasText; }
+  .lb-resizable__handle:is(:hover, :focus-visible)::before,
+  .lb-resizable__handle--dragging::before,
+  .lb-table__resize:is(:hover, :focus-visible)::after,
+  .lb-table__resize--active::after { forced-color-adjust: none; background: Highlight; }
+  .lb-skeleton { outline: var(--lb-border-width-thin) solid GrayText; outline-offset: calc(-1 * var(--lb-border-width-thin)); }
+  /* See-through borders are painted here: the ring would look closed and
+     the tooltip arrow would turn into a block */
+  .lb-spinner { forced-color-adjust: none; border-color: transparent; border-top-color: CanvasText; }
+  .lb-tooltip { outline: var(--lb-border-width-thin) solid CanvasText; }
+  .lb-tooltip::after { content: none; }
+
+  /* Timeline */
+  .lb-timeline__lane { outline: var(--lb-border-width-thin) solid CanvasText; outline-offset: calc(-1 * var(--lb-border-width-thin)); }
+  .lb-timeline__tick,
+  .lb-timeline__selection,
+  .lb-timeline__handle,
+  .lb-timeline__playhead { forced-color-adjust: none; }
+  .lb-timeline__tick { background: GrayText; }
+  .lb-timeline__tick--major { background: CanvasText; }
+  .lb-timeline__selection { background: Highlight; }
+  .lb-timeline__handle,
+  .lb-timeline__playhead,
+  .lb-timeline__playhead::before { background: ButtonText; }
+  .lb-timeline__playhead { outline: var(--lb-border-width-thin) solid Canvas; }
+  .lb-timeline__handle:focus-visible,
+  .lb-timeline__playhead:focus-visible { outline-color: Highlight; }
+
+  /* Colours that carry information stay real */
+  .lb-bar-chart__legend-swatch,
+  .lb-line-chart__legend-swatch,
+  .lb-donut-legend__swatch,
+  .lb-calendar__event-dot,
+  .lb-calendar__list-dot,
+  .lb-conv--tagged::before,
+  .lb-color-picker__trigger-swatch,
+  .lb-color-picker__surface,
+  .lb-color-picker__hue,
+  .lb-color-picker__alpha,
+  .lb-color-picker__preset { forced-color-adjust: none; }
+  .lb-bar-chart__legend-swatch,
+  .lb-line-chart__legend-swatch,
+  .lb-donut-legend__swatch,
+  .lb-calendar__event-dot,
+  .lb-calendar__list-dot,
+  .lb-color-picker__trigger-swatch { outline: var(--lb-border-width-thin) solid CanvasText; }
+  .lb-color-picker__preset { border-color: CanvasText; }
+  .lb-color-picker__preset--active { box-shadow: 0 0 0 var(--lb-border-width-medium) Canvas, 0 0 0 var(--lb-size-1x) CanvasText; }
+  .lb-color-picker__preset--active:focus-visible { outline-offset: var(--lb-size-1x); }
+  :is(.lb-color-picker__surface, .lb-color-picker__hue, .lb-color-picker__alpha, .lb-color-picker__preset):focus-visible { outline-color: Highlight; }
+  /* Chart drawings keep their colours, the empty ring must not read as data */
+  .lb-donut__track { stroke: Canvas; }
+  .lb-bar-chart__grid line,
+  .lb-line-chart__grid line { stroke: GrayText; }
+  .lb-bar-chart__axis-label,
+  .lb-bar-chart__value-label,
+  .lb-line-chart__axis-label { fill: CanvasText; }
+  .lb-bar-list__label::before { box-sizing: border-box; border: var(--lb-border-width-thin) solid CanvasText; opacity: 1; }
+
+  /* Disabled parts that are not native form controls */
+  .lb-btn[aria-disabled="true"],
+  .lb-icon-btn[aria-disabled="true"],
+  .lb-nav__item--disabled,
+  .lb-chip--disabled,
+  .lb-list__item--disabled,
+  .lb-list__item[aria-disabled="true"],
+  .lb-dropdown-list__option--disabled,
+  .lb-datepicker__day--disabled,
+  .lb-datepicker__month-cell--disabled { color: GrayText; }
+}

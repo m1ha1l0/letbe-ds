@@ -379,6 +379,13 @@ Accessibility is designed in AND audited — with receipts:
   [axe-core](https://github.com/dequelabs/axe-core) 4.10 with **zero
   violations** — names, roles, landmarks, nesting, keyboard-reachable
   scroll regions included.
+- **High contrast**: with Windows contrast themes (`forced-colors`) the
+  browser swaps every colour for the person's own set. Controls, lines and
+  chosen states keep a visible mark in those colours, while legends, event
+  dots and colour swatches keep their real ones. Nothing to switch on.
+  Your own parts that are only a background colour need the same care:
+  give them a border, or a system colour under
+  `@media (forced-colors: active)`.
 - **Interaction models built to spec**: WCAG 2.2 dragging alternatives on
   every drag interaction (menu-move on the kanban, double-click reset on
   column resize), single-input OTP (SMS autofill + screen readers),
